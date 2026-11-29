@@ -1,0 +1,71 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Slow burn",
+      "emoji": "🕰️",
+      "kind": "pace",
+      "note": "Tuned for a late arrival.",
+      "seed": 107,
+      "story": "slow-burn",
+      "target": 28
+    },
+    {
+      "name": "Rush hour",
+      "emoji": "🚦",
+      "kind": "twist",
+      "note": "Every toll gate cycles faster.",
+      "seed": 22,
+      "patch": {
+        "overlay": {
+          "title": "Rush hour"
+        }
+      },
+      "set": {
+        "entities.6.move.period": 2.04,
+        "entities.9.move.period": 2.31,
+        "entities.12.move.period": 2.58,
+        "entities.15.move.period": 2.85,
+        "entities.18.move.period": 3.12,
+        "entities.21.move.period": 3.39,
+        "entities.24.move.period": 3.66
+      }
+    },
+    {
+      "name": "Western",
+      "emoji": "🤠",
+      "kind": "look",
+      "note": "Dusty saloon browns.",
+      "seed": 10,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "western"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 262,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Oh! Susanna",
+      "emoji": "🎵",
+      "kind": "sound",
+      "note": "Bounces play Oh! Susanna on chip.",
+      "seed": 144,
+      "patch": {
+        "audio": {
+          "melody": "midi:oh-susanna",
+          "instrument": "chip"
+        }
+      }
+    }
+  ]
+}

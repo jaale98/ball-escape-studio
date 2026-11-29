@@ -1,0 +1,155 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Piñata",
+  "category": "destruction",
+  "description": "A piñata swings back and forth over five kids who keep jumping at it. Every hit counts down; at zero, candy everywhere.",
+  "tags": [
+    "party game",
+    "birthday",
+    "moving wall",
+    "clock"
+  ],
+  "seed": 27,
+  "clock": {
+    "seconds": 25,
+    "final": 5
+  },
+  "duration": {
+    "endOn": "cleared",
+    "tail": 4
+  },
+  "world": {
+    "gravity": 900,
+    "maxBalls": 120
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 80,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#ffd6ff"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#ffd6ff"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 470,
+      "thickness": 14,
+      "color": "#ffd6ff"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 1420,
+      "x2": 1000,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#ffd6ff"
+    },
+    {
+      "type": "wall",
+      "x1": 340,
+      "y1": 476,
+      "x2": 340,
+      "y2": 640,
+      "thickness": 4,
+      "color": "#adb5bd",
+      "move": {
+        "dx": 400,
+        "period": 2.6,
+        "shape": "sine"
+      }
+    },
+    {
+      "type": "peg",
+      "x": 340,
+      "y": 700,
+      "radius": 62,
+      "color": "#ff70a6",
+      "hp": 45,
+      "move": {
+        "dx": 400,
+        "period": 2.6,
+        "shape": "sine"
+      }
+    },
+    {
+      "type": "ball",
+      "count": 5,
+      "radius": 24,
+      "speed": 1000,
+      "x": 540,
+      "y": 1220,
+      "spread": 150,
+      "labels": [
+        "Mia",
+        "Leo",
+        "Ava",
+        "Max",
+        "Zoe"
+      ],
+      "emojis": [
+        "😆",
+        "🤩",
+        "😄",
+        "😁",
+        "🥳"
+      ],
+      "colors": [
+        "#ffd166",
+        "#06d6a0",
+        "#118ab2",
+        "#ef476f",
+        "#9b5de5"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 0,
+      "radius": 9,
+      "speed": 500
+    }
+  ],
+  "rules": [
+    {
+      "on": "break",
+      "script": "const b = ctx.ball; const C = ['#ff70a6', '#ff9770', '#ffd670', '#e9ff70', '#70d6ff', '#c77dff']; for (let k = 0; k < 60; k++) { const c = ctx.world.spawn({ x: b.x + ctx.rng.range(-50, 50), y: b.y + ctx.rng.range(-50, 50), speed: ctx.rng.range(200, 700), direction: ctx.rng.range(0, 360), radius: 9, color: C[k % C.length] }); }"
+    }
+  ],
+  "style": {
+    "background": "#3d348b",
+    "ringColor": "#ffd6ff",
+    "trail": 0.35,
+    "ballStyle": "glossy",
+    "confetti": true
+  },
+  "audio": {
+    "melody": "midi:happy-birthday",
+    "instrument": "marimba",
+    "volume": 0.5,
+    "climax": "drop"
+  },
+  "camera": {
+    "shake": 0.8,
+    "slowmo": 1.2
+  },
+  "overlay": {
+    "title": "Break the piñata",
+    "font": "rounded",
+    "counter": "none",
+    "labelSize": 20
+  }
+}

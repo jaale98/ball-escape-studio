@@ -1,0 +1,65 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Comeback",
+      "emoji": "🔁",
+      "kind": "pace",
+      "note": "Tuned for the most lead changes.",
+      "seed": 1,
+      "story": "comeback"
+    },
+    {
+      "name": "Faster timer",
+      "emoji": "⏲️",
+      "kind": "twist",
+      "note": "The timer dings faster.",
+      "seed": 2,
+      "patch": {
+        "overlay": {
+          "title": "The timer is broken"
+        },
+        "clock": {
+          "seconds": 22
+        }
+      },
+      "set": {
+        "timeline.0.every": 3,
+        "timeline.0.start": 3
+      }
+    },
+    {
+      "name": "Autumn",
+      "emoji": "🍂",
+      "kind": "look",
+      "note": "Fall leaves.",
+      "seed": 3,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "autumn"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 4,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Music box",
+      "emoji": "🎠",
+      "kind": "vibe",
+      "note": "A worn music box plays every bounce.",
+      "seed": 5,
+      "modifiers": [
+        "music-box"
+      ]
+    }
+  ]
+}

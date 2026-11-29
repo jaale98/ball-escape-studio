@@ -62,7 +62,7 @@ Reaching for code is the last resort. If a format truly needs a new engine capab
 
 ## V2 building blocks
 
-- Formats by family (`category` on the scene: escape, destruction, battle, teams, forces, surreal, horror, chaos, satisfying, music). The README's preset tables list all 165.
+- Formats by family (`category` on the scene: escape, destruction, battle, teams, forces, surreal, horror, chaos, satisfying, music). The README's preset tables list all 211.
 - Destruction: ring `hp` or `segments`/`segmentHp`, breakable `wall`/`peg` `hp`, `brick` (or the `brickwall` prefab), `endOn: cleared`.
 - Teams: declare `teams` (name, color, emoji, `beats`), give balls `team`/`teams`. Conversion is the `convert` action (`chance` slows it); `endOn: oneTeam`; counter `teams`. A `territory` board repaints cells (Pong wars); team balls need a contrasting `color` because they take their team color otherwise.
 - Forces and fields: `force` (attract, repel, vortex, wind; `swallow` makes a black hole, `growForce` makes it hungrier), `portal`, `spinner` (paddles; `deadly` blades), bumpers (`boost`), `zone` `kill` (drains) and `finish` (`endOn: finish`), `emitter` (pours balls; `loop` keeps a count alive).
@@ -139,6 +139,14 @@ Reaching for code is the last resort. If a format truly needs a new engine capab
   - A score tie crowns nobody, and `endOn: score` with a `target` only ends on a single leader: end ties explicitly.
   - A ball's `emoji` of one to three plain ASCII characters (lottery numbers, letters) is drawn as bold text in a color that reads on the ball.
   - Moving a solid from a script: set its coordinates and `mvx` / `mvy` each step (see `paddle-duel`). Hiding a solid: `solids()[i].alive = false`.
+
+## Vibe scenes (a mechanic with a new mood)
+
+- The "New moods" scenes are `extends` plus a new title, look, sound and captions. When balls need new emoji or names, copy the base's `entities` and edit them (arrays replace).
+- `extends` merges objects, so a vibe inherits the base's `overlay.subtitle`, `endCard`, `captions`, `style.subliminal`, `darkness`, `theme`, `confetti` and audio `parts` unless it sets them. Check what it inherits (a name-the-tune end card naming the wrong song, a subtitle from another format).
+- Looks, sounds, labels and emoji don't change the physics, so a vibe with the base's physics and seed plays the base's exact run. Tune it on a different seed range (`--seeds 301-600`) so it is its own video.
+- Modifiers like `lofi` can change physics; when a modifier fights the scene, set the look by hand.
+- A scene that counts down a clock with nothing to beat should end on `endOn: score` (no target) rather than run into `timeUp`, which the quick-settings check reports as a failure.
 
 ## Engine rules (don't break these)
 

@@ -1,0 +1,66 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 272,
+      "story": "last-second",
+      "target": 34.75
+    },
+    {
+      "name": "Two ravens",
+      "emoji": "🦇",
+      "kind": "twist",
+      "note": "A second bat in the rings.",
+      "seed": 239,
+      "patch": {
+        "overlay": {
+          "title": "Two of them now"
+        }
+      },
+      "modifiers": [
+        {
+          "use": "versus",
+          "count": 2,
+          "set": 1
+        }
+      ]
+    },
+    {
+      "name": "Blood moon",
+      "emoji": "🩸",
+      "kind": "look",
+      "note": "Dark reds.",
+      "seed": 250,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "blood"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 49,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Music box",
+      "emoji": "🎠",
+      "kind": "vibe",
+      "note": "A worn music box plays every bounce.",
+      "seed": 393,
+      "modifiers": [
+        "music-box"
+      ]
+    }
+  ]
+}

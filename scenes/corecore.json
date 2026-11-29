@@ -1,0 +1,79 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "multiply",
+  "seed": 308,
+  "title": "corecore",
+  "category": "surreal",
+  "description": "One ball becomes a hundred and twenty-eight while the captions flick through everything you scrolled past today.",
+  "tags": [
+    "internet",
+    "corecore",
+    "glitch",
+    "feelings"
+  ],
+  "style": {
+    "background": "#000000",
+    "ringColor": "#ffffff",
+    "trail": 0.5,
+    "glitch": true,
+    "grain": true,
+    "chromatic": true
+  },
+  "audio": {
+    "melody": "midi:prelude-in-c",
+    "instrument": "piano",
+    "volume": 0.45,
+    "reverb": 0.6,
+    "drone": "hum",
+    "droneVolume": 0.25,
+    "hitSound": false,
+    "bounceSpacing": 0.08
+  },
+  "overlay": {
+    "title": "corecore",
+    "font": "mono",
+    "counter": "balls",
+    "captions": [
+      {
+        "at": 1,
+        "text": "it’s 2014 and the summer won’t end",
+        "for": 2.6
+      },
+      {
+        "at": 4,
+        "text": "you have 47 unread messages",
+        "for": 2.4
+      },
+      {
+        "at": 7,
+        "text": "remember when we used to",
+        "for": 2.4
+      },
+      {
+        "at": 10,
+        "text": "nobody is coming to save us",
+        "for": 2.6
+      },
+      {
+        "at": 13,
+        "text": "look how many there are now",
+        "for": 2.4
+      },
+      {
+        "at": 16,
+        "text": "we were happy then",
+        "for": 2.6
+      },
+      {
+        "at": 19,
+        "text": "keep scrolling",
+        "for": 2.2
+      },
+      {
+        "at": 22,
+        "text": "it’s fine",
+        "for": 2.2
+      }
+    ]
+  }
+}

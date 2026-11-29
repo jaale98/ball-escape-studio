@@ -1,0 +1,88 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "chain-reaction",
+  "seed": 126,
+  "title": "Wake the crew",
+  "category": "surreal",
+  "description": "Year 2187. Forty-nine crew asleep in their pods, and one alarm that wakes them one by one.",
+  "tags": [
+    "sci-fi",
+    "space",
+    "chain reaction",
+    "calm"
+  ],
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 450,
+      "thickness": 12,
+      "spin": 0.2,
+      "gaps": []
+    },
+    {
+      "type": "ball",
+      "radius": 22,
+      "speed": 650,
+      "color": "#ff4d6d",
+      "x": 540,
+      "y": 560
+    },
+    {
+      "type": "ball",
+      "count": 49,
+      "radius": 18,
+      "speed": 0,
+      "frozen": true,
+      "spread": 270,
+      "y": 980,
+      "color": "#a2d2ff",
+      "arrange": "grid"
+    }
+  ],
+  "style": {
+    "background": "#020617",
+    "ringColor": "#bde0fe",
+    "trail": 0.5,
+    "backdrop": "stars",
+    "bloom": true,
+    "glow": true
+  },
+  "audio": {
+    "instrument": "glass",
+    "volume": 0.45,
+    "drone": "choir",
+    "droneVolume": 0.4,
+    "reverb": 0.5
+  },
+  "overlay": {
+    "title": "Wake the crew",
+    "subtitle": "",
+    "font": "mono",
+    "counter": "none",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Year 2187. Arrival in 30 seconds.",
+        "for": 3
+      },
+      {
+        "on": "wake",
+        "nth": 1,
+        "text": "Pod 1 opening.",
+        "for": 2
+      },
+      {
+        "on": "wake",
+        "nth": 12,
+        "text": "The corridor lights come on.",
+        "for": 2
+      },
+      {
+        "on": "wake",
+        "nth": 30,
+        "text": "Almost everyone is up.",
+        "for": 2
+      }
+    ]
+  }
+}

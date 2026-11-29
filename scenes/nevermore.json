@@ -1,0 +1,56 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "ring-escape",
+  "seed": 684,
+  "title": "Nevermore",
+  "category": "horror",
+  "description": "A bat in five black and violet rings at midnight, a choir humming somewhere below. Quoth the bounce: nevermore.",
+  "tags": [
+    "goth",
+    "poem",
+    "dark",
+    "escape"
+  ],
+  "style": {
+    "background": "#0b0014",
+    "ringColor": "#5a189a",
+    "trail": 0.6,
+    "trailStyle": "comet",
+    "vignette": true,
+    "palette": [
+      "#9d4edd",
+      "#7b2cbf",
+      "#5a189a",
+      "#3c096c",
+      "#240046"
+    ],
+    "backdrop": "stars"
+  },
+  "audio": {
+    "melody": "midi:moonlight-sonata",
+    "instrument": "piano",
+    "volume": 0.45,
+    "drone": "choir",
+    "droneVolume": 0.4,
+    "reverb": 0.6
+  },
+  "overlay": {
+    "title": "Nevermore",
+    "font": "serif",
+    "counter": "ringsLeft",
+    "endCard": "Nevermore.",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Once upon a midnight dreary…",
+        "for": 3
+      },
+      {
+        "on": "escape",
+        "nth": 3,
+        "text": "Only this, and nothing more.",
+        "for": 2.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Chef, 30 seconds!",
+  "category": "satisfying",
+  "description": "Twenty-four ingredients rain into a pot with a whisk spinning inside. Somewhere in there is dinner.",
+  "tags": [
+    "cooking",
+    "food",
+    "satisfying",
+    "clock"
+  ],
+  "seed": 1,
+  "clock": {
+    "seconds": 30,
+    "final": 6
+  },
+  "duration": {
+    "endOn": "score",
+    "tail": 2.5
+  },
+  "world": {
+    "gravity": 1000,
+    "keepEnergy": false,
+    "restitution": 0.55
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 330,
+      "spin": 0,
+      "gaps": [
+        {
+          "at": 270,
+          "width": 100
+        }
+      ],
+      "color": "#adb5bd",
+      "thickness": 22,
+      "x": 540,
+      "y": 1080
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 1150,
+      "length": 380,
+      "width": 14,
+      "spin": 2.2,
+      "color": "#e9ecef"
+    },
+    {
+      "type": "ball",
+      "count": 24,
+      "radius": 24,
+      "speed": 200,
+      "x": 540,
+      "y": 560,
+      "spread": 70,
+      "emojis": [
+        "🥕",
+        "🧅",
+        "🍅",
+        "🥔",
+        "🌽",
+        "🍄",
+        "🧄",
+        "🌶️",
+        "🥦",
+        "🫑",
+        "🍋",
+        "🧀"
+      ],
+      "color": "#fff3b0",
+      "direction": 90
+    }
+  ],
+  "timeline": [
+    {
+      "every": 3,
+      "start": 1,
+      "script": "for (const b of ctx.world.balls()) if (Math.hypot(b.x - 540, b.y - 1080) < 290) ctx.world.setVelocity(b, b.vx + ctx.rng.range(-260, 260), b.vy - ctx.rng.range(80, 300));"
+    }
+  ],
+  "style": {
+    "background": "#3d2b1f",
+    "ringColor": "#adb5bd",
+    "trail": 0.2,
+    "glow": false,
+    "ballStyle": "glossy"
+  },
+  "audio": {
+    "melody": "midi:turkish-march",
+    "instrument": "marimba",
+    "volume": 0.45,
+    "bounceSpacing": 0.07
+  },
+  "overlay": {
+    "title": "Chef, 30 seconds!",
+    "font": "rounded",
+    "counter": "none",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Mystery box: everything.",
+        "for": 2.6
+      },
+      {
+        "at": 15,
+        "text": "Stir. Stir. Stir.",
+        "for": 2.5
+      },
+      {
+        "at": 26,
+        "text": "Hands up, chefs!",
+        "for": 3
+      }
+    ]
+  }
+}

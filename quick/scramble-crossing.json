@@ -1,0 +1,68 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Rush",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everyone walks faster.",
+      "seed": 10,
+      "patch": {
+        "world": {
+          "speedScale": 1.3
+        }
+      }
+    },
+    {
+      "name": "Lights out",
+      "emoji": "🚦",
+      "kind": "twist",
+      "note": "The signals fail and everyone just goes.",
+      "seed": 120,
+      "patch": {
+        "overlay": {
+          "title": "The signals are out"
+        }
+      },
+      "set": {
+        "entities.8.move.start": 999,
+        "entities.8.move.phase": 0.3,
+        "entities.9.move.start": 999,
+        "entities.9.move.phase": 0.3
+      }
+    },
+    {
+      "name": "Cyberpunk",
+      "emoji": "🌆",
+      "kind": "look",
+      "note": "Hot pink and electric cyan.",
+      "seed": 2,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "cyberpunk"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 3,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 4,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

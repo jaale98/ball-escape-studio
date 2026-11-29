@@ -1,0 +1,167 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "rent-is-due",
+  "seed": 315,
+  "title": "Trick or treat",
+  "category": "escape",
+  "description": "A jack-o’-lantern bounces from door to door collecting candy before the porch lights go out. Twelve treats to fill the bag.",
+  "tags": [
+    "halloween",
+    "candy",
+    "score",
+    "clock"
+  ],
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 520,
+      "x2": 90,
+      "y2": 1400,
+      "thickness": 14,
+      "color": "#f1faee"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 520,
+      "x2": 990,
+      "y2": 1400,
+      "thickness": 14,
+      "color": "#f1faee"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 520,
+      "x2": 990,
+      "y2": 520,
+      "thickness": 14,
+      "color": "#f1faee"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1400,
+      "x2": 990,
+      "y2": 1400,
+      "thickness": 14,
+      "color": "#f1faee"
+    },
+    {
+      "type": "zone",
+      "x": 262,
+      "y": 682,
+      "width": 76,
+      "height": 76,
+      "shape": "circle",
+      "points": 100,
+      "once": false,
+      "look": "target",
+      "color": "#7b2cbf",
+      "label": "🍬"
+    },
+    {
+      "type": "zone",
+      "x": 742,
+      "y": 1142,
+      "width": 76,
+      "height": 76,
+      "shape": "circle",
+      "points": 100,
+      "once": false,
+      "look": "target",
+      "color": "#7b2cbf",
+      "label": "🍬"
+    },
+    {
+      "type": "zone",
+      "x": 662,
+      "y": 602,
+      "width": 76,
+      "height": 76,
+      "shape": "circle",
+      "points": 100,
+      "once": false,
+      "look": "target",
+      "color": "#7b2cbf",
+      "label": "🍬"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 960,
+      "radius": 40,
+      "color": "#7b2cbf",
+      "boost": 1.15
+    },
+    {
+      "type": "peg",
+      "x": 320,
+      "y": 1150,
+      "radius": 26,
+      "color": "#7b2cbf",
+      "boost": 1.15
+    },
+    {
+      "type": "peg",
+      "x": 760,
+      "y": 780,
+      "radius": 26,
+      "color": "#7b2cbf",
+      "boost": 1.15
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 22,
+      "speed": 820,
+      "team": "candy",
+      "color": "#ff7b00",
+      "emoji": "🎃"
+    }
+  ],
+  "teams": [
+    {
+      "name": "candy",
+      "color": "#ff7b00",
+      "emoji": "🍬"
+    }
+  ],
+  "style": {
+    "background": "#10002b",
+    "ringColor": "#ff7b00",
+    "trail": 0.55,
+    "trailStyle": "comet",
+    "ballStyle": "glossy",
+    "backdrop": "embers",
+    "backdropColor": "#ff9e00",
+    "vignette": true
+  },
+  "audio": {
+    "instrument": "kalimba",
+    "volume": 0.5,
+    "melody": "midi:hall-of-the-mountain-king",
+    "drone": "organ",
+    "droneVolume": 0.3,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "12 treats before the lights go out",
+    "font": "rounded",
+    "counter": "score",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "October 31st, 7:00 p.m.",
+        "for": 2.6
+      },
+      {
+        "on": "score",
+        "nth": 6,
+        "text": "Halfway to a full bag.",
+        "for": 2
+      }
+    ]
+  }
+}

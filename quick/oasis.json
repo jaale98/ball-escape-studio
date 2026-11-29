@@ -1,0 +1,65 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Photo finish",
+      "emoji": "📸",
+      "kind": "pace",
+      "note": "Two camels arrive almost together.",
+      "seed": 520,
+      "story": "photo-finish",
+      "target": 20
+    },
+    {
+      "name": "Sandstorm",
+      "emoji": "🌪️",
+      "kind": "twist",
+      "note": "A wind blowing across the desert.",
+      "seed": 183,
+      "patch": {
+        "overlay": {
+          "title": "Sandstorm"
+        },
+        "world": {
+          "gravity": [
+            260,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Western",
+      "emoji": "🤠",
+      "kind": "look",
+      "note": "Dusty saloon browns.",
+      "seed": 475,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "western"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 577,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 223,
+      "modifiers": [
+        "dreamcore"
+      ]
+    }
+  ]
+}

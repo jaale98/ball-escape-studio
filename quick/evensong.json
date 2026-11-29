@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Glass bells",
+      "emoji": "🔔",
+      "kind": "sound",
+      "note": "Glass bells instead of brass.",
+      "seed": 2,
+      "patch": {
+        "audio": {
+          "instrument": "glass"
+        }
+      }
+    },
+    {
+      "name": "Kalimba",
+      "emoji": "🎶",
+      "kind": "sound",
+      "note": "A kalimba note for every swing.",
+      "seed": 3,
+      "patch": {
+        "audio": {
+          "instrument": "kalimba"
+        }
+      }
+    },
+    {
+      "name": "Aurora",
+      "emoji": "🌌",
+      "kind": "look",
+      "note": "Northern-lights greens and violets.",
+      "seed": 4,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "aurora"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 5,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 6,
+      "modifiers": [
+        "dreamcore"
+      ]
+    }
+  ]
+}

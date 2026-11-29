@@ -1,0 +1,76 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "hexagon-escape",
+  "seed": 165,
+  "title": "Ship in a storm",
+  "category": "escape",
+  "description": "A little ship in a bottle, tossed by a storm that keeps turning the sea sideways. Thirty seconds to find the neck of the bottle.",
+  "tags": [
+    "sea",
+    "storm",
+    "pirate",
+    "gravity"
+  ],
+  "modifiers": [
+    {
+      "use": "gravity-spin",
+      "every": 2.5,
+      "degrees": 60
+    }
+  ],
+  "entities": [
+    {
+      "type": "polygon",
+      "sides": 6,
+      "radius": 440,
+      "thickness": 14,
+      "spin": 0.7,
+      "open": [
+        0
+      ],
+      "gap": 80,
+      "color": "#a1887f"
+    },
+    {
+      "type": "ball",
+      "radius": 24,
+      "speed": 950,
+      "color": "#e0e1dd",
+      "emoji": "⛵"
+    }
+  ],
+  "style": {
+    "background": "#0d1b2a",
+    "ringColor": "#a1887f",
+    "trail": 0.6,
+    "backdrop": "rain",
+    "backdropColor": "#90a4ae",
+    "ballStyle": "glossy",
+    "vignette": true
+  },
+  "audio": {
+    "melody": "midi:greensleeves",
+    "instrument": "pluck",
+    "volume": 0.5,
+    "drone": "rain",
+    "droneVolume": 0.5,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Ship in a storm",
+    "font": "serif",
+    "counter": "gravity",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Day 3 at sea.",
+        "for": 2.4
+      },
+      {
+        "at": 12,
+        "text": "The sea won’t sit still.",
+        "for": 3
+      }
+    ]
+  }
+}

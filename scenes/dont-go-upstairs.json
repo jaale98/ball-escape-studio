@@ -1,0 +1,277 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "hide-and-seek",
+  "seed": 13,
+  "title": "Don’t go upstairs",
+  "category": "horror",
+  "description": "A dusty old house, five kids playing hide and seek, and a ghost who only moves while the lights are out.",
+  "tags": [
+    "haunted house",
+    "ghost",
+    "horror",
+    "flicker"
+  ],
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 480,
+      "thickness": 12,
+      "spin": 0,
+      "gaps": []
+    },
+    {
+      "type": "peg",
+      "x": 710.0,
+      "y": 960.0,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 625.0,
+      "y": 1107.2,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 455.0,
+      "y": 1107.2,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 370.0,
+      "y": 960.0,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 455.0,
+      "y": 812.8,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 625.0,
+      "y": 812.8,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 825.3,
+      "y": 1052.7,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 716.3,
+      "y": 1202.7,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 540.0,
+      "y": 1260.0,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 363.7,
+      "y": 1202.7,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 254.7,
+      "y": 1052.7,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 254.7,
+      "y": 867.3,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 363.7,
+      "y": 717.3,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 540.0,
+      "y": 660.0,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 716.3,
+      "y": 717.3,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 825.3,
+      "y": 867.3,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 950.0,
+      "y": 960.0,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 909.4,
+      "y": 1137.9,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 795.6,
+      "y": 1280.6,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 631.2,
+      "y": 1359.7,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 448.8,
+      "y": 1359.7,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 284.4,
+      "y": 1280.6,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 170.6,
+      "y": 1137.9,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 130.0,
+      "y": 960.0,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 170.6,
+      "y": 782.1,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 284.4,
+      "y": 639.4,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 448.8,
+      "y": 560.3,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 631.2,
+      "y": 560.3,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 795.6,
+      "y": 639.4,
+      "radius": 16
+    },
+    {
+      "type": "peg",
+      "x": 909.4,
+      "y": 782.1,
+      "radius": 16
+    },
+    {
+      "type": "stalker",
+      "mode": "chase",
+      "blink": true,
+      "speed": 120,
+      "accel": 3,
+      "maxSpeed": 900,
+      "start": 2,
+      "radius": 30,
+      "eyes": "#ffe9a8",
+      "emoji": "👻"
+    },
+    {
+      "type": "ball",
+      "count": 5,
+      "radius": 20,
+      "speed": 560,
+      "spread": 330,
+      "arrange": "grid",
+      "labels": [
+        "Mia",
+        "Theo",
+        "Lou",
+        "Sam",
+        "June"
+      ],
+      "colors": [
+        "#ff8fa3",
+        "#8fd3ff",
+        "#ffe08f",
+        "#a8ff8f",
+        "#d9a8ff"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#1a120b",
+    "ringColor": "#7f5539",
+    "trail": 0.4,
+    "vignette": true,
+    "grain": true,
+    "darkness": 0.85,
+    "light": 170,
+    "flicker": true,
+    "subliminal": [
+      "UPSTAIRS",
+      "NOT ALONE",
+      "LEAVE"
+    ]
+  },
+  "audio": {
+    "instrument": "kalimba",
+    "transpose": -5,
+    "volume": 0.55,
+    "drone": "organ",
+    "droneVolume": 0.5,
+    "reverb": 0.5
+  },
+  "overlay": {
+    "title": "Don’t go upstairs",
+    "font": "serif",
+    "counter": "balls",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "The house has been empty since 1974.",
+        "for": 3
+      },
+      {
+        "on": "caught",
+        "text": "Found you.",
+        "for": 1.6
+      }
+    ]
+  }
+}

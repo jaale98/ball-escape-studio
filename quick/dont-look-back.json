@@ -1,0 +1,66 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Hurry",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "A little faster.",
+      "seed": 1,
+      "patch": {
+        "world": {
+          "speedScale": 1.2
+        }
+      },
+      "target": 32
+    },
+    {
+      "name": "Closer",
+      "emoji": "👣",
+      "kind": "twist",
+      "note": "She starts closer behind him.",
+      "seed": 76,
+      "patch": {
+        "overlay": {
+          "title": "She is right behind you"
+        }
+      },
+      "set": {
+        "entities.3.delay": 0.75
+      }
+    },
+    {
+      "name": "Blood moon",
+      "emoji": "🩸",
+      "kind": "look",
+      "note": "Dark reds.",
+      "seed": 103,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "blood"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 117,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 131,
+      "modifiers": [
+        "dreamcore"
+      ]
+    }
+  ]
+}

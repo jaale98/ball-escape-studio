@@ -1,0 +1,129 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "push-war",
+  "seed": 368,
+  "title": "Beach push",
+  "category": "teams",
+  "description": "Six in red and six in blue shove a giant beach ball across the sand. Every goal resets it; most at the buzzer wins.",
+  "tags": [
+    "beach",
+    "summer",
+    "teams",
+    "sports"
+  ],
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 690,
+      "x2": 80,
+      "y2": 1230,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 690,
+      "x2": 1000,
+      "y2": 1230,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 690,
+      "x2": 1000,
+      "y2": 690,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 1230,
+      "x2": 1000,
+      "y2": 1230,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "zone",
+      "x": 86,
+      "y": 696,
+      "width": 160,
+      "height": 528,
+      "look": "fill",
+      "color": "#ef233c",
+      "label": "RED"
+    },
+    {
+      "type": "zone",
+      "x": 834,
+      "y": 696,
+      "width": 160,
+      "height": 528,
+      "look": "fill",
+      "color": "#3a86ff",
+      "label": "BLUE"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 80,
+      "speed": 0,
+      "x": 540,
+      "y": 960,
+      "color": "#ffffff",
+      "emoji": "🏐"
+    },
+    {
+      "type": "ball",
+      "count": 6,
+      "radius": 20,
+      "speed": 300,
+      "team": "red",
+      "x": 300,
+      "y": 960,
+      "spread": 150
+    },
+    {
+      "type": "ball",
+      "count": 6,
+      "radius": 20,
+      "speed": 300,
+      "team": "blue",
+      "x": 780,
+      "y": 960,
+      "spread": 150
+    }
+  ],
+  "style": {
+    "background": "#f4d58d",
+    "ringColor": "#ffffff",
+    "trail": 0.3,
+    "ballStyle": "glossy",
+    "glow": false,
+    "backdrop": "sun"
+  },
+  "audio": {
+    "melody": "midi:yankee-doodle",
+    "instrument": "marimba",
+    "volume": 0.45,
+    "climax": "drop"
+  },
+  "overlay": {
+    "title": "Beach push",
+    "font": "rounded",
+    "textColor": "#03045e",
+    "counter": "score",
+    "captions": [
+      {
+        "on": "score",
+        "text": "Point, {team}!",
+        "for": 1.4
+      }
+    ]
+  }
+}

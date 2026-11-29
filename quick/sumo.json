@@ -1,0 +1,67 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Hot-headed",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everyone charges a quarter faster.",
+      "seed": 15,
+      "patch": {
+        "world": {
+          "speedScale": 1.25
+        }
+      },
+      "target": 18
+    },
+    {
+      "name": "Two giants",
+      "emoji": "🏋️",
+      "kind": "twist",
+      "note": "Four wrestlers, but much bigger.",
+      "seed": 261,
+      "patch": {
+        "overlay": {
+          "title": "Heavyweights only"
+        }
+      },
+      "set": {
+        "entities.2.count": 4,
+        "entities.2.radius": 56
+      }
+    },
+    {
+      "name": "Paper",
+      "emoji": "📄",
+      "kind": "look",
+      "note": "Ink on paper.",
+      "seed": 344,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "paper"
+        }
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🔥",
+      "kind": "vibe",
+      "note": "A 3-2-1, slow motion at the climax, a bass drop and confetti.",
+      "seed": 450,
+      "modifiers": [
+        "hype"
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 489,
+      "modifiers": [
+        "lofi"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "pendulum-wave",
+  "seed": 1,
+  "title": "Evensong",
+  "category": "chaos",
+  "description": "Fifteen golden bells swing out of step and back in again, under a choir in an empty cathedral.",
+  "tags": [
+    "choir",
+    "calm",
+    "pendulum",
+    "gold"
+  ],
+  "style": {
+    "background": "#140c02",
+    "ringColor": "#e9c46a",
+    "trail": 0.7,
+    "bloom": true,
+    "vignette": true
+  },
+  "audio": {
+    "instrument": "bell",
+    "volume": 0.45,
+    "drone": "choir",
+    "droneVolume": 0.45,
+    "reverb": 0.7
+  },
+  "overlay": {
+    "title": "Evensong",
+    "font": "serif",
+    "counter": "none",
+    "captions": [
+      {
+        "at": 1,
+        "text": "Out of step…",
+        "for": 3
+      },
+      {
+        "at": 14,
+        "text": "…and back again.",
+        "for": 3
+      }
+    ]
+  }
+}

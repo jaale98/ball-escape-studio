@@ -1,0 +1,64 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 124,
+      "story": "last-second",
+      "target": 28.75
+    },
+    {
+      "name": "Strong claw",
+      "emoji": "💪",
+      "kind": "twist",
+      "note": "Today the claw actually grips.",
+      "seed": 31,
+      "patch": {
+        "overlay": {
+          "title": "The claw is generous today"
+        }
+      },
+      "set": {
+        "timeline.0.script": "const S = ctx.state; const W = ctx.world; const dt = 1 / 240; const P = W.solids(); if (S.phase === undefined) { S.phase = 0; S.cx = 250; S.cy = 600; S.c = 0; S.tries = 0; S.tx = 0; S.wait = 0; } const ox = S.cx, oy = S.cy, oc = S.c; const toward = (v, goal, sp) => v < goal ? Math.min(goal, v + sp * dt) : Math.max(goal, v - sp * dt); if (S.phase === 0) { if (!S.tx) { const top = W.balls().filter(b => b.x < 740).sort((a, b) => a.y - b.y).slice(0, 4); const p = top[ctx.rng.int(top.length)]; S.tx = Math.max(200, Math.min(690, p.x + ctx.rng.range(-30, 30))); } S.cx = toward(S.cx, S.tx, 360); if (S.cx === S.tx) S.phase = 1; } else if (S.phase === 1) { S.cy = toward(S.cy, 1240, 330); const hit = W.balls().some(b => Math.hypot(b.x - S.cx, b.y - (S.cy + 40)) < b.r + 26); if (hit || S.cy >= 1240) { S.phase = 2; S.wait = 0; } } else if (S.phase === 2) { S.c = toward(S.c, 1, 1.8); if (S.c === 1) S.phase = 3; } else if (S.phase === 3) { S.cy = toward(S.cy, 600, 240); if (S.cy === 600) S.phase = 4; if (!S.grip) S.grip = ctx.rng.range(0.75, 1); if (S.cy < 1000) S.c = toward(S.c, S.grip, 0.6); } else if (S.phase === 4) { S.cx = toward(S.cx, 860, 300); if (S.cx === 860) S.phase = 5; } else if (S.phase === 5) { S.c = toward(S.c, 0, 2.5); if (S.c === 0) { S.wait += dt; if (S.wait > 0.5) { S.phase = 6; } } } else if (S.phase === 6) { S.cx = toward(S.cx, 250, 400); if (S.cx === 250) { S.tries++; S.tx = 0; S.grip = 0; S.phase = S.tries < 3 ? 0 : 7; } } const vx = (S.cx - ox) / dt, vy = (S.cy - oy) / dt; const set = (s, x1, y1, x2, y2, mvx, mvy) => { s.x1 = x1; s.y1 = y1; s.x2 = x2; s.y2 = y2; s.mvx = mvx; s.mvy = mvy; }; set(P[5], S.cx, 480, S.cx, S.cy, vx, vy); const cl = (S.c - oc) / dt * 40; set(P[6], S.cx - 30, S.cy, S.cx - 60 + 40 * S.c, S.cy + 110, vx + cl * 0.5, vy); set(P[7], S.cx + 30, S.cy, S.cx + 60 - 40 * S.c, S.cy + 110, vx - cl * 0.5, vy); set(P[8], S.cx, S.cy, S.cx, S.cy, vx, vy);"
+      },
+      "story": "slow-burn",
+      "target": 8
+    },
+    {
+      "name": "Vaporwave",
+      "emoji": "🌴",
+      "kind": "look",
+      "note": "Pink and cyan, retro grid.",
+      "seed": 463,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "vaporwave"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 387,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 436,
+      "modifiers": [
+        "lofi"
+      ]
+    }
+  ]
+}

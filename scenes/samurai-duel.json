@@ -1,0 +1,104 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "rivals",
+  "seed": 104,
+  "title": "One cut",
+  "category": "battle",
+  "description": "Two swordsmen in ink and red on rice paper, autumn leaves falling. Neither moves first. Then both do.",
+  "tags": [
+    "samurai",
+    "duel",
+    "ink",
+    "cinematic"
+  ],
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 360,
+      "thickness": 14,
+      "spin": 0,
+      "gaps": [],
+      "color": "#ffd1dc"
+    },
+    {
+      "type": "ball",
+      "radius": 32,
+      "speed": 850,
+      "hp": 12,
+      "labels": [
+        "Kage"
+      ],
+      "color": "#1b1b1b",
+      "x": 440,
+      "y": 900,
+      "weapon": {
+        "kind": "sword",
+        "length": 85,
+        "spin": 3.6
+      }
+    },
+    {
+      "type": "ball",
+      "radius": 32,
+      "speed": 850,
+      "hp": 12,
+      "labels": [
+        "Hikari"
+      ],
+      "color": "#c1121f",
+      "x": 640,
+      "y": 1020,
+      "weapon": {
+        "kind": "sword",
+        "length": 75,
+        "spin": 3.0
+      }
+    }
+  ],
+  "style": {
+    "background": "#efe6d2",
+    "ringColor": "#2b2b2b",
+    "trail": 0.6,
+    "trailStyle": "ribbon",
+    "glow": false,
+    "grain": true,
+    "vignette": true,
+    "backdrop": "snow",
+    "backdropColor": "#c1121f",
+    "ballStyle": "flat"
+  },
+  "audio": {
+    "melody": "pentatonic",
+    "instrument": "pluck",
+    "volume": 0.5,
+    "climax": "gong",
+    "reverb": 0.4,
+    "drone": "wind",
+    "droneVolume": 0.35
+  },
+  "overlay": {
+    "title": "One cut",
+    "font": "serif",
+    "textColor": "#1b1b1b",
+    "counter": "none",
+    "endCard": "Bow.",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Dawn. A grove of maples.",
+        "for": 2.6
+      },
+      {
+        "at": 3.2,
+        "text": "Neither of them moves first.",
+        "for": 3
+      },
+      {
+        "on": "strike",
+        "nth": 1,
+        "text": "First blood.",
+        "for": 2
+      }
+    ]
+  }
+}

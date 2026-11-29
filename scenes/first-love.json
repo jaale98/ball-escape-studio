@@ -1,0 +1,49 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "long-distance",
+  "seed": 373,
+  "title": "First love",
+  "category": "surreal",
+  "description": "Year nine. Two seats apart by the window, each stuck in their own circle. Every bounce brings them a little closer.",
+  "tags": [
+    "feelings",
+    "love",
+    "nostalgia",
+    "calm"
+  ],
+  "style": {
+    "background": "#ffe5ec",
+    "ringColor": "#ffb3c6",
+    "trail": 0.7,
+    "trailStyle": "ribbon",
+    "glow": false,
+    "backdrop": "snow",
+    "backdropColor": "#ff8fab"
+  },
+  "audio": {
+    "melody": "midi:canon-in-d",
+    "instrument": "piano",
+    "volume": 0.5,
+    "reverb": 0.5,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "First love",
+    "font": "serif",
+    "textColor": "#590d22",
+    "counter": "none",
+    "endCard": "They still talk.",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Year nine. Second row, by the window.",
+        "for": 3
+      },
+      {
+        "at": 10,
+        "text": "Neither of them says anything.",
+        "for": 3
+      }
+    ]
+  }
+}

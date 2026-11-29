@@ -1,0 +1,55 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "it-hears-you",
+  "seed": 567,
+  "title": "Silent running",
+  "category": "horror",
+  "description": "A submarine creeping out of four rings of black water. Something out there hunts by sound, and every bump against the hull is a ping.",
+  "tags": [
+    "submarine",
+    "ocean",
+    "horror",
+    "sound"
+  ],
+  "style": {
+    "background": "#000814",
+    "ringColor": "#003566",
+    "trail": 0.5,
+    "backdrop": "bokeh",
+    "backdropColor": "#00b4d8",
+    "darkness": 0.8,
+    "light": 200
+  },
+  "audio": {
+    "instrument": "glass",
+    "transpose": -7,
+    "volume": 0.55,
+    "drone": "hum",
+    "droneVolume": 0.5,
+    "escapeStyle": "static",
+    "reverb": 0.6
+  },
+  "overlay": {
+    "title": "Rig for silent running",
+    "font": "mono",
+    "counter": "ringsLeft",
+    "endCard": "Surfaced.",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Depth: 400 m.",
+        "for": 2.4
+      },
+      {
+        "at": 3,
+        "text": "It hears the hull.",
+        "for": 2.6
+      },
+      {
+        "on": "escape",
+        "text": "Layer {n} cleared.",
+        "for": 1.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Twitchy",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Faster players: harder to stay still.",
+      "seed": 2,
+      "patch": {
+        "world": {
+          "speedScale": 1.25
+        }
+      },
+      "target": 30
+    },
+    {
+      "name": "Strict Simon",
+      "emoji": "🧐",
+      "kind": "twist",
+      "note": "The traps catch anyone even drifting the wrong way.",
+      "seed": 9,
+      "patch": {
+        "overlay": {
+          "title": "Simon is strict today"
+        }
+      },
+      "set": {
+        "timeline.0.script": "const S = ctx.state; const W = ctx.world; const t = ctx.time; const C = [[2.0, \"g\", 0, 700], [5.5, \"g\", -700, 0], [9.0, \"trap\", 0, -1], [12.5, \"freeze\", 0, 0], [15.0, \"g\", 700, 0], [18.5, \"trap\", -1, 0], [22.0, \"g\", 0, 0], [25.5, \"trap\", 0, 1], [29.0, \"g\", 0, -700], [32.5, \"trap\", 1, 0], [36.0, \"g\", 0, 700], [39.5, \"trap\", 0, -1]]; S.i = S.i || 0; S.thaw = S.thaw || 0; if (S.thaw && t >= S.thaw) { S.thaw = 0; for (const b of W.balls()) { const a = ctx.rng.range(0, 6.2832); W.setVelocity(b, Math.cos(a) * 420, Math.sin(a) * 420); } } if (S.i >= C.length || t < C[S.i][0]) return; const [at, kind, x, y] = C[S.i++]; if (kind === 'g') W.gravity(x, y); else if (kind === 'freeze') { for (const b of W.balls()) W.setVelocity(b, 0, 0); W.gravity(0, 0); S.thaw = t + 1.2; } else { const live = W.balls(); const out = live.filter(b => b.vx * x + b.vy * y > 40); if (out.length >= live.length) out.sort((p, q) => (p.vx * x + p.vy * y) - (q.vx * x + q.vy * y)).shift(); for (const b of out) W.kill(b); }"
+      },
+      "target": 25
+    },
+    {
+      "name": "Bubblegum",
+      "emoji": "🫧",
+      "kind": "look",
+      "note": "Bubblegum pinks.",
+      "seed": 40,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "bubblegum"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 44,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 45,
+      "modifiers": [
+        "arcade"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "hexagon-escape",
+  "seed": 621,
+  "title": "Pump 4, 3:07 a.m.",
+  "category": "horror",
+  "description": "A gas station at 3 a.m., one flickering tube light, the buzz of the cooler. A ball that wants to go home.",
+  "tags": [
+    "liminal",
+    "3am",
+    "analog",
+    "flicker"
+  ],
+  "style": {
+    "background": "#0a0a0a",
+    "ringColor": "#c9ada7",
+    "trail": 0.5,
+    "darkness": 0.75,
+    "light": 230,
+    "flicker": true,
+    "grain": true,
+    "scanlines": true
+  },
+  "audio": {
+    "instrument": "glass",
+    "volume": 0.45,
+    "drone": "hum",
+    "droneVolume": 0.6,
+    "reverb": 0.3
+  },
+  "overlay": {
+    "title": "Pump 4, 3:07 a.m.",
+    "font": "mono",
+    "counter": "none",
+    "vhs": true,
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "“We close at 3.”",
+        "for": 2.4
+      },
+      {
+        "at": 12,
+        "text": "The cooler keeps humming.",
+        "for": 2.8
+      }
+    ]
+  }
+}

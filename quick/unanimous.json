@@ -1,0 +1,66 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Fast forward",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everything moves a third faster.",
+      "seed": 82,
+      "patch": {
+        "world": {
+          "speedScale": 1.25
+        }
+      },
+      "target": 22
+    },
+    {
+      "name": "Persuasive",
+      "emoji": "🗣️",
+      "kind": "twist",
+      "note": "Every argument is twice as convincing.",
+      "seed": 542,
+      "patch": {
+        "overlay": {
+          "title": "Very persuasive jurors"
+        }
+      },
+      "set": {
+        "rules.0.do.0.chance": 0.36
+      }
+    },
+    {
+      "name": "Mono",
+      "emoji": "🖤",
+      "kind": "look",
+      "note": "Black and white.",
+      "seed": 151,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "mono"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 325,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 190,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

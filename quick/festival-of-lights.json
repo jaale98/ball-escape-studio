@@ -1,0 +1,70 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Fast forward",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everything moves a third faster.",
+      "seed": 300,
+      "patch": {
+        "world": {
+          "speedScale": 1.25
+        }
+      },
+      "target": 12
+    },
+    {
+      "name": "Brighter",
+      "emoji": "🎆",
+      "kind": "twist",
+      "note": "Every bounce also speeds the flames up.",
+      "seed": 591,
+      "patch": {
+        "overlay": {
+          "title": "Faster, brighter"
+        }
+      },
+      "modifiers": [
+        {
+          "use": "speed-up",
+          "factor": 1.01,
+          "max": 1300
+        }
+      ]
+    },
+    {
+      "name": "Gold",
+      "emoji": "🥇",
+      "kind": "look",
+      "note": "Gold on black.",
+      "seed": 244,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "gold"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 560,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 383,
+      "modifiers": [
+        "dreamcore"
+      ]
+    }
+  ]
+}

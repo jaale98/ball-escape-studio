@@ -1,0 +1,70 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Doomscroll",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everything faster.",
+      "seed": 39,
+      "patch": {
+        "world": {
+          "speedScale": 1.3
+        }
+      },
+      "target": 22
+    },
+    {
+      "name": "More of them",
+      "emoji": "📱",
+      "kind": "twist",
+      "note": "It doesn’t stop at 128.",
+      "seed": 1,
+      "patch": {
+        "overlay": {
+          "title": "More, more, more"
+        },
+        "world": {
+          "maxBalls": 260
+        }
+      },
+      "set": {
+        "timeline.0.script": "if (ctx.world.balls().length >= 200) {\n  ctx.world.do({do: 'freezeAll'});\n  ctx.world.end();\n}"
+      },
+      "target": 32
+    },
+    {
+      "name": "Mono",
+      "emoji": "🖤",
+      "kind": "look",
+      "note": "Black and white.",
+      "seed": 10,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "mono"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 22,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 25,
+      "modifiers": [
+        "dreamcore"
+      ]
+    }
+  ]
+}

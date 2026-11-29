@@ -1,0 +1,66 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Fast pour",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Faster mochi.",
+      "seed": 277,
+      "patch": {
+        "world": {
+          "speedScale": 1.3
+        }
+      },
+      "target": 22
+    },
+    {
+      "name": "Bigger squish",
+      "emoji": "🍡",
+      "kind": "twist",
+      "note": "Each merge grows a bit more.",
+      "seed": 268,
+      "patch": {
+        "overlay": {
+          "title": "Big squish"
+        }
+      },
+      "set": {
+        "modifiers.0.growth": 1.32
+      }
+    },
+    {
+      "name": "Pastel",
+      "emoji": "🎀",
+      "kind": "look",
+      "note": "Soft pastels.",
+      "seed": 371,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "pastel"
+        }
+      ]
+    },
+    {
+      "name": "ASMR",
+      "emoji": "🫧",
+      "kind": "vibe",
+      "note": "Soft close taps, no big hits, long silky trails.",
+      "seed": 436,
+      "modifiers": [
+        "asmr"
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 295,
+      "modifiers": [
+        "lofi"
+      ]
+    }
+  ]
+}

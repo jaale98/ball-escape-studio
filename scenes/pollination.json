@@ -1,0 +1,158 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "rent-is-due",
+  "seed": 611,
+  "title": "Pollination",
+  "category": "escape",
+  "description": "One bee, three flowers that bloom somewhere new every time she lands, and a hive that needs twelve visits before dusk.",
+  "tags": [
+    "cottagecore",
+    "nature",
+    "bees",
+    "clock"
+  ],
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 520,
+      "x2": 90,
+      "y2": 1400,
+      "thickness": 14,
+      "color": "#f1faee"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 520,
+      "x2": 990,
+      "y2": 1400,
+      "thickness": 14,
+      "color": "#f1faee"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 520,
+      "x2": 990,
+      "y2": 520,
+      "thickness": 14,
+      "color": "#f1faee"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1400,
+      "x2": 990,
+      "y2": 1400,
+      "thickness": 14,
+      "color": "#f1faee"
+    },
+    {
+      "type": "zone",
+      "x": 262,
+      "y": 682,
+      "width": 76,
+      "height": 76,
+      "shape": "circle",
+      "points": 100,
+      "once": false,
+      "look": "target",
+      "color": "#ff8fab",
+      "label": "🌸"
+    },
+    {
+      "type": "zone",
+      "x": 742,
+      "y": 1142,
+      "width": 76,
+      "height": 76,
+      "shape": "circle",
+      "points": 100,
+      "once": false,
+      "look": "target",
+      "color": "#ff8fab",
+      "label": "🌸"
+    },
+    {
+      "type": "zone",
+      "x": 662,
+      "y": 602,
+      "width": 76,
+      "height": 76,
+      "shape": "circle",
+      "points": 100,
+      "once": false,
+      "look": "target",
+      "color": "#ff8fab",
+      "label": "🌸"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 960,
+      "radius": 40,
+      "color": "#6a994e",
+      "boost": 1.15
+    },
+    {
+      "type": "peg",
+      "x": 320,
+      "y": 1150,
+      "radius": 26,
+      "color": "#6a994e",
+      "boost": 1.15
+    },
+    {
+      "type": "peg",
+      "x": 760,
+      "y": 780,
+      "radius": 26,
+      "color": "#6a994e",
+      "boost": 1.15
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 22,
+      "speed": 820,
+      "team": "honey",
+      "color": "#ffd60a",
+      "emoji": "🐝"
+    }
+  ],
+  "teams": [
+    {
+      "name": "honey",
+      "color": "#ffd60a",
+      "emoji": "🍯"
+    }
+  ],
+  "style": {
+    "background": "#386641",
+    "ringColor": "#f2e8cf",
+    "trail": 0.6,
+    "trailStyle": "ribbon",
+    "ballStyle": "glossy",
+    "backdrop": "snow",
+    "backdropColor": "#ffc8dd"
+  },
+  "audio": {
+    "instrument": "kalimba",
+    "volume": 0.5,
+    "melody": "midi:morning-mood",
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Twelve flowers before dusk",
+    "font": "serif",
+    "counter": "score",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "A warm afternoon in the garden.",
+        "for": 2.8
+      }
+    ]
+  }
+}

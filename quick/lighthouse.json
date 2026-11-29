@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 272,
+      "story": "last-second",
+      "target": 34.75
+    },
+    {
+      "name": "Dying light",
+      "emoji": "🔦",
+      "kind": "twist",
+      "note": "The lamp shrinks to almost nothing.",
+      "seed": 250,
+      "patch": {
+        "overlay": {
+          "title": "The lamp is failing"
+        },
+        "style": {
+          "lightEnd": 70
+        }
+      }
+    },
+    {
+      "name": "Abyss",
+      "emoji": "🕳️",
+      "kind": "look",
+      "note": "Black water and faint light.",
+      "seed": 49,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "abyss"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 393,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Music box",
+      "emoji": "🎠",
+      "kind": "vibe",
+      "note": "A worn music box plays every bounce.",
+      "seed": 394,
+      "modifiers": [
+        "music-box"
+      ]
+    }
+  ]
+}

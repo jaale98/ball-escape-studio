@@ -1,0 +1,68 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Calm day",
+      "emoji": "🍃",
+      "kind": "twist",
+      "note": "Gentler gusts: it comes down to fine margins.",
+      "seed": 474,
+      "patch": {
+        "overlay": {
+          "title": "A calm day for it"
+        }
+      },
+      "set": {
+        "timeline.0.script": "const S = ctx.state; const W = ctx.world; const t = ctx.time; if (S.k === undefined) { S.k = 0; S.next = 0.6; S.wind = 0; S.gust = 0; S.cur = -1; } if (t >= S.gust) { S.wind = ctx.rng.range(-260, 260); S.gust = t + ctx.rng.range(0.8, 1.8); W.gravity(S.wind, 650); } const all = W.balls(); const cur = all.find(b => b.id === S.cur); if (cur && !cur.anchored && cur.y > 1360) { const d = Math.abs(cur.x - 540); const pts = d < 25 ? 100 : d < 70 ? 50 : d < 130 ? 25 : d < 200 ? 10 : 0; W.setVelocity(cur, 0, 0); cur.anchored = true; cur.frozen = true; cur.locked = true; if (pts) W.score(cur, pts); else cur.label += ' ✗'; } if (S.k < 8 && t >= S.next) { const p = all.find(b => b.x < -100 && !b.anchored); if (p) { p.frozen = false; p.x = 540 + ctx.rng.range(-260, 260); p.y = 500; W.setVelocity(p, ctx.rng.range(-60, 60), 80); S.cur = p.id; } S.k++; S.next = t + 3.3; }"
+      }
+    },
+    {
+      "name": "Storm",
+      "emoji": "🌪️",
+      "kind": "twist",
+      "note": "Wild gusts blow divers all over the field.",
+      "seed": 22,
+      "patch": {
+        "overlay": {
+          "title": "Jumping into a storm"
+        }
+      },
+      "set": {
+        "timeline.0.script": "const S = ctx.state; const W = ctx.world; const t = ctx.time; if (S.k === undefined) { S.k = 0; S.next = 0.6; S.wind = 0; S.gust = 0; S.cur = -1; } if (t >= S.gust) { S.wind = ctx.rng.range(-900, 900); S.gust = t + ctx.rng.range(0.8, 1.8); W.gravity(S.wind, 650); } const all = W.balls(); const cur = all.find(b => b.id === S.cur); if (cur && !cur.anchored && cur.y > 1360) { const d = Math.abs(cur.x - 540); const pts = d < 25 ? 100 : d < 70 ? 50 : d < 130 ? 25 : d < 200 ? 10 : 0; W.setVelocity(cur, 0, 0); cur.anchored = true; cur.frozen = true; cur.locked = true; if (pts) W.score(cur, pts); else cur.label += ' ✗'; } if (S.k < 8 && t >= S.next) { const p = all.find(b => b.x < -100 && !b.anchored); if (p) { p.frozen = false; p.x = 540 + ctx.rng.range(-260, 260); p.y = 500; W.setVelocity(p, ctx.rng.range(-60, 60), 80); S.cur = p.id; } S.k++; S.next = t + 3.3; }"
+      }
+    },
+    {
+      "name": "Sunset",
+      "emoji": "🌅",
+      "kind": "look",
+      "note": "Warm sunset colors.",
+      "seed": 152,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "sunset"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 143,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🔥",
+      "kind": "vibe",
+      "note": "A 3-2-1, slow motion at the climax, a bass drop and confetti.",
+      "seed": 584,
+      "modifiers": [
+        "hype"
+      ]
+    }
+  ]
+}

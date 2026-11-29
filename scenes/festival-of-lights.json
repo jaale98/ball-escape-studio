@@ -1,0 +1,62 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "split-swarm",
+  "seed": 29,
+  "title": "Festival of lights",
+  "category": "satisfying",
+  "description": "One small flame. Every bounce it splits, until sixty-four lights fill the dark for Diwali.",
+  "tags": [
+    "diwali",
+    "lights",
+    "festival",
+    "satisfying"
+  ],
+  "modifiers": [
+    {
+      "use": "split",
+      "min": 6,
+      "max": 400
+    }
+  ],
+  "style": {
+    "background": "#1a0f00",
+    "palette": [
+      "#ffb703",
+      "#fb8500",
+      "#ffd166",
+      "#ff006e",
+      "#f72585",
+      "#ffe066"
+    ],
+    "ringColor": "#ffb703",
+    "bloom": true,
+    "backdrop": "bokeh",
+    "backdropColor": "#ffb703",
+    "trail": 0.6
+  },
+  "audio": {
+    "instrument": "pluck",
+    "pitchBy": "size",
+    "volume": 0.47,
+    "bounceSpacing": 0.085,
+    "hitSound": false,
+    "reverb": 0.3
+  },
+  "overlay": {
+    "title": "One light becomes many",
+    "font": "serif",
+    "counter": "balls",
+    "endCard": "Happy Diwali ✨",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Light one diya.",
+        "for": 2.4
+      }
+    ]
+  },
+  "world": {
+    "speedScale": 1.008,
+    "spinScale": 1.019
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "hexagon-escape",
+  "seed": 329,
+  "title": "The mall is still open",
+  "category": "surreal",
+  "description": "A spinning food court under a pink sunset, a fountain that still runs, and a synth playing to no one. The mall is still open.",
+  "tags": [
+    "vaporwave",
+    "liminal",
+    "nostalgia",
+    "dreamcore"
+  ],
+  "style": {
+    "background": "#2d0a31",
+    "ringColor": "#ff71ce",
+    "trail": 0.65,
+    "backdrop": "sun",
+    "theme": "vaporwave",
+    "ballStyle": "glossy"
+  },
+  "audio": {
+    "melody": "midi:canon-in-d",
+    "instrument": "synth",
+    "volume": 0.45,
+    "reverb": 0.8,
+    "transpose": -3
+  },
+  "overlay": {
+    "title": "The mall is still open",
+    "font": "serif",
+    "counter": "none",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Food court: closed.",
+        "for": 2.6
+      },
+      {
+        "at": 8,
+        "text": "The fountain still runs.",
+        "for": 2.6
+      },
+      {
+        "at": 18,
+        "text": "Nobody comes here anymore.",
+        "for": 3
+      }
+    ]
+  }
+}

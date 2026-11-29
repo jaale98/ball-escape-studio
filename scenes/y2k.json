@@ -1,0 +1,60 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "ring-escape",
+  "seed": 393,
+  "title": "It’s 1999",
+  "category": "escape",
+  "description": "Chrome rings, bubblegum colors and a dial-up countdown to the new millennium. Will the ball make it out before the bug hits?",
+  "tags": [
+    "y2k",
+    "nostalgia",
+    "chrome",
+    "internet"
+  ],
+  "style": {
+    "background": "#1b1b3a",
+    "ringColor": "#c0c0c0",
+    "trail": 0.6,
+    "ballStyle": "glass",
+    "ringStyle": "double",
+    "bloom": true,
+    "backdrop": "grid",
+    "palette": [
+      "#ff70a6",
+      "#70d6ff",
+      "#ffd670",
+      "#e9ff70",
+      "#c77dff"
+    ]
+  },
+  "audio": {
+    "melody": "midi:ode-to-joy",
+    "instrument": "pop",
+    "volume": 0.5,
+    "escapeStyle": "glitch"
+  },
+  "overlay": {
+    "title": "It’s 1999",
+    "font": "rounded",
+    "counter": "ringsLeft",
+    "endCard": "Happy 2000 ✨",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Connecting… 56k",
+        "for": 2.4
+      },
+      {
+        "on": "escape",
+        "nth": 1,
+        "text": "You’ve got mail.",
+        "for": 1.8
+      },
+      {
+        "at": 20,
+        "text": "The bug is coming.",
+        "for": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "curling",
+  "seed": 304,
+  "title": "Penguin curling",
+  "category": "teams",
+  "description": "Eight penguins belly-slide up the ice one at a time, knocking each other out of the house. Closest to the button wins the fish.",
+  "tags": [
+    "winter",
+    "animals",
+    "sports",
+    "cute"
+  ],
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 200,
+      "y1": 480,
+      "x2": 200,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#a8dadc"
+    },
+    {
+      "type": "wall",
+      "x1": 880,
+      "y1": 480,
+      "x2": 880,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#a8dadc"
+    },
+    {
+      "type": "wall",
+      "x1": 200,
+      "y1": 480,
+      "x2": 880,
+      "y2": 480,
+      "thickness": 12,
+      "color": "#a8dadc"
+    },
+    {
+      "type": "wall",
+      "x1": 200,
+      "y1": 1440,
+      "x2": 880,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#a8dadc"
+    },
+    {
+      "type": "zone",
+      "x": 370,
+      "y": 530,
+      "width": 340,
+      "height": 340,
+      "shape": "circle",
+      "look": "target",
+      "color": "#457b9d"
+    },
+    {
+      "type": "zone",
+      "x": 516,
+      "y": 676,
+      "width": 48,
+      "height": 48,
+      "shape": "circle",
+      "look": "fill",
+      "color": "#ffffff"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "red",
+      "x": 118,
+      "y": 760,
+      "emoji": "🐧"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "red",
+      "x": 118,
+      "y": 870,
+      "emoji": "🐧"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "red",
+      "x": 118,
+      "y": 980,
+      "emoji": "🐧"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "red",
+      "x": 118,
+      "y": 1090,
+      "emoji": "🐧"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "yellow",
+      "x": 962,
+      "y": 760,
+      "emoji": "🐧"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "yellow",
+      "x": 962,
+      "y": 870,
+      "emoji": "🐧"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "yellow",
+      "x": 962,
+      "y": 980,
+      "emoji": "🐧"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "yellow",
+      "x": 962,
+      "y": 1090,
+      "emoji": "🐧"
+    }
+  ],
+  "style": {
+    "background": "#caf0f8",
+    "ringColor": "#90e0ef",
+    "trail": 0.3,
+    "glow": false,
+    "ballStyle": "glossy",
+    "backdrop": "snow",
+    "backdropColor": "#ffffff"
+  },
+  "audio": {
+    "instrument": "glass",
+    "volume": 0.5,
+    "climax": "swell",
+    "melody": "midi:twinkle-twinkle"
+  },
+  "overlay": {
+    "title": "Penguin curling",
+    "font": "rounded",
+    "textColor": "#03045e",
+    "counter": "score",
+    "captions": [
+      {
+        "at": 0.2,
+        "text": "The prize: one fish. 🐟",
+        "for": 2.6
+      },
+      {
+        "on": "score",
+        "nth": 1,
+        "text": "{team} gets the fish!",
+        "for": 3
+      }
+    ]
+  }
+}

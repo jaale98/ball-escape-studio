@@ -1,0 +1,79 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "ring-escape",
+  "seed": 1140,
+  "title": "The keeper",
+  "category": "escape",
+  "description": "A storm, a lighthouse and five rings of black rock. The light only reaches so far. Keep the lamp lit until the boat is out.",
+  "tags": [
+    "storm",
+    "sea",
+    "dark",
+    "escape"
+  ],
+  "entities": [
+    {
+      "type": "nested",
+      "count": 5,
+      "inner": 150,
+      "outer": 470,
+      "spin": 1.4,
+      "spinFalloff": 0.8,
+      "gapWidth": 46,
+      "gapShrink": 3,
+      "gapOffset": 130,
+      "colors": [
+        "#f6f0dc",
+        "#e1e6b6",
+        "#b8df8c",
+        "#89cb82",
+        "#66b799"
+      ]
+    },
+    {
+      "type": "ball",
+      "radius": 16,
+      "speed": 800,
+      "color": "#f8f9fa",
+      "emoji": "⛵"
+    }
+  ],
+  "style": {
+    "background": "#03045e",
+    "ringColor": "#495057",
+    "trail": 0.6,
+    "darkness": 0.82,
+    "light": 260,
+    "lightEnd": 140,
+    "backdrop": "rain",
+    "backdropColor": "#90e0ef",
+    "vignette": true
+  },
+  "audio": {
+    "melody": "midi:amazing-grace",
+    "instrument": "bell",
+    "volume": 0.5,
+    "drone": "rain",
+    "droneVolume": 0.5,
+    "reverb": 0.5
+  },
+  "overlay": {
+    "title": "Keep the light on",
+    "font": "serif",
+    "counter": "ringsLeft",
+    "endCard": "Safe harbor.",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Storm warning. One boat still out.",
+        "for": 3
+      },
+      {
+        "on": "escape",
+        "nth": 4,
+        "text": "Almost to the harbor.",
+        "for": 2.2
+      }
+    ]
+  }
+}

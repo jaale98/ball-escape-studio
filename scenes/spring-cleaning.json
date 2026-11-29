@@ -1,0 +1,48 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "vortex-drain",
+  "seed": 313,
+  "title": "Spring cleaning",
+  "category": "forces",
+  "description": "Two hundred dust bunnies swirl into the vacuum from both sides of the room. Satisfying, in a domestic way.",
+  "tags": [
+    "cleaning",
+    "satisfying",
+    "pastel",
+    "vortex"
+  ],
+  "style": {
+    "background": "#fdf0d5",
+    "ringColor": "#c9ada7",
+    "trail": 0.4,
+    "glow": false,
+    "palette": [
+      "#adb5bd",
+      "#ced4da",
+      "#dee2e6",
+      "#b5a19b"
+    ]
+  },
+  "audio": {
+    "instrument": "pop",
+    "pitchBy": "height",
+    "hitSound": false,
+    "volume": 0.38,
+    "bounceSpacing": 0.105,
+    "drone": "hum",
+    "droneVolume": 0.2
+  },
+  "overlay": {
+    "title": "Spring cleaning",
+    "font": "rounded",
+    "textColor": "#3d405b",
+    "counter": "swallowed",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Under the couch, again.",
+        "for": 2.6
+      }
+    ]
+  }
+}

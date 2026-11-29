@@ -1,0 +1,67 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Fast forward",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everything moves a third faster.",
+      "seed": 95,
+      "patch": {
+        "world": {
+          "speedScale": 1.25
+        }
+      },
+      "target": 20
+    },
+    {
+      "name": "Aces",
+      "emoji": "🎯",
+      "kind": "twist",
+      "note": "Faster-firing guns on both sides.",
+      "seed": 39,
+      "patch": {
+        "overlay": {
+          "title": "Aces only"
+        }
+      },
+      "set": {
+        "entities.1.weapon.fireEvery": 1.2,
+        "entities.2.weapon.fireEvery": 1.2
+      }
+    },
+    {
+      "name": "Cyberpunk",
+      "emoji": "🌆",
+      "kind": "look",
+      "note": "Hot pink and electric cyan.",
+      "seed": 347,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "cyberpunk"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 173,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🔥",
+      "kind": "vibe",
+      "note": "A 3-2-1, slow motion at the climax, a bass drop and confetti.",
+      "seed": 175,
+      "modifiers": [
+        "hype"
+      ]
+    }
+  ]
+}

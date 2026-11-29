@@ -1,0 +1,196 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Claw machine",
+  "category": "satisfying",
+  "description": "Three tries at the claw machine. It aims, drops, grabs, and lifts with the grip of a wet paper towel. Will a plushie make the chute?",
+  "tags": [
+    "arcade",
+    "satisfying",
+    "clock",
+    "script"
+  ],
+  "seed": 208,
+  "teams": [
+    {
+      "name": "prizes",
+      "color": "#ffafcc"
+    }
+  ],
+  "clock": {
+    "seconds": 29,
+    "final": 6
+  },
+  "duration": {
+    "endOn": "score",
+    "target": 1,
+    "tail": 3
+  },
+  "world": {
+    "gravity": 1200,
+    "keepEnergy": false,
+    "restitution": 0.15,
+    "friction": 0.2,
+    "damping": 0.4
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 120,
+      "y1": 480,
+      "x2": 120,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#bde0fe"
+    },
+    {
+      "type": "wall",
+      "x1": 960,
+      "y1": 480,
+      "x2": 960,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#bde0fe"
+    },
+    {
+      "type": "wall",
+      "x1": 120,
+      "y1": 480,
+      "x2": 960,
+      "y2": 480,
+      "thickness": 14,
+      "color": "#bde0fe"
+    },
+    {
+      "type": "wall",
+      "x1": 120,
+      "y1": 1420,
+      "x2": 960,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#bde0fe"
+    },
+    {
+      "type": "wall",
+      "x1": 760,
+      "y1": 1060,
+      "x2": 760,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#bde0fe"
+    },
+    {
+      "type": "wall",
+      "x1": 250,
+      "y1": 480,
+      "x2": 250,
+      "y2": 600,
+      "thickness": 6,
+      "color": "#adb5bd"
+    },
+    {
+      "type": "wall",
+      "x1": 220,
+      "y1": 600,
+      "x2": 190,
+      "y2": 710,
+      "thickness": 14,
+      "color": "#ffd60a"
+    },
+    {
+      "type": "wall",
+      "x1": 280,
+      "y1": 600,
+      "x2": 310,
+      "y2": 710,
+      "thickness": 14,
+      "color": "#ffd60a"
+    },
+    {
+      "type": "peg",
+      "x": 250,
+      "y": 600,
+      "radius": 24,
+      "color": "#ffd60a"
+    },
+    {
+      "type": "zone",
+      "x": 770,
+      "y": 1330,
+      "width": 180,
+      "height": 84,
+      "look": "fill",
+      "color": "#7cff6b",
+      "label": "PRIZE"
+    },
+    {
+      "type": "ball",
+      "count": 16,
+      "radius": 32,
+      "speed": 0,
+      "x": 440,
+      "y": 1250,
+      "spread": 150,
+      "team": "prizes",
+      "color": "#ffe5ec",
+      "emojis": [
+        "🧸",
+        "🐻",
+        "🦄",
+        "🐸",
+        "🐙",
+        "🦖",
+        "🐷",
+        "🐰",
+        "🐼",
+        "🦊",
+        "🐨",
+        "🐯",
+        "🐶",
+        "🐱",
+        "🐵",
+        "🐧"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "on": "zone",
+      "script": "ctx.world.score(ctx.ball, 1);"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.004166666666666667,
+      "script": "const S = ctx.state; const W = ctx.world; const dt = 1 / 240; const P = W.solids(); if (S.phase === undefined) { S.phase = 0; S.cx = 250; S.cy = 600; S.c = 0; S.tries = 0; S.tx = 0; S.wait = 0; } const ox = S.cx, oy = S.cy, oc = S.c; const toward = (v, goal, sp) => v < goal ? Math.min(goal, v + sp * dt) : Math.max(goal, v - sp * dt); if (S.phase === 0) { if (!S.tx) { const top = W.balls().filter(b => b.x < 740).sort((a, b) => a.y - b.y).slice(0, 4); const p = top[ctx.rng.int(top.length)]; S.tx = Math.max(200, Math.min(690, p.x + ctx.rng.range(-30, 30))); } S.cx = toward(S.cx, S.tx, 360); if (S.cx === S.tx) S.phase = 1; } else if (S.phase === 1) { S.cy = toward(S.cy, 1240, 330); const hit = W.balls().some(b => Math.hypot(b.x - S.cx, b.y - (S.cy + 40)) < b.r + 26); if (hit || S.cy >= 1240) { S.phase = 2; S.wait = 0; } } else if (S.phase === 2) { S.c = toward(S.c, 1, 1.8); if (S.c === 1) S.phase = 3; } else if (S.phase === 3) { S.cy = toward(S.cy, 600, 240); if (S.cy === 600) S.phase = 4; if (!S.grip) S.grip = ctx.rng.range(0.55, 0.9); if (S.cy < 1000) S.c = toward(S.c, S.grip, 0.6); } else if (S.phase === 4) { S.cx = toward(S.cx, 860, 300); if (S.cx === 860) S.phase = 5; } else if (S.phase === 5) { S.c = toward(S.c, 0, 2.5); if (S.c === 0) { S.wait += dt; if (S.wait > 0.5) { S.phase = 6; } } } else if (S.phase === 6) { S.cx = toward(S.cx, 250, 400); if (S.cx === 250) { S.tries++; S.tx = 0; S.grip = 0; S.phase = S.tries < 3 ? 0 : 7; } } const vx = (S.cx - ox) / dt, vy = (S.cy - oy) / dt; const set = (s, x1, y1, x2, y2, mvx, mvy) => { s.x1 = x1; s.y1 = y1; s.x2 = x2; s.y2 = y2; s.mvx = mvx; s.mvy = mvy; }; set(P[5], S.cx, 480, S.cx, S.cy, vx, vy); const cl = (S.c - oc) / dt * 40; set(P[6], S.cx - 30, S.cy, S.cx - 60 + 40 * S.c, S.cy + 110, vx + cl * 0.5, vy); set(P[7], S.cx + 30, S.cy, S.cx + 60 - 40 * S.c, S.cy + 110, vx - cl * 0.5, vy); set(P[8], S.cx, S.cy, S.cx, S.cy, vx, vy);"
+    }
+  ],
+  "style": {
+    "background": "#3c096c",
+    "ringColor": "#bde0fe",
+    "trail": 0.1,
+    "glow": false,
+    "ballStyle": "glossy",
+    "backdrop": "bokeh",
+    "backdropColor": "#ff70a6"
+  },
+  "audio": {
+    "instrument": "chip",
+    "volume": 0.4,
+    "melody": "midi:the-entertainer",
+    "bounceSpacing": 0.12,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Three tries",
+    "font": "rounded",
+    "counter": "none",
+    "zones": false,
+    "captions": [
+      {
+        "on": "score",
+        "text": "{label} is coming home!",
+        "for": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Faster riff",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everyone moves faster.",
+      "seed": 18,
+      "patch": {
+        "world": {
+          "speedScale": 1.25
+        }
+      },
+      "target": 20
+    },
+    {
+      "name": "Wall of death",
+      "emoji": "🤘",
+      "kind": "twist",
+      "note": "Twice as many in the pit.",
+      "seed": 7,
+      "patch": {
+        "overlay": {
+          "title": "Wall of death"
+        },
+        "world": {
+          "maxBalls": 120
+        }
+      },
+      "set": {
+        "entities.1.count": 50,
+        "entities.1.radius": 15
+      }
+    },
+    {
+      "name": "Lava",
+      "emoji": "🌋",
+      "kind": "look",
+      "note": "Molten reds and oranges.",
+      "seed": 14,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "lava"
+        }
+      ]
+    },
+    {
+      "name": "Glitch",
+      "emoji": "📺",
+      "kind": "vibe",
+      "note": "The frame tears into color-split slices on every big moment.",
+      "seed": 67,
+      "modifiers": [
+        "glitch"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 77,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

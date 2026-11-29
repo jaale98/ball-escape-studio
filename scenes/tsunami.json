@@ -1,0 +1,199 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "floor-is-lava",
+  "seed": 326,
+  "title": "High ground",
+  "category": "battle",
+  "description": "The sirens went off ten minutes ago. Eight people climb rooftops and water towers while the sea keeps coming in.",
+  "tags": [
+    "disaster",
+    "flood",
+    "rising",
+    "elimination"
+  ],
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 80,
+      "y2": 1460,
+      "thickness": 14,
+      "color": "#b0bec5"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 1460,
+      "thickness": 14,
+      "color": "#b0bec5"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 470,
+      "thickness": 14,
+      "color": "#b0bec5"
+    },
+    {
+      "type": "wall",
+      "x1": 130,
+      "y1": 1210,
+      "x2": 330,
+      "y2": 1210,
+      "thickness": 16,
+      "color": "#b0bec5"
+    },
+    {
+      "type": "wall",
+      "x1": 420,
+      "y1": 1120,
+      "x2": 640,
+      "y2": 1120,
+      "thickness": 16,
+      "color": "#b0bec5"
+    },
+    {
+      "type": "wall",
+      "x1": 730,
+      "y1": 1230,
+      "x2": 950,
+      "y2": 1230,
+      "thickness": 16,
+      "color": "#b0bec5"
+    },
+    {
+      "type": "wall",
+      "x1": 220,
+      "y1": 960,
+      "x2": 430,
+      "y2": 960,
+      "thickness": 16,
+      "color": "#b0bec5"
+    },
+    {
+      "type": "wall",
+      "x1": 640,
+      "y1": 930,
+      "x2": 860,
+      "y2": 930,
+      "thickness": 16,
+      "color": "#b0bec5"
+    },
+    {
+      "type": "wall",
+      "x1": 420,
+      "y1": 760,
+      "x2": 660,
+      "y2": 760,
+      "thickness": 16,
+      "color": "#b0bec5"
+    },
+    {
+      "type": "wall",
+      "x1": 120,
+      "y1": 700,
+      "x2": 280,
+      "y2": 700,
+      "thickness": 16,
+      "color": "#b0bec5"
+    },
+    {
+      "type": "wall",
+      "x1": 820,
+      "y1": 690,
+      "x2": 980,
+      "y2": 690,
+      "thickness": 16,
+      "color": "#b0bec5"
+    },
+    {
+      "type": "zone",
+      "x": 86,
+      "y": 1330,
+      "width": 908,
+      "height": 400,
+      "kill": true,
+      "look": "liquid",
+      "color": "#1e88e5",
+      "move": {
+        "dy": -600,
+        "period": 36,
+        "shape": "once",
+        "start": 1
+      }
+    },
+    {
+      "type": "ball",
+      "count": 8,
+      "radius": 18,
+      "speed": 420,
+      "x": 540,
+      "y": 620,
+      "spread": 100,
+      "lives": 3,
+      "labels": [
+        "Ada",
+        "Bo",
+        "Cy",
+        "Di",
+        "Ez",
+        "Flo",
+        "Gus",
+        "Hux"
+      ],
+      "colors": [
+        "#ffd23f",
+        "#4dd4ff",
+        "#7cff6b",
+        "#c77dff",
+        "#ff9f1c",
+        "#f15bb5",
+        "#ffffff",
+        "#00f5d4"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#263238",
+    "ringColor": "#b0bec5",
+    "trail": 0.45,
+    "ballStyle": "glossy",
+    "backdrop": "rain",
+    "backdropColor": "#90a4ae"
+  },
+  "audio": {
+    "melody": "midi:moonlight-sonata",
+    "instrument": "piano",
+    "volume": 0.5,
+    "drone": "rain",
+    "droneVolume": 0.5,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Get to high ground",
+    "font": "condensed",
+    "counter": "balls",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "⚠️ Tsunami warning. Move inland.",
+        "for": 3
+      },
+      {
+        "on": "respawn",
+        "text": "{label} was swept back.",
+        "for": 1.5
+      },
+      {
+        "on": "swallow",
+        "text": "{label} is gone. {left} left.",
+        "for": 2
+      }
+    ]
+  }
+}

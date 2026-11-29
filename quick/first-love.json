@@ -1,0 +1,66 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Fast forward",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everything a little quicker.",
+      "seed": 142,
+      "patch": {
+        "world": {
+          "speedScale": 1.25
+        }
+      },
+      "target": 16
+    },
+    {
+      "name": "Closer",
+      "emoji": "💞",
+      "kind": "twist",
+      "note": "A stronger pull between them.",
+      "seed": 329,
+      "patch": {
+        "overlay": {
+          "title": "Closer"
+        }
+      },
+      "set": {
+        "entities.3.strength": 220
+      }
+    },
+    {
+      "name": "Sakura",
+      "emoji": "🌸",
+      "kind": "look",
+      "note": "Cherry-blossom pinks.",
+      "seed": 305,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "sakura"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 175,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Music box",
+      "emoji": "🎠",
+      "kind": "vibe",
+      "note": "A worn music box plays every bounce.",
+      "seed": 416,
+      "modifiers": [
+        "music-box"
+      ]
+    }
+  ]
+}

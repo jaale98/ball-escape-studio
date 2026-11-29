@@ -1,0 +1,77 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "ring-escape",
+  "seed": 185,
+  "title": "Burnout",
+  "category": "escape",
+  "description": "Every wall it hits takes a little more out of it. Five rings to get through before it runs out of energy entirely.",
+  "tags": [
+    "feelings",
+    "relatable",
+    "slow",
+    "escape"
+  ],
+  "rules": [
+    {
+      "on": "bounce",
+      "do": [
+        {
+          "do": "speedUp",
+          "factor": 0.988,
+          "max": 3000
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background": "#2b2d42",
+    "ringColor": "#8d99ae",
+    "trail": 0.7,
+    "ballStyle": "flat",
+    "glow": false,
+    "grain": true
+  },
+  "audio": {
+    "melody": "midi:moonlight-sonata",
+    "instrument": "piano",
+    "volume": 0.45,
+    "reverb": 0.4
+  },
+  "overlay": {
+    "title": "Running on empty",
+    "font": "serif",
+    "counter": "ringsLeft",
+    "captions": [
+      {
+        "on": "escape",
+        "nth": 1,
+        "text": "Monday: done.",
+        "for": 2
+      },
+      {
+        "on": "escape",
+        "nth": 2,
+        "text": "Tuesday: done.",
+        "for": 2
+      },
+      {
+        "on": "escape",
+        "nth": 3,
+        "text": "Wednesday…",
+        "for": 2
+      },
+      {
+        "on": "escape",
+        "nth": 4,
+        "text": "Thursday.",
+        "for": 2
+      },
+      {
+        "on": "escape",
+        "nth": 5,
+        "text": "Friday.",
+        "for": 2.5
+      }
+    ]
+  }
+}

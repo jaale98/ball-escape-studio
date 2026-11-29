@@ -1,0 +1,68 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Updraft",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "They rise faster.",
+      "seed": 2,
+      "patch": {
+        "world": {
+          "speedScale": 1.4
+        }
+      }
+    },
+    {
+      "name": "Strong wind",
+      "emoji": "🌬️",
+      "kind": "twist",
+      "note": "A crosswind pushes the lanterns sideways.",
+      "seed": 3,
+      "patch": {
+        "overlay": {
+          "title": "A windy night"
+        },
+        "world": {
+          "gravity": [
+            -260,
+            -700
+          ]
+        }
+      }
+    },
+    {
+      "name": "Festive",
+      "emoji": "🎄",
+      "kind": "look",
+      "note": "Red, green and gold.",
+      "seed": 5,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "festive"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 6,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 8,
+      "modifiers": [
+        "dreamcore"
+      ]
+    }
+  ]
+}

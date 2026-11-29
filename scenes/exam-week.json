@@ -1,0 +1,97 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "brick-breaker",
+  "seed": 326,
+  "title": "Exam in 40 seconds",
+  "category": "destruction",
+  "entities": [
+    {
+      "type": "polygon",
+      "sides": 4,
+      "angle": 45,
+      "radius": 620,
+      "thickness": 14,
+      "spin": 0,
+      "open": []
+    },
+    {
+      "type": "brickwall",
+      "x1": 140,
+      "x2": 940,
+      "top": 560,
+      "rows": 5,
+      "cols": 7,
+      "height": 44,
+      "hp": 1,
+      "hpGrow": 1,
+      "colors": [
+        "#fff0ad",
+        "#ffd37c",
+        "#ffa566",
+        "#f37572",
+        "#cb6093"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 5,
+      "x": 540,
+      "y": 1280,
+      "spread": 120,
+      "radius": 14,
+      "speed": 1300,
+      "direction": -80,
+      "color": "#3a0ca3"
+    }
+  ],
+  "description": "The whole textbook as a wall of bricks and one ball cramming through it chapter by chapter before the exam.",
+  "tags": [
+    "school",
+    "relatable",
+    "study",
+    "clock"
+  ],
+  "style": {
+    "background": "#f8f9fa",
+    "ringColor": "#343a40",
+    "trail": 0.4,
+    "glow": false,
+    "palette": [
+      "#4361ee",
+      "#4895ef",
+      "#4cc9f0",
+      "#f72585",
+      "#7209b7",
+      "#3a0ca3"
+    ]
+  },
+  "audio": {
+    "instrument": "piano",
+    "melody": "midi:turkish-march",
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Exam in 40 seconds",
+    "font": "rounded",
+    "textColor": "#212529",
+    "counter": "bricks",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Chapter 1.",
+        "for": 2
+      },
+      {
+        "on": "break",
+        "every": 8,
+        "text": "Chapter {n}… wait.",
+        "for": 1.6
+      },
+      {
+        "at": 30,
+        "text": "Skim the rest.",
+        "for": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 513,
+      "story": "last-second",
+      "target": 24.75
+    },
+    {
+      "name": "Tough piñata",
+      "emoji": "🪅",
+      "kind": "twist",
+      "note": "Twice the hits to break it, and more time.",
+      "seed": 32,
+      "patch": {
+        "overlay": {
+          "title": "Built to last"
+        },
+        "clock": {
+          "seconds": 35
+        }
+      },
+      "set": {
+        "entities.5.hp": 90
+      }
+    },
+    {
+      "name": "Candy",
+      "emoji": "🍬",
+      "kind": "look",
+      "note": "Candy colors.",
+      "seed": 53,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "candy"
+        }
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🔥",
+      "kind": "vibe",
+      "note": "A 3-2-1, slow motion at the climax, a bass drop and confetti.",
+      "seed": 87,
+      "modifiers": [
+        "hype"
+      ]
+    },
+    {
+      "name": "Can-can",
+      "emoji": "🎵",
+      "kind": "sound",
+      "note": "Bounces play Can-can.",
+      "seed": 139,
+      "patch": {
+        "audio": {
+          "melody": "midi:can-can"
+        }
+      }
+    }
+  ]
+}

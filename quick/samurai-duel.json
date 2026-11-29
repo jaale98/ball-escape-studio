@@ -1,0 +1,69 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Quick draw",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Both blades move faster.",
+      "seed": 92,
+      "patch": {
+        "world": {
+          "speedScale": 1.3
+        }
+      },
+      "target": 15
+    },
+    {
+      "name": "Blades grow",
+      "emoji": "🗡️",
+      "kind": "twist",
+      "note": "Each hit lengthens the blade that lands it.",
+      "seed": 48,
+      "patch": {
+        "overlay": {
+          "title": "Each cut, a longer blade"
+        }
+      },
+      "modifiers": [
+        {
+          "use": "ball-size",
+          "factor": 1.15
+        }
+      ]
+    },
+    {
+      "name": "Mono",
+      "emoji": "🖤",
+      "kind": "look",
+      "note": "Black and white.",
+      "seed": 62,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "mono"
+        }
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 140,
+      "modifiers": [
+        "dreamcore"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 166,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

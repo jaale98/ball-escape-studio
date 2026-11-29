@@ -1,0 +1,72 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Late bell",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everyone rushes.",
+      "seed": 4,
+      "patch": {
+        "world": {
+          "speedScale": 1.3
+        }
+      },
+      "target": 26
+    },
+    {
+      "name": "Getting faster",
+      "emoji": "🏃",
+      "kind": "twist",
+      "note": "Every bounce speeds them up.",
+      "seed": 29,
+      "patch": {
+        "overlay": {
+          "title": "Everyone is in a hurry"
+        }
+      },
+      "modifiers": [
+        {
+          "use": "speed-up",
+          "factor": 1.01,
+          "max": 1100
+        }
+      ]
+    },
+    {
+      "name": "Candy",
+      "emoji": "🍬",
+      "kind": "look",
+      "note": "Candy colors.",
+      "seed": 6,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "candy"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 9,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Can-can",
+      "emoji": "🎵",
+      "kind": "sound",
+      "note": "Bounces play Can-can.",
+      "seed": 16,
+      "patch": {
+        "audio": {
+          "melody": "midi:can-can"
+        }
+      }
+    }
+  ]
+}

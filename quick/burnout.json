@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 156,
+      "story": "last-second",
+      "target": 34.75
+    },
+    {
+      "name": "Recovery",
+      "emoji": "☕",
+      "kind": "twist",
+      "note": "It tires half as fast.",
+      "seed": 438,
+      "patch": {
+        "overlay": {
+          "title": "One more coffee"
+        }
+      },
+      "set": {
+        "rules.0.do.0.factor": 0.994
+      }
+    },
+    {
+      "name": "Midnight",
+      "emoji": "🌙",
+      "kind": "look",
+      "note": "Deep midnight blues.",
+      "seed": 50,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "midnight"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 343,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 220,
+      "modifiers": [
+        "dreamcore"
+      ]
+    }
+  ]
+}

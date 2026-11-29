@@ -1,0 +1,141 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Unanimous",
+  "category": "teams",
+  "description": "Twelve jurors, six guilty and six not guilty, argue in a locked room. Every bump might change a mind. It has to be unanimous.",
+  "tags": [
+    "courtroom",
+    "drama",
+    "teams",
+    "takeover"
+  ],
+  "seed": 90,
+  "teams": [
+    {
+      "name": "guilty",
+      "color": "#9d0208",
+      "emoji": "👎",
+      "beats": [
+        "innocent"
+      ]
+    },
+    {
+      "name": "innocent",
+      "color": "#f8f9fa",
+      "emoji": "👍",
+      "beats": [
+        "guilty"
+      ]
+    }
+  ],
+  "duration": {
+    "max": 55,
+    "endOn": "oneTeam",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 140,
+      "y1": 600,
+      "x2": 140,
+      "y2": 1320,
+      "thickness": 18,
+      "color": "#6f4518"
+    },
+    {
+      "type": "wall",
+      "x1": 940,
+      "y1": 600,
+      "x2": 940,
+      "y2": 1320,
+      "thickness": 18,
+      "color": "#6f4518"
+    },
+    {
+      "type": "wall",
+      "x1": 140,
+      "y1": 600,
+      "x2": 940,
+      "y2": 600,
+      "thickness": 18,
+      "color": "#6f4518"
+    },
+    {
+      "type": "wall",
+      "x1": 140,
+      "y1": 1320,
+      "x2": 940,
+      "y2": 1320,
+      "thickness": 18,
+      "color": "#6f4518"
+    },
+    {
+      "type": "ball",
+      "count": 6,
+      "radius": 30,
+      "speed": 380,
+      "team": "guilty",
+      "x": 340,
+      "y": 960,
+      "spread": 150
+    },
+    {
+      "type": "ball",
+      "count": 6,
+      "radius": 30,
+      "speed": 380,
+      "team": "innocent",
+      "x": 740,
+      "y": 960,
+      "spread": 150
+    }
+  ],
+  "rules": [
+    {
+      "on": "hit",
+      "do": [
+        {
+          "do": "convert",
+          "chance": 0.18
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background": "#3e1f0d",
+    "ringColor": "#6f4518",
+    "trail": 0.25,
+    "glow": false,
+    "grain": true,
+    "vignette": true,
+    "ballStyle": "3d"
+  },
+  "audio": {
+    "melody": "midi:prelude-in-c",
+    "instrument": "piano",
+    "volume": 0.5,
+    "climax": "gong"
+  },
+  "overlay": {
+    "title": "12 jurors. One verdict.",
+    "font": "serif",
+    "counter": "teams",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "The jury is out.",
+        "for": 2.6
+      },
+      {
+        "on": "convert",
+        "every": 5,
+        "text": "Another one changes their mind.",
+        "for": 1.8
+      }
+    ]
+  }
+}

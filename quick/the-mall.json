@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 23,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "Escalator",
+      "emoji": "🛗",
+      "kind": "twist",
+      "note": "The food court spins twice as fast.",
+      "seed": 27,
+      "patch": {
+        "overlay": {
+          "title": "The escalator is broken"
+        },
+        "world": {
+          "spinScale": 2
+        }
+      }
+    },
+    {
+      "name": "Bubblegum",
+      "emoji": "🫧",
+      "kind": "look",
+      "note": "Bubblegum pinks.",
+      "seed": 19,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "bubblegum"
+        }
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 24,
+      "modifiers": [
+        "dreamcore"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 116,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

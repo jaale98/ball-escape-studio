@@ -1,0 +1,55 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "last-circle",
+  "seed": 427,
+  "title": "Mosh pit",
+  "category": "battle",
+  "description": "Thirty in the pit, the floor shrinking, every collision costs a point. Blood-red lights and a riff that keeps getting faster.",
+  "tags": [
+    "metal",
+    "music",
+    "battle",
+    "chaos"
+  ],
+  "style": {
+    "background": "#0a0000",
+    "palette": [
+      "#d00000",
+      "#9d0208",
+      "#e85d04",
+      "#ffba08",
+      "#370617",
+      "#ffffff"
+    ],
+    "ringColor": "#d00000",
+    "trail": 0.3,
+    "glitch": true,
+    "vignette": true,
+    "grain": true
+  },
+  "audio": {
+    "melody": "midi:hall-of-the-mountain-king",
+    "instrument": "synth",
+    "volume": 0.45,
+    "climax": "drop",
+    "hitSound": true,
+    "drone": "hum",
+    "droneVolume": 0.3
+  },
+  "camera": {
+    "shake": 1.2
+  },
+  "overlay": {
+    "title": "Mosh pit",
+    "font": "condensed",
+    "counter": "balls",
+    "captions": [
+      {
+        "on": "eliminate",
+        "every": 5,
+        "text": "{left} still standing.",
+        "for": 1.4
+      }
+    ]
+  }
+}

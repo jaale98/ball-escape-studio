@@ -1,0 +1,66 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Lightning round",
+      "emoji": "⚡",
+      "kind": "pace",
+      "note": "Twenty seconds on the clock.",
+      "seed": 60,
+      "patch": {
+        "clock": {
+          "seconds": 20
+        }
+      }
+    },
+    {
+      "name": "Eight a side",
+      "emoji": "🏖️",
+      "kind": "twist",
+      "note": "Eight players a side.",
+      "seed": 20,
+      "patch": {
+        "overlay": {
+          "title": "Eight a side"
+        }
+      },
+      "set": {
+        "entities.7.count": 8,
+        "entities.8.count": 8
+      }
+    },
+    {
+      "name": "Sunset",
+      "emoji": "🌅",
+      "kind": "look",
+      "note": "Warm sunset colors.",
+      "seed": 152,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "sunset"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 376,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🔥",
+      "kind": "vibe",
+      "note": "A 3-2-1, slow motion at the climax, a bass drop and confetti.",
+      "seed": 592,
+      "modifiers": [
+        "hype"
+      ]
+    }
+  ]
+}

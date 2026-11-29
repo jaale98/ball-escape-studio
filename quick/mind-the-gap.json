@@ -1,0 +1,68 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Slow burn",
+      "emoji": "🕰️",
+      "kind": "pace",
+      "note": "Tuned for a late arrival.",
+      "seed": 107,
+      "story": "slow-burn",
+      "target": 28
+    },
+    {
+      "name": "Express",
+      "emoji": "🚄",
+      "kind": "twist",
+      "note": "The platform doors cycle faster.",
+      "seed": 22,
+      "patch": {
+        "overlay": {
+          "title": "Express service"
+        }
+      },
+      "set": {
+        "entities.6.move.period": 2.04,
+        "entities.9.move.period": 2.31,
+        "entities.12.move.period": 2.58,
+        "entities.15.move.period": 2.85,
+        "entities.18.move.period": 3.12,
+        "entities.21.move.period": 3.39,
+        "entities.24.move.period": 3.66
+      }
+    },
+    {
+      "name": "Mono",
+      "emoji": "🖤",
+      "kind": "look",
+      "note": "Black and white.",
+      "seed": 10,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "mono"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 262,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 144,
+      "modifiers": [
+        "lofi"
+      ]
+    }
+  ]
+}

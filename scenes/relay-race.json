@@ -1,0 +1,269 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Relay",
+  "category": "teams",
+  "description": "Four teams, three marbles each. When a runner reaches the bottom, the next one drops in at the top. First team home wins.",
+  "tags": [
+    "race",
+    "teams",
+    "marble run",
+    "script"
+  ],
+  "seed": 13,
+  "teams": [
+    {
+      "name": "red",
+      "color": "#e63946"
+    },
+    {
+      "name": "blue",
+      "color": "#4dd4ff"
+    },
+    {
+      "name": "gold",
+      "color": "#ffd23f"
+    },
+    {
+      "name": "green",
+      "color": "#7cff6b"
+    }
+  ],
+  "duration": {
+    "max": 80,
+    "endOn": "score",
+    "target": 1,
+    "tail": 2.5
+  },
+  "world": {
+    "gravity": 900,
+    "keepEnergy": false,
+    "restitution": 0.45
+  },
+  "entities": [
+    {
+      "type": "course",
+      "top": 560,
+      "bottom": 1450,
+      "levels": 4,
+      "opening": 110,
+      "color": "#a8dadc"
+    },
+    {
+      "type": "zone",
+      "x": 80,
+      "y": 1440,
+      "width": 920,
+      "height": 60,
+      "look": "fill",
+      "color": "#7cff6b",
+      "label": "HANDOFF"
+    },
+    {
+      "type": "wall",
+      "x1": 70,
+      "y1": 1500,
+      "x2": 1010,
+      "y2": 1500,
+      "thickness": 12
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 17,
+      "speed": 50,
+      "x": 420,
+      "y": 470,
+      "team": "red",
+      "color": "#e63946",
+      "labels": [
+        "Red 1"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 17,
+      "speed": 50,
+      "x": 500,
+      "y": 470,
+      "team": "blue",
+      "color": "#4dd4ff",
+      "labels": [
+        "Blue 1"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 17,
+      "speed": 50,
+      "x": 580,
+      "y": 470,
+      "team": "gold",
+      "color": "#ffd23f",
+      "labels": [
+        "Gold 1"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 17,
+      "speed": 50,
+      "x": 660,
+      "y": 470,
+      "team": "green",
+      "color": "#7cff6b",
+      "labels": [
+        "Green 1"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 17,
+      "speed": 0,
+      "frozen": true,
+      "x": -200,
+      "y": 320,
+      "team": "red",
+      "color": "#e63946",
+      "labels": [
+        "Red 2"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 17,
+      "speed": 0,
+      "frozen": true,
+      "x": -250,
+      "y": 320,
+      "team": "blue",
+      "color": "#4dd4ff",
+      "labels": [
+        "Blue 2"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 17,
+      "speed": 0,
+      "frozen": true,
+      "x": -300,
+      "y": 320,
+      "team": "gold",
+      "color": "#ffd23f",
+      "labels": [
+        "Gold 2"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 17,
+      "speed": 0,
+      "frozen": true,
+      "x": -350,
+      "y": 320,
+      "team": "green",
+      "color": "#7cff6b",
+      "labels": [
+        "Green 2"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 17,
+      "speed": 0,
+      "frozen": true,
+      "x": -200,
+      "y": 380,
+      "team": "red",
+      "color": "#e63946",
+      "labels": [
+        "Red 3"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 17,
+      "speed": 0,
+      "frozen": true,
+      "x": -250,
+      "y": 380,
+      "team": "blue",
+      "color": "#4dd4ff",
+      "labels": [
+        "Blue 3"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 17,
+      "speed": 0,
+      "frozen": true,
+      "x": -300,
+      "y": 380,
+      "team": "gold",
+      "color": "#ffd23f",
+      "labels": [
+        "Gold 3"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 17,
+      "speed": 0,
+      "frozen": true,
+      "x": -350,
+      "y": 380,
+      "team": "green",
+      "color": "#7cff6b",
+      "labels": [
+        "Green 3"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "on": "zone",
+      "script": "const b = ctx.ball; const leg = Number(b.label.slice(-1)); if (leg >= 3) { ctx.world.score(b, 1); return; } const next = ctx.world.balls().find(o => o.team === b.team && o.label === b.label.slice(0, -1) + (leg + 1)); b.frozen = true; b.x = -400; b.y = 100; ctx.world.setVelocity(b, 0, 0); if (next) { next.frozen = false; next.x = 400 + 90 * ['red', 'blue', 'gold', 'green'].indexOf(b.team); next.y = 470; ctx.world.setVelocity(next, 0, 40); }"
+    }
+  ],
+  "style": {
+    "background": "#1d3557",
+    "ringColor": "#a8dadc",
+    "trail": 0.45,
+    "ballStyle": "glossy"
+  },
+  "audio": {
+    "melody": "midi:william-tell",
+    "instrument": "marimba",
+    "volume": 0.5,
+    "climax": "swell"
+  },
+  "camera": {
+    "slowmo": 1.0
+  },
+  "overlay": {
+    "title": "4 teams. 3 legs.",
+    "font": "condensed",
+    "counter": "none",
+    "labelSize": 18,
+    "resultPosition": "title",
+    "captions": [
+      {
+        "on": "zone",
+        "text": "{label} tags in.",
+        "for": 1.4
+      }
+    ]
+  }
+}

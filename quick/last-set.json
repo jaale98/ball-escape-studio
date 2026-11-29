@@ -1,0 +1,69 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Up-tempo",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "A faster ball, a quicker drawing.",
+      "seed": 1,
+      "patch": {
+        "world": {
+          "speedScale": 1.25
+        }
+      },
+      "target": 22
+    },
+    {
+      "name": "Star pattern",
+      "emoji": "⭐",
+      "kind": "twist",
+      "note": "Lines to every fifth bounce instead: a star.",
+      "seed": 2,
+      "patch": {
+        "overlay": {
+          "title": "A star for the last table"
+        },
+        "style": {
+          "lines": "star"
+        }
+      }
+    },
+    {
+      "name": "Gold",
+      "emoji": "🥇",
+      "kind": "look",
+      "note": "Gold on black.",
+      "seed": 3,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "gold"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 4,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Moonlight Sonata",
+      "emoji": "🎵",
+      "kind": "sound",
+      "note": "Bounces play Moonlight Sonata on piano.",
+      "seed": 5,
+      "patch": {
+        "audio": {
+          "melody": "midi:moonlight-sonata",
+          "instrument": "piano"
+        }
+      }
+    }
+  ]
+}

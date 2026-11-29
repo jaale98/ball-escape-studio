@@ -1,0 +1,63 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "ring-escape",
+  "seed": 191,
+  "title": "Last summer",
+  "category": "surreal",
+  "description": "Four friends racing out of the same five rings every evening of the summer of 2009. Nobody knew it was the last one.",
+  "tags": [
+    "nostalgia",
+    "lofi",
+    "friends",
+    "race"
+  ],
+  "modifiers": [
+    {
+      "use": "versus",
+      "count": 4,
+      "set": 0
+    }
+  ],
+  "style": {
+    "background": "#2a2438",
+    "ringColor": "#dbd8e3",
+    "palette": [
+      "#f4a261",
+      "#e9c46a",
+      "#a8dadc",
+      "#e5989b"
+    ],
+    "trail": 0.6,
+    "grain": true,
+    "vignette": true,
+    "glow": false,
+    "backdrop": "bokeh",
+    "backdropColor": "#f4a261"
+  },
+  "audio": {
+    "melody": "midi:canon-in-d",
+    "instrument": "piano",
+    "volume": 0.45,
+    "drone": "vinyl",
+    "droneVolume": 0.45,
+    "reverb": 0.35
+  },
+  "overlay": {
+    "title": "Summer, 2009",
+    "font": "serif",
+    "counter": "none",
+    "vhs": true,
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Every evening, the same race.",
+        "for": 3
+      },
+      {
+        "at": 7,
+        "text": "We didn’t know it was the last one.",
+        "for": 3.5
+      }
+    ]
+  }
+}

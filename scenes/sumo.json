@@ -1,0 +1,103 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Sumo",
+  "category": "battle",
+  "description": "Six heavyweights circle inside a straw ring. Touch the edge and you are out; the last one inside wins the basho.",
+  "tags": [
+    "sports",
+    "elimination",
+    "heavy",
+    "push"
+  ],
+  "seed": 9,
+  "duration": {
+    "max": 50,
+    "endOn": "lastStanding",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0,
+    "keepEnergy": false,
+    "restitution": 0.9,
+    "damping": 0.15
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 400,
+      "spin": 0,
+      "gaps": [],
+      "color": "#d4a373",
+      "thickness": 22,
+      "deadly": true
+    },
+    {
+      "type": "force",
+      "kind": "attract",
+      "strength": 650,
+      "visible": false
+    },
+    {
+      "type": "ball",
+      "count": 6,
+      "radius": 40,
+      "speed": 260,
+      "spread": 150,
+      "labels": [
+        "Kaze",
+        "Iwa",
+        "Yama",
+        "Umi",
+        "Hoshi",
+        "Tora"
+      ],
+      "colors": [
+        "#ffffff",
+        "#e63946",
+        "#1d3557",
+        "#2a9d8f",
+        "#e9c46a",
+        "#6d597a"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "every": 2.2,
+      "start": 1.0,
+      "script": "const all = ctx.world.balls(); for (const b of all) { let best = null, bd = 1e9; for (const o of all) { if (o === b) continue; const d = Math.hypot(o.x - b.x, o.y - b.y); if (d < bd) { bd = d; best = o; } } if (!best) continue; const v = ctx.rng.range(0.8, 1.2) * (160 + 11 * ctx.time); ctx.world.setVelocity(b, (best.x - b.x) / bd * v, (best.y - b.y) / bd * v); }"
+    }
+  ],
+  "style": {
+    "background": "#c9ada7",
+    "ringColor": "#d4a373",
+    "trail": 0.3,
+    "ballStyle": "3d",
+    "glow": false,
+    "grain": true
+  },
+  "audio": {
+    "instrument": "marimba",
+    "volume": 0.5,
+    "climax": "gong"
+  },
+  "camera": {
+    "countdown": 3,
+    "shake": 0.8,
+    "slowmo": 1.2
+  },
+  "overlay": {
+    "title": "Sumo",
+    "font": "serif",
+    "textColor": "#22223b",
+    "counter": "balls",
+    "labelSize": 24,
+    "captions": [
+      {
+        "on": "eliminate",
+        "text": "{label} steps out. {left} left.",
+        "for": 2
+      }
+    ]
+  }
+}

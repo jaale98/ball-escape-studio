@@ -1,0 +1,108 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "hot-potato",
+  "seed": 301,
+  "title": "Pass the gravy",
+  "category": "battle",
+  "description": "The gravy boat goes around the table on every bump. Whoever is holding it when the timer dings has to do the dishes.",
+  "tags": [
+    "thanksgiving",
+    "family",
+    "party game",
+    "elimination"
+  ],
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 440,
+      "thickness": 12,
+      "spin": 0,
+      "gaps": [],
+      "color": "#ffb703"
+    },
+    {
+      "type": "ball",
+      "radius": 26,
+      "speed": 560,
+      "labels": [
+        "Ada"
+      ],
+      "color": "#ff4d6d",
+      "emoji": "🥣",
+      "x": 540,
+      "y": 960
+    },
+    {
+      "type": "ball",
+      "count": 7,
+      "radius": 26,
+      "speed": 560,
+      "spread": 300,
+      "arrange": "grid",
+      "labels": [
+        "Grandma",
+        "Uncle Bob",
+        "Mom",
+        "Dad",
+        "Aunt Sue",
+        "Cousin Al",
+        "Kid"
+      ],
+      "colors": [
+        "#4dd4ff",
+        "#ffd23f",
+        "#7cff6b",
+        "#c77dff",
+        "#ff9f1c",
+        "#80ffdb",
+        "#ff8fab"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "on": "hit",
+      "script": "const a = ctx.ball, b = ctx.other; if (!a || !b || (ctx.state.last ?? -1) > ctx.time - 0.35) return; if (a.emoji === '🥣') { a.emoji = undefined; b.emoji = '🥣'; } else if (b.emoji === '🥣') { b.emoji = undefined; a.emoji = '🥣'; } else return; ctx.state.last = ctx.time;"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 4,
+      "start": 4,
+      "script": "const alive = ctx.world.balls(); const h = alive.find((b) => b.emoji === '🥣'); if (!h) return; ctx.world.kill(h); h.emoji = '💥'; const rest = ctx.world.balls(); if (rest.length > 1) rest[ctx.rng.int(rest.length)].emoji = '🥣';"
+    }
+  ],
+  "style": {
+    "background": "#582f0e",
+    "ringColor": "#d4a373",
+    "palette": [
+      "#bc6c25",
+      "#dda15e",
+      "#606c38",
+      "#fefae0",
+      "#a44a3f",
+      "#e9c46a"
+    ],
+    "trail": 0.3,
+    "glow": false,
+    "ballStyle": "3d"
+  },
+  "audio": {
+    "melody": "midi:old-macdonald",
+    "instrument": "marimba",
+    "volume": 0.5,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Whoever holds it does the dishes",
+    "font": "rounded",
+    "counter": "balls",
+    "captions": [
+      {
+        "on": "eliminate",
+        "text": "{label} is on dish duty.",
+        "for": 2
+      }
+    ]
+  }
+}

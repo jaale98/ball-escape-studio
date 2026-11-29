@@ -1,0 +1,66 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 272,
+      "story": "last-second",
+      "target": 34.75
+    },
+    {
+      "name": "Dial-up",
+      "emoji": "📞",
+      "kind": "twist",
+      "note": "Every bounce speeds the ball up a little.",
+      "seed": 49,
+      "patch": {
+        "overlay": {
+          "title": "Buffering…"
+        }
+      },
+      "modifiers": [
+        {
+          "use": "speed-up",
+          "factor": 1.01,
+          "max": 1600
+        }
+      ]
+    },
+    {
+      "name": "Bubblegum",
+      "emoji": "🫧",
+      "kind": "look",
+      "note": "Bubblegum pinks.",
+      "seed": 250,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "bubblegum"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 394,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Glitch",
+      "emoji": "📺",
+      "kind": "vibe",
+      "note": "The frame tears into color-split slices on every big moment.",
+      "seed": 569,
+      "modifiers": [
+        "glitch"
+      ]
+    }
+  ]
+}

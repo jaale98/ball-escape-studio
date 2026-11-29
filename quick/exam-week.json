@@ -1,0 +1,65 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 1,
+      "story": "last-second",
+      "target": 39.75
+    },
+    {
+      "name": "Speed reading",
+      "emoji": "📖",
+      "kind": "twist",
+      "note": "A faster ball.",
+      "seed": 44,
+      "patch": {
+        "overlay": {
+          "title": "Speed reading"
+        },
+        "world": {
+          "speedScale": 1.3
+        },
+        "clock": {
+          "seconds": 32
+        }
+      }
+    },
+    {
+      "name": "Pastel",
+      "emoji": "🎀",
+      "kind": "look",
+      "note": "Soft pastels.",
+      "seed": 3,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "pastel"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 67,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 72,
+      "modifiers": [
+        "arcade"
+      ]
+    }
+  ]
+}

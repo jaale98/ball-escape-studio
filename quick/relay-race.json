@@ -1,0 +1,64 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Photo finish",
+      "emoji": "📸",
+      "kind": "pace",
+      "note": "The anchors cross almost together.",
+      "seed": 560,
+      "story": "photo-finish"
+    },
+    {
+      "name": "Low gravity",
+      "emoji": "🌙",
+      "kind": "twist",
+      "note": "Slower, floatier runners.",
+      "seed": 96,
+      "patch": {
+        "overlay": {
+          "title": "Moon relay"
+        },
+        "world": {
+          "gravity": 600
+        }
+      },
+      "target": 40
+    },
+    {
+      "name": "Neon",
+      "emoji": "🌃",
+      "kind": "look",
+      "note": "Neon colors on black.",
+      "seed": 267,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "neon"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 501,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Can-can",
+      "emoji": "🎵",
+      "kind": "sound",
+      "note": "Bounces play Can-can.",
+      "seed": 347,
+      "patch": {
+        "audio": {
+          "melody": "midi:can-can"
+        }
+      }
+    }
+  ]
+}

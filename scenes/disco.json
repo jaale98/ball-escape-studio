@@ -1,0 +1,79 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "music-bounce",
+  "seed": 281,
+  "title": "Disco",
+  "category": "music",
+  "description": "A mirror ball bounces the Can-can on the beat under spinning colored lights. Every bounce, a new color.",
+  "tags": [
+    "music",
+    "disco",
+    "rhythm",
+    "party"
+  ],
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 430,
+      "thickness": 12,
+      "spin": 0.6,
+      "gaps": [
+        {
+          "at": 0,
+          "width": 20
+        }
+      ],
+      "color": "#f72585"
+    },
+    {
+      "type": "ball",
+      "radius": 26,
+      "speed": 850,
+      "color": "#e0e0e0",
+      "emoji": "🪩"
+    }
+  ],
+  "style": {
+    "background": "#10002b",
+    "ringColor": "#f72585",
+    "trail": 0.7,
+    "colorMode": "bounce",
+    "bloom": true,
+    "backdrop": "bokeh",
+    "backdropColor": "#ff4d6d",
+    "palette": [
+      "#f72585",
+      "#7209b7",
+      "#3a0ca3",
+      "#4361ee",
+      "#4cc9f0",
+      "#ffd60a"
+    ]
+  },
+  "audio": {
+    "melody": "midi:can-can",
+    "instrument": "synth",
+    "rhythmLock": true,
+    "parts": [
+      0
+    ],
+    "backing": true,
+    "backingParts": [
+      1
+    ],
+    "backingVolume": 0.3
+  },
+  "overlay": {
+    "title": "Saturday night",
+    "font": "rounded",
+    "counter": "none",
+    "endCard": "Can-can 🪩",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Floor’s open.",
+        "for": 2.4
+      }
+    ]
+  }
+}

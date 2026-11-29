@@ -2689,7 +2689,9 @@ export class Renderer {
     const a = Math.min(1, age / 0.25, (end - t) / 0.3);
     const shown = c.text.slice(0, Math.max(1, Math.ceil(age * 38)));
     const size = overlay.captionSize;
-    const y = Math.min(overlay.captionY ?? counterY - overlay.counterSize - 40, TEXT_BAND.bottom);
+    // Clear of the team share bar when one is drawn above the counter.
+    const bar = overlay.counter === 'teams' || (overlay.teamBar && (!!world.territory || world.teams.length > 1));
+    const y = Math.min(overlay.captionY ?? counterY - overlay.counterSize - (bar ? 72 : 40), TEXT_BAND.bottom);
     ctx.save();
     ctx.globalAlpha = Math.max(0, a);
     ctx.font = `600 ${size}px ${font}`;

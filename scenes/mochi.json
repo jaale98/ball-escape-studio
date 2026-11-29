@@ -1,0 +1,57 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "merge-jar",
+  "seed": 424,
+  "title": "Mochi",
+  "category": "satisfying",
+  "description": "Little round mochi drop into the jar. Two of the same size squish into a bigger one, all the way up to the giant.",
+  "tags": [
+    "kawaii",
+    "cute",
+    "merge",
+    "satisfying"
+  ],
+  "style": {
+    "background": "#ffe5ec",
+    "ringColor": "#ffb3c6",
+    "trail": 0.3,
+    "glow": false,
+    "ballStyle": "glossy",
+    "palette": [
+      "#ffc8dd",
+      "#ffafcc",
+      "#bde0fe",
+      "#a2d2ff",
+      "#cdb4db",
+      "#fff1b5",
+      "#caffbf",
+      "#ffd6a5"
+    ]
+  },
+  "audio": {
+    "instrument": "pop",
+    "hitSound": false,
+    "pitchBy": "size",
+    "volume": 0.53
+  },
+  "overlay": {
+    "title": "Squish",
+    "font": "rounded",
+    "textColor": "#c9184a",
+    "counter": "level",
+    "captions": [
+      {
+        "on": "merge",
+        "nth": 1,
+        "text": "squish",
+        "for": 1.2
+      },
+      {
+        "on": "merge",
+        "every": 10,
+        "text": "squish ×{n}",
+        "for": 1.2
+      }
+    ]
+  }
+}

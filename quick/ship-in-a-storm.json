@@ -1,0 +1,66 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 98,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "Rogue waves",
+      "emoji": "🌊",
+      "kind": "twist",
+      "note": "The sea turns sideways twice as often.",
+      "seed": 10,
+      "patch": {
+        "overlay": {
+          "title": "Rogue waves"
+        }
+      },
+      "modifiers": [
+        {
+          "use": "gravity-spin",
+          "every": 1.25,
+          "degrees": 60
+        }
+      ]
+    },
+    {
+      "name": "Abyss",
+      "emoji": "🕳️",
+      "kind": "look",
+      "note": "Black water and faint light.",
+      "seed": 241,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "abyss"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 289,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 316,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

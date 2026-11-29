@@ -1,0 +1,106 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Update 2.0",
+  "category": "teams",
+  "description": "Two robots wake up in a room of twenty-eight humans. Every touch installs the update. Can anyone stay offline?",
+  "tags": [
+    "ai",
+    "sci-fi",
+    "infection",
+    "glitch"
+  ],
+  "seed": 6,
+  "teams": [
+    {
+      "name": "humans",
+      "color": "#e9ecef",
+      "emoji": "🧑"
+    },
+    {
+      "name": "robots",
+      "color": "#00ff9c",
+      "emoji": "🤖",
+      "beats": [
+        "humans"
+      ]
+    }
+  ],
+  "duration": {
+    "max": 50,
+    "endOn": "oneTeam",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 440,
+      "spin": 0,
+      "gaps": [],
+      "color": "#00ff9c",
+      "thickness": 10
+    },
+    {
+      "type": "ball",
+      "count": 28,
+      "radius": 17,
+      "speed": 430,
+      "team": "humans",
+      "spread": 280
+    },
+    {
+      "type": "ball",
+      "count": 2,
+      "radius": 19,
+      "speed": 520,
+      "team": "robots",
+      "spread": 60
+    }
+  ],
+  "rules": [
+    {
+      "on": "hit",
+      "do": [
+        {
+          "do": "convert",
+          "chance": 0.12
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background": "#020c08",
+    "ringColor": "#00ff9c",
+    "trail": 0.35,
+    "backdrop": "matrix",
+    "glitch": true,
+    "scanlines": true
+  },
+  "audio": {
+    "instrument": "chip",
+    "volume": 0.4,
+    "drone": "hum",
+    "droneVolume": 0.35,
+    "escapeStyle": "glitch"
+  },
+  "overlay": {
+    "title": "Update 2.0 is installing",
+    "font": "mono",
+    "counter": "teams",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "> system update available",
+        "for": 2.4
+      },
+      {
+        "on": "convert",
+        "every": 6,
+        "text": "> {n} devices updated",
+        "for": 1.6
+      }
+    ]
+  }
+}

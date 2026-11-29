@@ -1,0 +1,198 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "floor-is-lava",
+  "seed": 604,
+  "title": "Avalanche",
+  "category": "battle",
+  "description": "Eight climbers scramble up ledges while an avalanche fills the valley behind them. Three lives each; the mountain is patient.",
+  "tags": [
+    "mountain",
+    "snow",
+    "rising",
+    "elimination"
+  ],
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 80,
+      "y2": 1460,
+      "thickness": 14,
+      "color": "#6c757d"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 1460,
+      "thickness": 14,
+      "color": "#6c757d"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 470,
+      "thickness": 14,
+      "color": "#6c757d"
+    },
+    {
+      "type": "wall",
+      "x1": 130,
+      "y1": 1210,
+      "x2": 330,
+      "y2": 1210,
+      "thickness": 16,
+      "color": "#6c757d"
+    },
+    {
+      "type": "wall",
+      "x1": 420,
+      "y1": 1120,
+      "x2": 640,
+      "y2": 1120,
+      "thickness": 16,
+      "color": "#6c757d"
+    },
+    {
+      "type": "wall",
+      "x1": 730,
+      "y1": 1230,
+      "x2": 950,
+      "y2": 1230,
+      "thickness": 16,
+      "color": "#6c757d"
+    },
+    {
+      "type": "wall",
+      "x1": 220,
+      "y1": 960,
+      "x2": 430,
+      "y2": 960,
+      "thickness": 16,
+      "color": "#6c757d"
+    },
+    {
+      "type": "wall",
+      "x1": 640,
+      "y1": 930,
+      "x2": 860,
+      "y2": 930,
+      "thickness": 16,
+      "color": "#6c757d"
+    },
+    {
+      "type": "wall",
+      "x1": 420,
+      "y1": 760,
+      "x2": 660,
+      "y2": 760,
+      "thickness": 16,
+      "color": "#6c757d"
+    },
+    {
+      "type": "wall",
+      "x1": 120,
+      "y1": 700,
+      "x2": 280,
+      "y2": 700,
+      "thickness": 16,
+      "color": "#6c757d"
+    },
+    {
+      "type": "wall",
+      "x1": 820,
+      "y1": 690,
+      "x2": 980,
+      "y2": 690,
+      "thickness": 16,
+      "color": "#6c757d"
+    },
+    {
+      "type": "zone",
+      "x": 86,
+      "y": 1330,
+      "width": 908,
+      "height": 400,
+      "kill": true,
+      "look": "liquid",
+      "color": "#f8f9fa",
+      "move": {
+        "dy": -600,
+        "period": 36,
+        "shape": "once",
+        "start": 1
+      }
+    },
+    {
+      "type": "ball",
+      "count": 8,
+      "radius": 18,
+      "speed": 420,
+      "x": 540,
+      "y": 620,
+      "spread": 100,
+      "lives": 3,
+      "labels": [
+        "Ama",
+        "Bo",
+        "Cal",
+        "Dag",
+        "Elk",
+        "Fen",
+        "Gro",
+        "Han"
+      ],
+      "colors": [
+        "#ffd23f",
+        "#4dd4ff",
+        "#7cff6b",
+        "#c77dff",
+        "#ff9f1c",
+        "#f15bb5",
+        "#ffffff",
+        "#00f5d4"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#495057",
+    "ringColor": "#6c757d",
+    "trail": 0.4,
+    "ballStyle": "glossy",
+    "backdrop": "snow"
+  },
+  "audio": {
+    "melody": "midi:hall-of-the-mountain-king",
+    "instrument": "glass",
+    "volume": 0.45,
+    "drone": "wind",
+    "droneVolume": 0.6,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Avalanche",
+    "font": "condensed",
+    "counter": "balls",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Base camp. 4,200 m.",
+        "for": 2.4
+      },
+      {
+        "on": "respawn",
+        "text": "{label} is buried. Dig out!",
+        "for": 1.5
+      },
+      {
+        "on": "swallow",
+        "text": "Lost {label}. {left} left.",
+        "for": 2
+      }
+    ]
+  }
+}

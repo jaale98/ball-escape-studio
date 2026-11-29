@@ -1,0 +1,64 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Turkish March",
+      "emoji": "🎵",
+      "kind": "sound",
+      "note": "Bounces play Turkish March on synth.",
+      "seed": 16,
+      "patch": {
+        "audio": {
+          "melody": "midi:turkish-march",
+          "instrument": "synth"
+        }
+      }
+    },
+    {
+      "name": "William Tell",
+      "emoji": "🎵",
+      "kind": "sound",
+      "note": "Bounces play William Tell on synth.",
+      "seed": 135,
+      "patch": {
+        "audio": {
+          "melody": "midi:william-tell",
+          "instrument": "synth"
+        }
+      }
+    },
+    {
+      "name": "Neon",
+      "emoji": "🌃",
+      "kind": "look",
+      "note": "Neon colors on black.",
+      "seed": 388,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "neon"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 339,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 378,
+      "modifiers": [
+        "dreamcore"
+      ]
+    }
+  ]
+}

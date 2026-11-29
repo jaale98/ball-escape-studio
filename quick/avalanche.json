@@ -1,0 +1,67 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Fast forward",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everything moves a third faster.",
+      "seed": 174,
+      "patch": {
+        "world": {
+          "speedScale": 1.25
+        }
+      },
+      "target": 22
+    },
+    {
+      "name": "One life",
+      "emoji": "💀",
+      "kind": "twist",
+      "note": "One life each.",
+      "seed": 458,
+      "patch": {
+        "overlay": {
+          "title": "No second chances"
+        }
+      },
+      "set": {
+        "entities.12.lives": 1
+      }
+    },
+    {
+      "name": "Ice",
+      "emoji": "🧊",
+      "kind": "look",
+      "note": "Frosted blues.",
+      "seed": 11,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "ice"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 14,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Lights out",
+      "emoji": "🔦",
+      "kind": "vibe",
+      "note": "The room goes dark except a pool of light around each ball, over a heartbeat.",
+      "seed": 24,
+      "modifiers": [
+        "lights-out",
+        "heartbeat"
+      ]
+    }
+  ]
+}

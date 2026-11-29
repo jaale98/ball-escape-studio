@@ -1,0 +1,211 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "rush-hour",
+  "seed": 1,
+  "title": "Scramble crossing",
+  "category": "chaos",
+  "description": "Neon signs, rain and two streams of umbrellas crossing at once when the lights change. Nobody collides. Almost nobody.",
+  "tags": [
+    "city",
+    "tokyo",
+    "rain",
+    "neon"
+  ],
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 880,
+      "x2": 470,
+      "y2": 880,
+      "thickness": 10,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 1040,
+      "x2": 470,
+      "y2": 1040,
+      "thickness": 10,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 610,
+      "y1": 880,
+      "x2": 1000,
+      "y2": 880,
+      "thickness": 10,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 610,
+      "y1": 1040,
+      "x2": 1000,
+      "y2": 1040,
+      "thickness": 10,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 470,
+      "y1": 480,
+      "x2": 470,
+      "y2": 880,
+      "thickness": 10,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 610,
+      "y1": 480,
+      "x2": 610,
+      "y2": 880,
+      "thickness": 10,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 470,
+      "y1": 1040,
+      "x2": 470,
+      "y2": 1440,
+      "thickness": 10,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 610,
+      "y1": 1040,
+      "x2": 610,
+      "y2": 1440,
+      "thickness": 10,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 400,
+      "y1": 886,
+      "x2": 400,
+      "y2": 1034,
+      "thickness": 12,
+      "color": "#ff4d6d",
+      "move": {
+        "dy": -170,
+        "period": 6,
+        "shape": "stops",
+        "stops": 2
+      }
+    },
+    {
+      "type": "wall",
+      "x1": 476,
+      "y1": 820,
+      "x2": 604,
+      "y2": 820,
+      "thickness": 12,
+      "color": "#7cff6b",
+      "move": {
+        "dx": 170,
+        "period": 6,
+        "phase": 0.5,
+        "shape": "stops",
+        "stops": 2
+      }
+    },
+    {
+      "type": "zone",
+      "x": 960,
+      "y": 886,
+      "width": 40,
+      "height": 148,
+      "kill": true,
+      "look": "hidden"
+    },
+    {
+      "type": "zone",
+      "x": 476,
+      "y": 1400,
+      "width": 128,
+      "height": 40,
+      "kill": true,
+      "look": "hidden"
+    },
+    {
+      "type": "emitter",
+      "x": 110,
+      "y": 960,
+      "rate": 3.2,
+      "count": 400,
+      "speed": 330,
+      "direction": 0,
+      "cone": 4,
+      "jitter": 30,
+      "radius": 16,
+      "colors": [
+        "#ff4d6d",
+        "#4dd4ff",
+        "#ffd23f",
+        "#7cff6b",
+        "#c77dff"
+      ]
+    },
+    {
+      "type": "emitter",
+      "x": 540,
+      "y": 510,
+      "rate": 3.2,
+      "count": 400,
+      "start": 0.7,
+      "speed": 330,
+      "direction": 90,
+      "cone": 4,
+      "jitter": 30,
+      "radius": 16,
+      "colors": [
+        "#ff9f1c",
+        "#f15bb5",
+        "#00f5d4",
+        "#ffffff"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 0,
+      "radius": 16
+    }
+  ],
+  "rules": [],
+  "style": {
+    "background": "#0b0c1a",
+    "ringColor": "#f72585",
+    "trail": 0.3,
+    "ballStyle": "glossy",
+    "backdrop": "rain",
+    "backdropColor": "#4cc9f0",
+    "bloom": true,
+    "glow": true
+  },
+  "audio": {
+    "instrument": "synth",
+    "volume": 0.4,
+    "bounceSpacing": 0.07,
+    "drone": "rain",
+    "droneVolume": 0.4
+  },
+  "overlay": {
+    "title": "Walk signal",
+    "font": "condensed",
+    "counter": "balls",
+    "timer": false,
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "8:47 a.m., shibuya time.",
+        "for": 2.6
+      }
+    ]
+  }
+}

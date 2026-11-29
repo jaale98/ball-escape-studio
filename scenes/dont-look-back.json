@@ -1,0 +1,54 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "your-shadow",
+  "seed": 345,
+  "title": "Don’t look back",
+  "category": "horror",
+  "description": "Orpheus climbs a thousand rings out of the underworld with Eurydice one step behind. If he stops, if he turns, he loses her.",
+  "tags": [
+    "myth",
+    "underworld",
+    "shadow",
+    "descent"
+  ],
+  "style": {
+    "background": "#0d0221",
+    "ringColor": "#c8a2c8",
+    "trail": 0.5,
+    "subliminal": [
+      "TURN AROUND",
+      "SHE IS HERE",
+      "DON’T"
+    ]
+  },
+  "audio": {
+    "instrument": "kalimba",
+    "volume": 0.5,
+    "drone": "choir",
+    "droneVolume": 0.45,
+    "reverb": 0.6
+  },
+  "overlay": {
+    "title": "Don’t look back",
+    "font": "serif",
+    "counter": "ringsLeft",
+    "endCard": "He didn’t look back.",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "She is right behind you.",
+        "for": 2.6
+      },
+      {
+        "at": 4,
+        "text": "Don’t look back.",
+        "for": 2.4
+      },
+      {
+        "on": "caught",
+        "text": "He looked back.",
+        "for": 3
+      }
+    ]
+  }
+}

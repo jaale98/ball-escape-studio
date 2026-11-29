@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 532,
+      "story": "last-second",
+      "target": 34.75
+    },
+    {
+      "name": "Eight friends",
+      "emoji": "👫",
+      "kind": "twist",
+      "note": "Eight friends instead of four.",
+      "seed": 1,
+      "patch": {
+        "overlay": {
+          "title": "Eight of us, that summer"
+        }
+      },
+      "set": {
+        "modifiers.0.count": 8
+      }
+    },
+    {
+      "name": "Sunset",
+      "emoji": "🌅",
+      "kind": "look",
+      "note": "Warm sunset colors.",
+      "seed": 2,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "sunset"
+        }
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 6,
+      "modifiers": [
+        "dreamcore"
+      ]
+    },
+    {
+      "name": "Music box",
+      "emoji": "🎠",
+      "kind": "vibe",
+      "note": "A worn music box plays every bounce.",
+      "seed": 9,
+      "modifiers": [
+        "music-box"
+      ]
+    }
+  ]
+}

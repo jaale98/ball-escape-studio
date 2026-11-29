@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 161,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "Greedy",
+      "emoji": "🍭",
+      "kind": "twist",
+      "note": "Sixteen treats instead of twelve.",
+      "seed": 97,
+      "patch": {
+        "overlay": {
+          "title": "16 treats before the lights go out"
+        },
+        "duration": {
+          "target": 1600
+        }
+      }
+    },
+    {
+      "name": "Blood moon",
+      "emoji": "🩸",
+      "kind": "look",
+      "note": "Dark reds.",
+      "seed": 77,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "blood"
+        }
+      ]
+    },
+    {
+      "name": "Music box",
+      "emoji": "🎠",
+      "kind": "vibe",
+      "note": "A worn music box plays every bounce.",
+      "seed": 84,
+      "modifiers": [
+        "music-box"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 100,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

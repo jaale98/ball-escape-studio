@@ -1,0 +1,75 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Twenty seconds",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Twenty seconds on the clock.",
+      "seed": 2,
+      "patch": {
+        "clock": {
+          "seconds": 20
+        }
+      },
+      "story": "chaos",
+      "target": 20
+    },
+    {
+      "name": "Turbo whisk",
+      "emoji": "🌀",
+      "kind": "twist",
+      "note": "The whisk spins twice as fast.",
+      "seed": 3,
+      "patch": {
+        "overlay": {
+          "title": "Turbo whisk"
+        }
+      },
+      "set": {
+        "entities.1.spin": 4.4
+      },
+      "story": "chaos",
+      "target": 30
+    },
+    {
+      "name": "Candy",
+      "emoji": "🍬",
+      "kind": "look",
+      "note": "Candy colors.",
+      "seed": 4,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "candy"
+        }
+      ],
+      "story": "chaos",
+      "target": 30
+    },
+    {
+      "name": "ASMR",
+      "emoji": "🫧",
+      "kind": "vibe",
+      "note": "Soft close taps, no big hits, long silky trails.",
+      "seed": 5,
+      "modifiers": [
+        "asmr"
+      ],
+      "story": "chaos",
+      "target": 30
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 6,
+      "modifiers": [
+        "lofi"
+      ],
+      "story": "chaos",
+      "target": 30
+    }
+  ]
+}

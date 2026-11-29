@@ -1,0 +1,144 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "musical-chairs",
+  "seed": 302,
+  "title": "First day",
+  "category": "battle",
+  "description": "First day of school, seven new kids and six desks. When the bell rings everyone scrambles for a seat.",
+  "tags": [
+    "school",
+    "party game",
+    "kids",
+    "elimination"
+  ],
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 440,
+      "spin": 0,
+      "gaps": [],
+      "color": "#f4a261",
+      "thickness": 16
+    },
+    {
+      "type": "zone",
+      "x": 494,
+      "y": 679,
+      "width": 92,
+      "height": 92,
+      "shape": "circle",
+      "look": "outline",
+      "color": "#06d6a0",
+      "label": "🪑"
+    },
+    {
+      "type": "zone",
+      "x": 698,
+      "y": 796,
+      "width": 92,
+      "height": 92,
+      "shape": "circle",
+      "look": "outline",
+      "color": "#06d6a0",
+      "label": "🪑"
+    },
+    {
+      "type": "zone",
+      "x": 698,
+      "y": 1032,
+      "width": 92,
+      "height": 92,
+      "shape": "circle",
+      "look": "outline",
+      "color": "#06d6a0",
+      "label": "🪑"
+    },
+    {
+      "type": "zone",
+      "x": 494,
+      "y": 1149,
+      "width": 92,
+      "height": 92,
+      "shape": "circle",
+      "look": "outline",
+      "color": "#06d6a0",
+      "label": "🪑"
+    },
+    {
+      "type": "zone",
+      "x": 290,
+      "y": 1032,
+      "width": 92,
+      "height": 92,
+      "shape": "circle",
+      "look": "outline",
+      "color": "#06d6a0",
+      "label": "🪑"
+    },
+    {
+      "type": "zone",
+      "x": 290,
+      "y": 796,
+      "width": 92,
+      "height": 92,
+      "shape": "circle",
+      "look": "outline",
+      "color": "#06d6a0",
+      "label": "🪑"
+    },
+    {
+      "type": "ball",
+      "count": 7,
+      "radius": 22,
+      "speed": 520,
+      "spread": 120,
+      "labels": [
+        "Noah",
+        "Emma",
+        "Liam",
+        "Olive",
+        "Theo",
+        "Ruby",
+        "Milo"
+      ],
+      "colors": [
+        "#ff4d6d",
+        "#4dd4ff",
+        "#ffd23f",
+        "#7cff6b",
+        "#c77dff",
+        "#ff9f1c",
+        "#f15bb5"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#2b2d42",
+    "ringColor": "#ffd166",
+    "trail": 0.45,
+    "ballStyle": "glossy",
+    "backdrop": "grid"
+  },
+  "audio": {
+    "melody": "midi:london-bridge",
+    "instrument": "marimba",
+    "volume": 0.55
+  },
+  "overlay": {
+    "title": "First day: find a seat",
+    "font": "rounded",
+    "counter": "balls",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "🔔 The bell is about to ring.",
+        "for": 2.6
+      },
+      {
+        "on": "eliminate",
+        "text": "{label} has to stand.",
+        "for": 2
+      }
+    ]
+  }
+}

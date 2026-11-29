@@ -1,0 +1,115 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Dogfight",
+  "category": "teams",
+  "description": "Red squadron and gold squadron, four fighters each, firing across open space. Last squadron flying wins.",
+  "tags": [
+    "space",
+    "sci-fi",
+    "teams",
+    "weapons"
+  ],
+  "seed": 121,
+  "teams": [
+    {
+      "name": "red",
+      "color": "#ef233c"
+    },
+    {
+      "name": "gold",
+      "color": "#ffb703"
+    }
+  ],
+  "duration": {
+    "max": 55,
+    "endOn": "oneTeam",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 440,
+      "spin": 0,
+      "gaps": [],
+      "color": "#3a506b",
+      "thickness": 8
+    },
+    {
+      "type": "ball",
+      "count": 4,
+      "radius": 20,
+      "speed": 420,
+      "team": "red",
+      "x": 540,
+      "y": 760,
+      "spread": 120,
+      "hp": 4,
+      "emoji": "🚀",
+      "weapon": {
+        "kind": "bow",
+        "fireEvery": 1.9,
+        "damage": 1,
+        "color": "#ff4d6d",
+        "grow": {
+          "arrows": 0
+        }
+      }
+    },
+    {
+      "type": "ball",
+      "count": 4,
+      "radius": 20,
+      "speed": 420,
+      "team": "gold",
+      "x": 540,
+      "y": 1160,
+      "spread": 120,
+      "hp": 4,
+      "emoji": "🛸",
+      "weapon": {
+        "kind": "bow",
+        "fireEvery": 1.9,
+        "damage": 1,
+        "color": "#ffd60a",
+        "grow": {
+          "arrows": 0
+        }
+      }
+    }
+  ],
+  "style": {
+    "background": "#03071e",
+    "ringColor": "#3a506b",
+    "trail": 0.6,
+    "trailStyle": "comet",
+    "backdrop": "stars",
+    "bloom": true
+  },
+  "audio": {
+    "melody": "midi:william-tell",
+    "instrument": "synth",
+    "volume": 0.45,
+    "drone": "organ",
+    "droneVolume": 0.3,
+    "climax": "drop"
+  },
+  "camera": {
+    "shake": 0.6,
+    "slowmo": 1.2
+  },
+  "overlay": {
+    "title": "Dogfight",
+    "font": "condensed",
+    "counter": "teams",
+    "captions": [
+      {
+        "on": "eliminate",
+        "text": "{team} fighter down. {left} left.",
+        "for": 1.8
+      }
+    ]
+  }
+}

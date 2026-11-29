@@ -1,0 +1,44 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "string-art",
+  "seed": 301,
+  "title": "Last set",
+  "category": "satisfying",
+  "description": "A smoky club, a single spotlight and a piano playing to the last table. The ball draws the room one note at a time.",
+  "tags": [
+    "jazz",
+    "music",
+    "night",
+    "string art"
+  ],
+  "style": {
+    "background": "#1c1410",
+    "ringColor": "#b08968",
+    "trail": 0.5,
+    "backdrop": "bokeh",
+    "backdropColor": "#ddb892",
+    "grain": true,
+    "vignette": true,
+    "lineAlpha": 0.4
+  },
+  "audio": {
+    "melody": "midi:the-entertainer",
+    "instrument": "piano",
+    "volume": 0.5,
+    "drone": "vinyl",
+    "droneVolume": 0.45,
+    "reverb": 0.4
+  },
+  "overlay": {
+    "title": "Last set of the night",
+    "font": "serif",
+    "counter": "none",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "1:40 a.m. Three tables left.",
+        "for": 3
+      }
+    ]
+  }
+}
