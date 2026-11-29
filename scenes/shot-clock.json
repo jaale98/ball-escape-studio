@@ -1,0 +1,111 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Shot clock",
+  "category": "satisfying",
+  "description": "A basketball bounces around the gym with 24 seconds on the shot clock. Nothing but net, or the buzzer.",
+  "tags": [
+    "sports",
+    "basketball",
+    "buzzer beater"
+  ],
+  "seed": 149,
+  "duration": {
+    "max": 30,
+    "endOn": "finish",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 24,
+    "final": 5,
+    "timeUpText": "SHOT CLOCK"
+  },
+  "world": {
+    "gravity": 1100
+  },
+  "entities": [
+    {
+      "type": "polygon",
+      "sides": 4,
+      "angle": 45,
+      "radius": 640,
+      "thickness": 14,
+      "spin": 0,
+      "open": [],
+      "color": "#d9a066"
+    },
+    {
+      "type": "wall",
+      "x1": 930,
+      "y1": 560,
+      "x2": 930,
+      "y2": 760,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "peg",
+      "x": 790,
+      "y": 720,
+      "radius": 9,
+      "color": "#ff5a1f"
+    },
+    {
+      "type": "peg",
+      "x": 912,
+      "y": 720,
+      "radius": 9,
+      "color": "#ff5a1f"
+    },
+    {
+      "type": "zone",
+      "x": 802,
+      "y": 728,
+      "width": 100,
+      "height": 30,
+      "finish": true,
+      "label": ""
+    },
+    {
+      "type": "ball",
+      "x": 300,
+      "y": 1250,
+      "radius": 28,
+      "speed": 1250,
+      "color": "#e8772e",
+      "emoji": "🏀",
+      "labels": [
+        ""
+      ]
+    }
+  ],
+  "style": {
+    "background": "#1a1410",
+    "ringColor": "#d9a066",
+    "trail": 0.55,
+    "trailStyle": "comet",
+    "glow": false,
+    "backdrop": "bokeh",
+    "confetti": true
+  },
+  "camera": {
+    "slowmo": 1.6,
+    "slowmoLead": 0.9,
+    "shake": 0.6
+  },
+  "audio": {
+    "instrument": "pop",
+    "volume": 0.5,
+    "climax": "drop",
+    "pitchBy": "height"
+  },
+  "overlay": {
+    "title": "Nothing but net?",
+    "titleSize": 76,
+    "font": "condensed",
+    "counter": "none",
+    "timer": false,
+    "winner": false,
+    "zones": false,
+    "endCard": "SWISH 🏀"
+  }
+}

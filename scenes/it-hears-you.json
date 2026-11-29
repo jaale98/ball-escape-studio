@@ -1,0 +1,109 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "It hears you",
+  "category": "horror",
+  "description": "Something blind waits in the dark. It only moves when it hears a bounce, so every wall the ball touches gives it away.",
+  "tags": [
+    "stalker",
+    "dark",
+    "tense",
+    "quiet"
+  ],
+  "seed": 29,
+  "duration": {
+    "endOn": "allEscaped",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 6,
+    "rush": [
+      {
+        "do": "shrinkGap",
+        "amount": -3
+      }
+    ]
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "nested",
+      "count": 4,
+      "inner": 160,
+      "outer": 450,
+      "spin": 0.9,
+      "spinFalloff": 0.82,
+      "gapWidth": 38,
+      "gapShrink": 3,
+      "gapOffset": 140,
+      "colors": [
+        "#cfd3dc",
+        "#a3a9b6",
+        "#7c8394",
+        "#596073"
+      ]
+    },
+    {
+      "type": "stalker",
+      "mode": "chase",
+      "x": 540,
+      "y": 1480,
+      "speed": 260,
+      "accel": 6,
+      "maxSpeed": 520,
+      "start": 1.5,
+      "listen": 0.35,
+      "radius": 26
+    },
+    {
+      "type": "ball",
+      "radius": 12,
+      "speed": 560,
+      "color": "#ffffff"
+    }
+  ],
+  "style": {
+    "background": "#050507",
+    "ringColor": "#cfd3dc",
+    "trail": 0.6,
+    "trailStyle": "comet",
+    "darkness": 0.95,
+    "light": 220,
+    "grain": true,
+    "vignette": true
+  },
+  "camera": {
+    "shake": 0.8,
+    "unease": 0.25
+  },
+  "audio": {
+    "instrument": "glass",
+    "transpose": -5,
+    "volume": 0.6,
+    "bounceSpacing": 0.05,
+    "drone": "heartbeat",
+    "droneVolume": 0.85,
+    "escapeStyle": "reverse",
+    "reverb": 0.4
+  },
+  "overlay": {
+    "title": "Don’t make a sound.",
+    "titleSize": 70,
+    "font": "serif",
+    "counter": "ringsLeft",
+    "counterSize": 46,
+    "captions": [
+      {
+        "at": 2,
+        "text": "It can’t see you."
+      },
+      {
+        "at": 8,
+        "text": "It can hear you."
+      }
+    ],
+    "endCard": "shhh."
+  }
+}

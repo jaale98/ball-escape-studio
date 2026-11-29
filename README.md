@@ -19,7 +19,7 @@ Every run is **deterministic**: the same scene and seed always produce exactly t
 
 ## Features
 
-- **69 formats out of the box**, grouped by family in the gallery. They range from the classics (ring escape, nested rings, multiply, battles, Plinko) to destruction (ring breaker, brick breaker, 45-hit rings), teams (Pong wars territory, rock-paper-scissors, infection, absorb), forces (black holes, vortex drains, portals, orbits) and surreal twists (meowing escapes, gaps that jump, a triangle that becomes a circle, clone trails, merge jars). There are chaos videos too (double pendulums, pendulum waves, butterfly-effect twins, string art) and satisfying ones (picture reveals, rainbow sand, marble races, 100 rings). The newest are unnerving: a ball falling through 1,000 or 2,000 rings with the camera locked on it, and horror formats where something follows the ball in the dark. Each one is just a scene file.
+- **126 formats out of the box**, grouped by family in the scene browser. They range from the classics (ring escape, nested rings, multiply, battles, Plinko) to destruction (ring breaker, brick breaker, 45-hit rings), teams (Pong wars territory, rock-paper-scissors, infection, absorb), forces (black holes, vortex drains, portals, orbits) and surreal twists (meowing escapes, gaps that jump, a triangle that becomes a circle, clone trails, merge jars). There are chaos videos too (double pendulums, pendulum waves, butterfly-effect twins, string art) and satisfying ones (picture reveals, rainbow sand, marble races, 100 rings). Then there are the unnerving ones: a ball falling through 1,000 or 2,000 rings with the camera locked on it, and horror formats where something follows the ball in the dark. The newest 57 borrow the vibe of movies, games, music and the internet: a space station spinning out of control under a pipe organ, a boss fight, a buzzer beater, red light green light, a nature documentary, a lo-fi rainy night, a heist, a maze with a minotaur, and a cat's 3 a.m. zoomies. Each one is just a scene file.
 - **V2 building blocks:**
   - **Containers:** breakable rings (segments or hit points).
   - **Solids:** numbered bricks, spinning paddles and blades, bumpers, deadly walls.
@@ -39,6 +39,8 @@ Every run is **deterministic**: the same scene and seed always produce exactly t
   - **Event sounds:** breaks, portals, swallows, merges, captures and conversions each have their own.
   - **Climax impact:** a bass drop, cymbal swell or gong.
   - **Pitch modes:** notes can follow ball size, height or speed instead of the melody.
+- **A scene browser.** 126 scenes don't fit a dropdown. The sidebar shows the current scene as a card with ‹ › (or `[` `]`) to flip through the list; `B`, `/` or `⌘K` opens the browser. Type to search titles, hooks, descriptions, tags, songs and modifiers; arrow keys pick and the picked card plays live; `Enter` opens it. Filter by Favorites (★ on any card), Recent, New, a family or a tag, sort by family, newest, A–Z or length, and switch between cards and a compact list. 🎲 opens a random scene from the list.
+- **Atmosphere and story.** Weather and skylines behind the playfield (`rain`, `snow` or petals, rising `embers`, a striped synthwave `sun`, falling `matrix` code, `bokeh` city lights), drones for a mood (`organ`, `rain`, `wind`, record-crackle `vinyl`), timed `captions` that type themselves out like subtitles or a narrator ("Day 212. I talk to the ball now."), and ten more palettes (matrix, bubblegum, cyberpunk, western, meadow, blood, abyss, autumn, festive, aurora).
 - **Quick settings.** Every scene comes with about five ready-made variations on the Tune tab, each with a run the Director picked, so any of them makes a good video. They range from a buzzer-beater, a race between named balls, a new palette and a lo-fi, arcade, ASMR or hype edit to a song swap or a physics twist. Each card shows a thumbnail and the Director's verdict on its run. Press `1`–`9` to flip between them, then **Export all** to queue the whole set. Quick settings live in `quick/<scene>.json` and never touch the scene file.
 - **Make it weird.** One click gives any scene a weird *vibe*, an unsaved change built from a look, a sound and a twist that belong together. Click again to re-roll, or shift-click to stack another vibe. The vibes come from the internet aesthetics that do unease best:
   - **Analog horror:** a 3 a.m. camcorder tape, mains hum, and glitches that snap on and off.
@@ -61,6 +63,7 @@ Every run is **deterministic**: the same scene and seed always produce exactly t
   - **`chase`:** it drifts through the walls, faster and faster.
   - **`shadow`:** it retraces the ball's exact path a few seconds behind, so a ball that stops is caught.
   - **`blink`:** a chase stalker that moves only while the lights are out, so every time they flicker back on, it's closer.
+  - **`listen`:** a chase stalker that moves only for a moment after each bounce, so it hunts by sound and quiet stretches are safe.
   - **`count`:** a whole circle of them (`watchers`: eyes that track the ball), or a line of shadows each further behind.
   - **Mimic:** an `emoji` stalker looks like everything else until its red eyes show up close.
   - **Looks and effects:** `darkness` with a pool of `light` around each ball, `flicker` (a failing fluorescent tube), `subliminal` single-frame words, `droste` (the frame inside itself), a light that dies as the clock runs down (`lightEnd`), a lying countdown (`clockLies`) and a camera that's never level (`unease`). The stalker's eyes glow in the dark, the frame bleeds red as it closes in, and a catch slams in with static.
@@ -96,13 +99,13 @@ Open http://localhost:5173. A short welcome card walks through it: pick a format
 
 ### The studio at a glance
 
-- **Scene switcher + Browse.** Pick a scene from the list, or **Browse** for a gallery with thumbnails, where you can open, build on (**New from this**), duplicate, rename or delete scenes. Remixes and tournament matches are grouped under the scene they came from. Deleted scenes go to `.studio/trash`.
+- **Scene browser.** The card at the top of the sidebar is the current scene; click it (or press `B`, `/` or `⌘K`) to browse. Search, filter by favorites, recent, new, family or tag, and hover or arrow to a card to watch it play. Each card's ⋯ menu opens, builds on (**New from this**), duplicates, renames or deletes a scene. Remixes and tournament matches sit under the scene they came from (the `+3 remixes` chip). Deleted scenes go to `.studio/trash`. ‹ › or `[` `]` flip through the browser's current list one scene at a time.
 - **One save model.** Every change (sliders, seed, song, rhythm lock, a Director pick) is an *unsaved change* shown in a bar at the top. **Save** (⌘S) writes it into the scene file; **Discard** drops it. Switching scenes asks first.
 - **Tabs.** *Create* (ask Claude, the Critic, Director, export queue, Like/Dislike), *Look* (text, colors, background picture, and names, emoji and photos per ball), *Tune* (quick settings, the seed, and every number in the scene), *Music* (song, rhythm lock, parts), *History* (every version of the scene, and every export with Show in Finder / Export again / Open as scene), *Info* (live stats and the raw scene).
 - **Timeline.** Under the preview: progress with markers for near-misses, escapes, eliminations and the climax. Click or drag to jump (runs are deterministic, so it jumps to the exact frame); **Climax** (J) jumps to just before it.
 - **Export queue.** Exports render in the background, survive a page reload, and land in `exports/` with a caption and the exact scene.
 
-**Keyboard** (press `?` in the studio for the list): `Space` play/pause · `1`–`9` quick settings, `0` the original · `J` jump to climax · `M` sound · `R` new seed · `B` browse · `D` Director · `E` export · `⌘S` save · `Backspace` restart
+**Keyboard** (press `?` in the studio for the list): `Space` play/pause · `1`–`9` quick settings, `0` the original · `J` jump to climax · `M` sound · `R` new seed · `B` / `/` / `⌘K` browse · `[` `]` previous / next scene · `D` Director · `E` export · `⌘S` save · `Backspace` restart
 
 ## Scenes
 
@@ -124,6 +127,8 @@ A scene is a JSON file in `scenes/`. Anything you leave out gets a sensible defa
   "overlay": { "title": "Can it escape?", "counter": "bounces" }
 }
 ```
+
+A scene can also say what it is for the scene browser: a `category` (its family: escape, destruction, battle, teams, forces, surreal, horror, chaos, satisfying, music), a one-line `description`, and a few `tags` ("cozy", "anime", "sports"). The browser searches all of them, plus tags it reads off the scene itself (clock, rhythm lock, stalker, song, crowd, weapons…).
 
 ### Building on other scenes
 
@@ -161,7 +166,7 @@ Most formats are a base scene plus a twist. For example, this variation adds mul
 | `string-art` / `rainbow` / `meow` | Lines between bounces / rainbow colors and trails / every bounce meows |
 | `slowmo` / `shake` / `countdown` | Slow motion at the climax / screen shake / a 3-2-1 intro |
 | `clock` | A countdown to beat (`seconds`, `final`); the final stretch escalates (`rush`) so the climax tends to land just before zero |
-| `palette` | Repaint everything (background, rings, balls, text) in a named palette, over the scene's own colors (`name`: neon, pastel, sunset, ocean, mono, gold, toxic, sakura, ice, lava, vaporwave, candy, paper, midnight, forest, retro) |
+| `palette` | Repaint everything (background, rings, balls, text) in a named palette, over the scene's own colors (`name`: neon, pastel, sunset, ocean, mono, gold, toxic, sakura, ice, lava, vaporwave, candy, paper, midnight, forest, retro, matrix, bubblegum, cyberpunk, western, meadow, blood, abyss, autumn, festive, aurora) |
 | `versus` | The scene's ball becomes a race between `count` named balls (`set`: 0 colors, 1 animals, 2 fruit, 3 numbers); the first one out of every ring wins |
 | `ball-size` | Every ball grows or shrinks by `factor` |
 | `hype` / `asmr` / `arcade` / `lofi` | Edits: a 3-2-1 intro, slow motion, bass drop and confetti / soft taps, no music bed (`instrument`) / chiptune, green screen, scanlines / soft piano, dusk colors, grain |
@@ -178,9 +183,9 @@ Most formats are a base scene plus a twist. For example, this variation adds mul
 | `camera` | `mode` (fixed, follow, zoomOut), zoom, circular `aperture`, `shake`, `slowmo` (+ factor, lead), `countdown` |
 | `clock` | A countdown: `seconds`, the red ticking `final` stretch, `rush` actions fired every `rushEvery` s through it, `ticks`, `timeUpText`. Ends the run at zero (`endReason: timeUp`) and sets `duration.max`. Shown as a countdown under the title (`overlay.clock`, `clockY`, `clockSize`) |
 | `world` | Gravity (number or `[x, y]`), energy keeping, restitution, friction, ball cap |
-| `style` | Background color or picture, palette, ring color, `theme`, ball / ring / trail style, `colorMode`, string-art `lines`, `backdrop`, bloom, vignette, grain, scanlines, chromatic, confetti, trail length, glow, paint, hp rings, picture `reveal` |
-| `audio` | Melody (`pentatonic`, `ode-to-joy`, `fur-elise`, `midi:<file>`) or inline `notes`, chords, transpose, instrument (10), `pitchBy`, minimum audible `bounceSpacing` in seconds, `climax` sound, event sounds |
-| `overlay` | Title, subtitle, font, text color, sizes and positions, counter (bounces, balls, escaped, teams, rings, bricks, hp, sides, gap, gravity, diameter, level, swallowed), timer, winner banner (`resultPosition`), zone counts, `endCard`, per-bounce `reveal` text, `progress` bar |
+| `style` | Background color or picture, palette, ring color, `theme`, ball / ring / trail style, `colorMode`, string-art `lines`, `backdrop` (stars, grid, gradient, ripples, rain, snow, embers, sun, matrix, bokeh; `backdropColor`), bloom, vignette, grain, scanlines, chromatic, confetti, trail length, glow, paint, hp rings, picture `reveal` |
+| `audio` | Melody (`pentatonic`, `ode-to-joy`, `fur-elise`, `midi:<file>`) or inline `notes`, chords, transpose, instrument (10), `pitchBy`, minimum audible `bounceSpacing` in seconds, `climax` sound, event sounds, `drone` beds (shepard, hum, choir, heartbeat, organ, rain, wind, vinyl) |
+| `overlay` | Title, subtitle, font, text color, sizes and positions, counter (bounces, balls, escaped, teams, rings, bricks, hp, sides, gap, gravity, diameter, level, swallowed), timer, winner banner (`resultPosition`), zone counts, `endCard`, per-bounce `reveal` text, timed `captions` (`at`, `text`, `for`; `captionY`, `captionSize`), `progress` bar |
 
 For timed boards, `duration.endOn: "mostTerritory"` freezes play at `max - tail` and holds the result for the tail. Teams win by owned cells and equal leaders draw. For `territory.layout: "paint"`, the last brush owns each cell it paints. Percentages are shares of painted cells. Put `overlay.resultPosition: "title"` above a race to leave the finish line visible while the runner-up margin appears.
 
@@ -279,6 +284,95 @@ The [scene-by-scene review](docs/preset-review.md) covers all 50 presets, their 
 | [`hide-and-seek`](scenes/hide-and-seek.json) | Five kids hide among pegs in the dark; it moves only when the lights go out | `stalker` (`blink`) + pegs + `lastStanding` + `flicker` |
 | [`level-0`](scenes/level-0.json) | The backrooms, and something else is in here | `backrooms` + `stalker` + `tape` stutter + `rewind` bursts |
 
+**Inspired by movies, games, music and the internet** (57 more). Each borrows the *vibe* of something people already feel strongly about: the awe of a space film, a boss fight, a buzzer beater, a nature documentary, a 3 a.m. doomscroll. Most add timed `captions`, a weather or skyline `backdrop` and a matching drone.
+
+*Space and cinema*
+
+| Scene | Format | Built from |
+| --- | --- | --- |
+| [`undocking`](scenes/undocking.json) | Two station rings spin far too fast under a slow pipe organ. In the final seconds the spin finally slows, just enough. | two rings + `spinUp` < 1 rush + `organ` drone + captions |
+| [`event-horizon`](scenes/event-horizon.json) | Seven ships orbit a black hole while the captions count the years passing back home. One ship makes it. | `black-hole` + named ships + `organ` drone + captions |
+| [`last-transmission`](scenes/last-transmission.json) | A lone ball works its way out of six rings while a ship’s log ticks through the days. Static on every escape. | `nested` + `static` escapes + `hum` + ship-log captions |
+| [`icarus`](scenes/icarus.json) | A ball orbits a hungry sun inside a ring with one narrow gap. Get out before you fly too close. | `attract` with `swallow` + `embers` backdrop |
+| [`solar-system`](scenes/solar-system.json) | Eight planets orbit a sun inside a ring with one gap. Which planet leaves the solar system first? | `attract` + eight labeled orbits + `race` |
+| [`red-or-blue`](scenes/red-or-blue.json) | Two pills race out of five rings of falling green code. Pick one before they move. | `nested` race + `matrix` backdrop + `glitch` |
+| [`noir`](scenes/noir.json) | Black and white, rain on the glass and a narrator who has seen too much. Somebody is following the ball home. | harmless `stalker` + `rain` backdrop and drone + narrator captions |
+| [`high-noon`](scenes/high-noon.json) | Two gunslingers with bows face off in a dusty ring at twelve o’clock. Wind, a 3-2-1, and one walks away. | two `bow` weapons + `wind` drone + countdown |
+| [`kaiju`](scenes/kaiju.json) | A giant lizard bounces into a sleeping city and flattens it block by block before dawn. | brick skyline + one giant ball + `endOn: cleared` |
+
+*Games and sports*
+
+| Scene | Format | Built from |
+| --- | --- | --- |
+| [`final-form`](scenes/final-form.json) | Anime power-up: the ball grows and speeds up with every hit on a 40-HP ring until the ring gives way. | ring `hp` + grow and speed up per bounce + `hype` |
+| [`rivals`](scenes/rivals.json) | Two rivals, one sword and one scythe, settle it under falling petals. Anime duel energy, 3-2-1 and slow motion. | `sword` vs `scythe` + pink `snow` petals |
+| [`boss-fight`](scenes/boss-fight.json) | Four heroes with sword, dagger, bow and spear take on one huge boss with a hammer and a lot of hit points. | hammer boss with 70 hp vs four weapon kinds |
+| [`one-hit`](scenes/one-hit.json) | One ball, a spinning blade and one narrow way out. Touch the blade and it is over. Heartbeat under everything. | deadly `spinner` + `heartbeat` |
+| [`last-circle`](scenes/last-circle.json) | Thirty drop in, the storm closes and every hit costs a point. Battle royale until one is left. | 30 balls + `battle` + `storm` |
+| [`multiball`](scenes/multiball.json) | A pinball table with bumpers, two spinning flippers and a hungry drain. Three balls go in; which one lasts? | pinball walls, bumpers (`boost`), spinners and a `kill` drain |
+| [`pixel-invader`](scenes/pixel-invader.json) | An 8-bit monster made of bricks. Five balls chip it apart pixel by pixel to a chiptune Turkish March. | 62 `brick`s drawn as a sprite + `retro` theme |
+| [`world-record`](scenes/world-record.json) | One marble, one course and a world record of 0:30 to beat. The clock is the rival. | extends `marble-race` with one marble and a 30 s clock |
+| [`shot-clock`](scenes/shot-clock.json) | A basketball bounces around the gym with 24 seconds on the shot clock. Nothing but net, or the buzzer. | rim pegs + backboard + tiny `finish` zone + 24 s clock |
+| [`penalty`](scenes/penalty.json) | A football against a keeper that never stops turning and a wall of defenders. Fifteen seconds to score. | goal mouth + turning keeper `spinner` + defender pegs |
+| [`derby`](scenes/derby.json) | Six horses down the switchbacks to the finish line, called like a race day, with a 3-2-1 start. | extends `marble-race` with six horses + `western` palette |
+| [`group-of-death`](scenes/group-of-death.json) | Four countries race out of five spinning rings. First one out of all of them wins the group. | four flags racing out of `nested` rings (`firstOut`) |
+| [`hot-potato`](scenes/hot-potato.json) | Eight balls pass a bomb on every touch. Every four seconds it goes off, and whoever is holding it is out. | scripts: pass the 💣 on `hit`, `world.kill` the holder every 4 s |
+| [`red-light`](scenes/red-light.json) | Twelve runners race to the line. Every red light, everyone freezes, and anyone caught twitching is out. | timeline script freezes everyone on red (`setVelocity`, `kill`) + timed captions |
+| [`tag`](scenes/tag.json) | Playground tag in a sunny ring: one kid is it, and every touch makes another one it. | two `teams` + `convert` |
+| [`elements`](scenes/elements.json) | Fire beats grass, grass beats water, water beats fire. Thirty-six elements in a ring until one type is left. | fire / water / grass `teams` that beat each other |
+
+*Music and seasons*
+
+| Scene | Format | Built from |
+| --- | --- | --- |
+| [`it-gets-faster`](scenes/it-gets-faster.json) | Every bounce speeds the ball up, so In the Hall of the Mountain King accelerates on its own until the ball bursts out. | `speedUp` per bounce, so the song accelerates |
+| [`night-drive`](scenes/night-drive.json) | Synthwave: neon rings turn over a striped sunset while a synth plays Canon in D on every bounce. | `sun` backdrop + synth Canon in D |
+| [`rainy-day`](scenes/rainy-day.json) | Lo-fi: rain on the window, a soft flat piano and one ball drawing a web of string art until it finds the way out. | `rain` backdrop and drone + `web` string art |
+| [`lullaby`](scenes/lullaby.json) | Twinkle Twinkle on a music box, every note a bounce, under a sky of stars. Sleepy. | extends `music-bounce`: Twinkle Twinkle in rhythm lock |
+| [`birthday`](scenes/birthday.json) | A cake bounces out Happy Birthday note by note, in candy colors, and escapes in a shower of confetti. | extends `music-bounce`: Happy Birthday + confetti |
+| [`midnight`](scenes/midnight.json) | New Year’s Eve: get out of five gold rings before the clock strikes twelve. Auld Lang Syne on bells, confetti at the escape. | `nested` + Auld Lang Syne + 10 s final stretch |
+| [`gift-run`](scenes/gift-run.json) | Five presents have to get out of the workshop’s spinning rings before Christmas morning. Snow, bells and What Child Is This. | five 🎁 + `snow` backdrop + Greensleeves |
+| [`first-snow`](scenes/first-snow.json) | Eight hundred flakes drift down through the pegs and settle into a quiet drift, with wind outside and a slow piano. | `emitter` + `pegboard` + `snow` backdrop + `wind` drone |
+| [`last-day-of-spring`](scenes/last-day-of-spring.json) | Petals fall over pink rings while a piano plays the Canon. A quiet, nostalgic escape for the end of something. | pink `snow` petals + Canon in D + captions |
+
+*Nature, myth and art*
+
+| Scene | Format | Built from |
+| --- | --- | --- |
+| [`the-crossing`](scenes/the-crossing.json) | A nature documentary in 30 seconds: sixty zebras pour down to the river, and three crocodiles are waiting in it. | `emitter` herd + 🐊 `stalker`s (`catchFlash: false`) + documentary captions |
+| [`the-hive`](scenes/the-hive.json) | Thirty bees buzz around inside a honeycomb hexagon with 45 hit points. Something has to give. | hexagon with 700 `hp` + 30 🐝 |
+| [`eruption`](scenes/eruption.json) | Hundreds of drops of lava blast out of a vent and rain back down, filling the crater with a glowing pile. | upward `emitter` + `embers` backdrop |
+| [`the-deep`](scenes/the-deep.json) | A ball sinks through 600 rings of black water, lit only by its own small glow. Something with a lure follows it down. | `strata` × 600 + `shadow` stalker + `bokeh` + `darkness` |
+| [`swirling-night`](scenes/swirling-night.json) | Ten balls of blue and gold paint ride three whirlpools and leave a swirling night sky behind them. | three `vortex` forces + `paint` |
+| [`zen-garden`](scenes/zen-garden.json) | Ink on paper: one black ball draws a quiet web across a rice-paper circle while the captions breathe with you. | `asmr` + `paper` theme + breathing captions |
+| [`rose-window`](scenes/rose-window.json) | A cathedral rose window drawn in gold string art, one contact at a time, over a slow pipe organ. | extends `string-art` with `star` lines + `organ` drone |
+| [`northern-lights`](scenes/northern-lights.json) | A pendulum wave in aurora greens and violets drifts apart and lines back up under the stars. | extends `pendulum-wave` in aurora colors |
+| [`sisyphus`](scenes/sisyphus.json) | It gets out of every ring. Then it is back in the middle. Again. A philosophy lecture in 30 seconds. | `escape` script sends it back to the middle |
+| [`pandoras-box`](scenes/pandoras-box.json) | Sixteen little evils rattle around a box that can take 1,400 hits. Do not open the box. They open the box. | breakable square inside a ring |
+| [`labyrinth`](scenes/labyrinth.json) | A ball loose in a stone maze with one exit. In the middle, something with horns wakes up and walks through the walls toward it. | a seeded maze of walls + 🐂 `stalker` + `finish` exit |
+
+*The internet and feelings*
+
+| Scene | Format | Built from |
+| --- | --- | --- |
+| [`main-character`](scenes/main-character.json) | Twenty grey NPCs and one gold ball that gets faster with every hit it lands. Guess who wins. | one `unarmed` gold ball vs 20 grey NPCs |
+| [`everything-is-fine`](scenes/everything-is-fine.json) | Twenty-four smiling balls orbit a black hole that keeps getting hungrier. The captions insist everything is fine. | `black-hole` + 🙂 + captions in denial |
+| [`one-more`](scenes/one-more.json) | A hundred rings in phone-screen blue. It is 4 a.m. and the ball keeps saying just one more. | extends `hundred-rings` in phone-screen blue |
+| [`zoomies`](scenes/zoomies.json) | Six cats in a dark room get faster with every wall they bounce off until every one of them is out the door. | cats + `meow` + `speedUp` + dark room |
+| [`long-distance`](scenes/long-distance.json) | Two balls in two rings, far apart. Each has to get out before they can finally meet. | two rings + a weak `attract` + a `hit` rule that ends it |
+| [`one-by-one`](scenes/one-by-one.json) | Ten friends in a spinning ring with one way out. Every so often, another one leaves. Moonlight Sonata, autumn colors. | ten balls, one gap + Moonlight Sonata + captions |
+| [`entropy`](scenes/entropy.json) | Red on one side, blue on the other, and a thin wall between them that cracks after a few hits. It never unmixes. | a breakable wall (`hp`) between 280 balls |
+| [`critical-mass`](scenes/critical-mass.json) | One neutron hits a grid of sleeping atoms. Each one it wakes splits in two, and the reaction runs away. | `frozen` grid + `split` on `wake` |
+
+*Thrillers and horror*
+
+| Scene | Format | Built from |
+| --- | --- | --- |
+| [`heist`](scenes/heist.json) | The diamond sits in a spinning safe with one way in, behind two sweeping laser bars. Thirty seconds before the alarm. | a spinning safe (`ring`) around a `finish` zone + laser `spinner`s |
+| [`defuse`](scenes/defuse.json) | Twenty seconds on the timer and two wires. The ball has to hit the blue one. If it hits the red one first… | `finish` (blue) and `kill` (red) zones + 8 s ticking final stretch |
+| [`siege`](scenes/siege.json) | Twelve survivors behind a wall that takes 520 hits. Twenty zombies outside. The walls won’t hold forever. | zombies outside a ring with 520 `hp` |
+| [`it-hears-you`](scenes/it-hears-you.json) | Something blind waits in the dark. It only moves when it hears a bounce, so every wall the ball touches gives it away. | `stalker` with `listen`: it moves only after a bounce |
+
 ## The Director
 
 Click **Director** in the studio. Pick a story, set when the climax should land, and click **Find the best runs**. The Director simulates every candidate in Web Workers (300 runs of a 30 s scene take well under a second), optionally nudging ball speed and container spin by up to ±10%, then refines around the best five.
@@ -319,7 +413,7 @@ A rule (or timeline entry) can run JavaScript instead of, or as well as, built-i
 { "on": "wake", "script": "ctx.other.frozen = true; ctx.ball.color = ctx.other.color;" }
 ```
 
-Scripts get `ctx.ball`, `ctx.other`, `ctx.container`, `ctx.world` (`balls()`, `spawn()`, `do(action)`, `gravity(x, y)`, `end()`), seeded `ctx.rng`, and a persistent `ctx.state`. `Math.random`, `Date`, timers and network access aren't available, so runs stay deterministic. The full reference is in [`src/engine/script.ts`](src/engine/script.ts). The studio runs scripted scenes headless in a Worker first, so a script that loops forever fails there instead of freezing the page.
+Scripts get `ctx.ball`, `ctx.other`, `ctx.container`, `ctx.world` (`balls()`, `spawn()`, `do(action)`, `gravity(x, y)`, `end()`, `kill(ball)` to knock a ball out, `setVelocity(ball, vx, vy)` to set any ball's speed and keep it), seeded `ctx.rng`, and a persistent `ctx.state`. `Math.random`, `Date`, timers and network access aren't available, so runs stay deterministic. The full reference is in [`src/engine/script.ts`](src/engine/script.ts). The studio runs scripted scenes headless in a Worker first, so a script that loops forever fails there instead of freezing the page.
 
 Scripts are code: like any code, only run scene files you trust.
 

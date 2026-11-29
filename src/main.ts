@@ -24,7 +24,8 @@ import { loadSong, songFiles, songIndex, songUrls } from './songs';
 import { initAssistant } from './ui/assistant';
 import { initDirector } from './ui/director';
 import { initExports, refreshExports } from './ui/exports';
-import { closeGallery, initGallery, openGallery, refreshGallery } from './ui/gallery';
+import { closeGallery, initGallery, openGallery, refreshGallery, sceneShown, stepScene } from './ui/gallery';
+import { parentOf } from './ui/catalog';
 import { initRating, refreshHistory } from './ui/history';
 import { ask } from './ui/modal';
 import { initLook, refreshLook } from './ui/look';
@@ -53,7 +54,6 @@ function songUrl(name: string): string {
 }
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const sceneSelect = $<HTMLSelectElement>('scene');
 const seedInput = $<HTMLInputElement>('seed');
 const playBtn = $<HTMLButtonElement>('play');
 const soundBtn = $<HTMLButtonElement>('sound');
@@ -121,37 +121,15 @@ showTab(store.get('tab') ?? 'create');
 
 // ---- Scene list -----------------------------------------------------------------
 
-/** Remixes and tournament matches are listed under the scene they came from. */
+/** Pick the shown scene (the sidebar card and the scene browser show it). */
 function fillSceneList(selected: string): void {
   const names = new Set(scenes.map((s) => s.name));
-  const parent = (n: string) => {
-    const m = /^(.+?)-(remix-\d+|cup.*)$/.exec(n);
-    return m && names.has(m[1]) ? m[1] : null;
-  };
-  const top = scenes.filter((s) => !parent(s.name));
-  const kids = scenes.filter((s) => parent(s.name));
-  const opt = (s: SceneEntry) => new Option(`${s.name}`, s.name);
-  // Grouped by family (Escape, Destruction, Teams…).
-  sceneSelect.replaceChildren();
-  for (const [fam, label] of FAMILIES) {
-    const inFam = top.filter((s) => categoryOf(s, scenes) === fam);
-    if (!inFam.length) continue;
-    const g = document.createElement('optgroup');
-    g.label = label;
-    g.append(...inFam.map(opt));
-    sceneSelect.append(g);
-  }
-  if (kids.length) {
-    const g = document.createElement('optgroup');
-    g.label = 'Remixes & matches';
-    g.append(...kids.map(opt));
-    sceneSelect.append(g);
-  }
-  sceneSelect.value = names.has(selected) ? selected : (top[0]?.name ?? '');
-  shownScene = sceneSelect.value;
+  const first = scenes.find((s) => !parentOf(s.name, names) && categoryOf(s, scenes) === FAMILIES[0][0]) ?? scenes[0];
+  shownScene = names.has(selected) ? selected : (first?.name ?? '');
 }
 let shownScene = '';
 fillSceneList(store.get('scene') ?? '');
+const firstShown = shownScene;
 
 function currentEntry() {
   return scenes.find((s) => s.name === shownScene);
@@ -262,17 +240,14 @@ async function confirmLeave(): Promise<boolean> {
 /** Switch scenes (asking about unsaved changes first). */
 async function openScene(name: string): Promise<void> {
   if (name === shownScene) return;
-  if (!(await confirmLeave())) {
-    sceneSelect.value = shownScene;
-    return;
-  }
+  if (!(await confirmLeave())) return;
   if (!sources[name]) {
     pendingSelect = name; // not here yet: it arrives with the next hot update
     return;
   }
   shownScene = name;
-  sceneSelect.value = name;
   store.set('scene', name);
+  sceneShown(name);
   activeQuick = null;
   void loadScene();
 }
@@ -612,7 +587,6 @@ function toggleSound(on = !soundOn): void {
 
 // ---- Controls ------------------------------------------------------------------------
 
-sceneSelect.addEventListener('change', () => void openScene(sceneSelect.value));
 $('save').addEventListener('click', () => void saveChanges());
 $('discard').addEventListener('click', discardChanges);
 seedInput.addEventListener('change', () => setTweak('seed', Math.trunc(Number(seedInput.value) || 0)));
@@ -631,6 +605,12 @@ document.addEventListener('keydown', (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key === 's') {
     e.preventDefault();
     void saveChanges();
+    return;
+  }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    if ($('gallery').hidden) openGallery();
+    else closeGallery();
     return;
   }
   if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.target instanceof HTMLTextAreaElement) return;
@@ -656,7 +636,11 @@ document.addEventListener('keydown', (e) => {
   } else if (e.key === 'r') $('reroll').click();
   else if (e.key === 'm') toggleSound();
   else if (e.key === 'j') jumpToClimax();
-  else if (e.key === 'b') openGallery();
+  else if (e.key === 'b' || e.key === '/') {
+    e.preventDefault();
+    openGallery();
+  } else if (e.key === '[') stepScene(-1);
+  else if (e.key === ']') stepScene(1);
   else if (e.key === 'd') $('open-director').click();
   else if (e.key === 'e') exportBtn.click();
   else if (e.key === 'Backspace') restart();
@@ -912,7 +896,10 @@ window.addEventListener('scenes-updated', (e) => {
   const switched = wanted !== shownScene;
   if (wanted === pendingSelect) pendingSelect = '';
   fillSceneList(wanted);
-  if (switched) store.set('scene', wanted);
+  if (switched) {
+    store.set('scene', wanted);
+    sceneShown(wanted);
+  }
   refreshGallery();
   const current = shownScene;
   // Reload when the shown scene (or anything it builds on) changed: the file is now the truth.
@@ -1158,6 +1145,7 @@ initGallery({
     return body.name as string;
   },
 });
+sceneShown(firstShown);
 
 const variantName = (r: RunScore) => {
   const name = exportName();

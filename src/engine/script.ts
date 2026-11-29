@@ -12,7 +12,9 @@
  *   ctx.ball       the ball the event happened to (mutable: x, y, vx, vy, r, color, hp, label…), or null
  *   ctx.other      the other ball in a hit / strike / wake, or null
  *   ctx.container  the ring or polygon involved (mutable: spin, radius, gaps…), or null
- *   ctx.world      balls(), spawn({x,y,speed,direction,radius,color}), do(action), gravity(x, y), end(), time, bounces
+ *   ctx.world      balls(), spawn({x,y,speed,direction,radius,color}), do(action), gravity(x, y), end(), time, bounces,
+ *                  kill(ball) (eliminate it: counts for lastStanding), setVelocity(ball, vx, vy) (set and keep it,
+ *                  for any ball, e.g. from a timeline script)
  *                  (do() takes any action, V2 ones included: split, clone, moveGap, addSide, growForce, freezeAll…)
  *   ctx.rng        seeded randomness: next(), range(min, max), int(n)
  *   ctx.state      an object that persists between calls (counters, flags)
@@ -31,6 +33,10 @@ export interface ScriptWorld {
   do(action: unknown): void;
   gravity(x: number, y: number): void;
   end(): void;
+  /** Eliminate a ball (as if it ran out of hp). */
+  kill(ball: Ball): void;
+  /** Set a ball's velocity and keep it (re-bases its energy budget). */
+  setVelocity(ball: Ball, vx: number, vy: number): void;
   readonly time: number;
   readonly bounces: number;
 }

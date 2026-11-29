@@ -247,11 +247,26 @@
                       "battle",
                       "forces",
                       "surreal",
+                      "horror",
                       "chaos",
                       "satisfying",
                       "music"
                     ],
                     "description": "Gallery family."
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "One line for the scene browser: what happens and why it is watchable. Not inherited by scenes that extend this one."
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 30
+                    },
+                    "maxItems": 12,
+                    "description": "Vibe words for the scene browser’s search and filters (\"cozy\", \"liminal\", \"anime\", \"sports\")."
                   },
                   "teams": {
                     "type": "array",
@@ -2297,9 +2312,20 @@
                           "stars",
                           "grid",
                           "gradient",
-                          "ripples"
+                          "ripples",
+                          "rain",
+                          "snow",
+                          "embers",
+                          "sun",
+                          "matrix",
+                          "bokeh"
                         ],
-                        "default": "none"
+                        "default": "none",
+                        "description": "Behind the playfield: rain (slanted streaks), snow (drifting flakes; pink makes petals), embers (rising sparks), sun (a striped synthwave sun on a horizon), matrix (falling code), bokeh (soft out-of-focus lights)."
+                      },
+                      "backdropColor": {
+                        "type": "string",
+                        "description": "Color for rain, snow, embers, matrix and bokeh. Default: one that suits each."
                       },
                       "vignette": {
                         "type": "boolean",
@@ -2355,6 +2381,11 @@
                         "type": "number",
                         "exclusiveMinimum": 0,
                         "description": "darkness: the light shrinks (or grows) to this radius by the time the clock hits zero (or duration.max). The light is dying."
+                      },
+                      "catchFlash": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "A red flash, a shake and a forced subliminal frame when a stalker catches a ball. Off: just a small splash (animals, games)."
                       },
                       "flicker": {
                         "type": "boolean",
@@ -2606,10 +2637,14 @@
                           "shepard",
                           "hum",
                           "choir",
-                          "heartbeat"
+                          "heartbeat",
+                          "organ",
+                          "rain",
+                          "wind",
+                          "vinyl"
                         ],
                         "default": "none",
-                        "description": "A bed under everything. shepard: a tone that seems to fall forever; hum: mains hum and tape hiss (analog horror); choir: a low, slowly shifting vowel cluster; heartbeat: a heartbeat that races as a stalker closes in (or as the clock runs down). It swells as the clock runs down."
+                        "description": "A bed under everything. shepard: a tone that seems to fall forever; hum: mains hum and tape hiss (analog horror); choir: a low, slowly shifting vowel cluster; heartbeat: a heartbeat that races as a stalker closes in (or as the clock runs down); organ: a slow pipe-organ progression (space, awe); rain: steady rain on a window; wind: a cold, gusting wind; vinyl: record crackle and a warm hiss (lo-fi). It swells as the clock runs down."
                       },
                       "droneVolume": {
                         "type": "number",
@@ -2757,6 +2792,47 @@
                       "endCard": {
                         "type": "string",
                         "description": "Text shown over the tail after the climax (\"Follow for part 2\")."
+                      },
+                      "captions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "at": {
+                              "type": "number",
+                              "minimum": 0,
+                              "description": "Run time (seconds) it appears."
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 90
+                            },
+                            "for": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "description": "Seconds on screen. Default: until the next caption, at most 4 s."
+                            }
+                          },
+                          "required": [
+                            "at",
+                            "text"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 40,
+                        "description": "Timed lines, typed out like subtitles or a narrator (“Day 1.”, “Day 400.”, “POV: you’re the last ball”). They run on world time, so the export matches the preview."
+                      },
+                      "captionY": {
+                        "type": "number",
+                        "minimum": 300,
+                        "maximum": 1700,
+                        "description": "Where captions sit (baseline). Default: just above the counter."
+                      },
+                      "captionSize": {
+                        "type": "number",
+                        "minimum": 20,
+                        "maximum": 100,
+                        "default": 44
                       },
                       "reveal": {
                         "type": "string",
@@ -3955,6 +4031,13 @@
                                   "type": "boolean",
                                   "default": false,
                                   "description": "chase: it only moves while the lights are out (the flicker schedule; give the scene style.flicker so you see it). Every time they come back on, it is closer."
+                                },
+                                "listen": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 5,
+                                  "default": 0,
+                                  "description": "chase: it hunts by sound. It only moves for this many seconds after a ball hits a wall (0 = always moves). Quiet stretches are safe; every bounce gives the ball away."
                                 },
                                 "count": {
                                   "type": "integer",

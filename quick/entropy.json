@@ -1,0 +1,65 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Hot gas",
+      "emoji": "🌡️",
+      "kind": "twist",
+      "note": "Faster particles mix faster.",
+      "seed": 2,
+      "patch": {
+        "overlay": {
+          "title": "Hot gas mixes faster."
+        }
+      },
+      "set": {
+        "entities.2.speed": 450,
+        "entities.3.speed": 450
+      }
+    },
+    {
+      "name": "Candy",
+      "emoji": "🍬",
+      "kind": "look",
+      "note": "Candy colors.",
+      "seed": 3,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "candy"
+        }
+      ]
+    },
+    {
+      "name": "ASMR",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft, close taps in a small room, no big hits, long silky trails.",
+      "seed": 4,
+      "modifiers": [
+        "asmr"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed and reverbed: pastel haze, long trails, a huge washed-out room.",
+      "seed": 5,
+      "modifiers": [
+        "dreamcore"
+      ]
+    },
+    {
+      "name": "Gold vs silver",
+      "emoji": "🥈",
+      "kind": "look",
+      "note": "Gold on one side, silver on the other.",
+      "seed": 6,
+      "set": {
+        "entities.2.color": "#ffd75e",
+        "entities.3.color": "#d9dee8"
+      }
+    }
+  ]
+}

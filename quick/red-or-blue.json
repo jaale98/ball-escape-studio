@@ -1,0 +1,74 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Decided at the last second.",
+      "seed": 342,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "Four pills",
+      "emoji": "💊",
+      "kind": "twist",
+      "note": "Four pills race.",
+      "seed": 28,
+      "patch": {
+        "overlay": {
+          "title": "Choose wisely."
+        }
+      },
+      "set": {
+        "entities.1.count": 4,
+        "entities.1.labels": [
+          "Red",
+          "Blue",
+          "Green",
+          "Gold"
+        ],
+        "entities.1.colors": [
+          "#ff1f3d",
+          "#2f7bff",
+          "#39ff14",
+          "#ffd23f"
+        ]
+      }
+    },
+    {
+      "name": "Cyberpunk",
+      "emoji": "🌃",
+      "kind": "look",
+      "note": "Yellow and cyan neon.",
+      "seed": 80,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "cyberpunk"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A camcorder tape at 3 a.m.: scanlines, hum, a PLAY stamp and glitches.",
+      "seed": 151,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed and reverbed: pastel haze, long trails, a huge washed-out room.",
+      "seed": 259,
+      "modifiers": [
+        "dreamcore"
+      ]
+    }
+  ]
+}

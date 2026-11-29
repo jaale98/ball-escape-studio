@@ -1,0 +1,67 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Mega eruption",
+      "emoji": "🌋",
+      "kind": "twist",
+      "note": "Twice as fast, higher and harder.",
+      "seed": 2,
+      "patch": {
+        "overlay": {
+          "title": "MEGA ERUPTION"
+        }
+      },
+      "set": {
+        "entities.1.rate": 48,
+        "entities.1.speed": 2100
+      }
+    },
+    {
+      "name": "Toxic slime",
+      "emoji": "🧪",
+      "kind": "look",
+      "note": "Green slime instead of lava.",
+      "seed": 3,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "toxic"
+        }
+      ]
+    },
+    {
+      "name": "Ice volcano",
+      "emoji": "🧊",
+      "kind": "look",
+      "note": "A cryovolcano of icy blue.",
+      "seed": 4,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "ice"
+        }
+      ]
+    },
+    {
+      "name": "ASMR",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft, close taps in a small room, no big hits, long silky trails.",
+      "seed": 5,
+      "modifiers": [
+        "asmr"
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🎉",
+      "kind": "vibe",
+      "note": "3-2-1 intro, slow motion into the finish, a bass drop and confetti.",
+      "seed": 6,
+      "modifiers": [
+        "hype"
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Clone trail",
   "category": "surreal",
+  "description": "Every bounce leaves a clone.",
   "seed": 128,
   "modifiers": [
     {

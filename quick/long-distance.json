@@ -1,0 +1,65 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Closer",
+      "emoji": "🧲",
+      "kind": "twist",
+      "note": "They pull toward each other harder.",
+      "seed": 577,
+      "patch": {
+        "overlay": {
+          "title": "Not so far after all."
+        }
+      },
+      "set": {
+        "entities.3.strength": 700
+      }
+    },
+    {
+      "name": "Midnight call",
+      "emoji": "🌙",
+      "kind": "look",
+      "note": "Deep blues and stars.",
+      "seed": 305,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "midnight"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "📻",
+      "kind": "vibe",
+      "note": "Soft flat piano, record crackle, dusky colors and grain.",
+      "seed": 175,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed and reverbed: pastel haze, long trails, a huge washed-out room.",
+      "seed": 416,
+      "modifiers": [
+        "dreamcore"
+      ]
+    },
+    {
+      "name": "Moonlight",
+      "emoji": "🎹",
+      "kind": "sound",
+      "note": "The Moonlight Sonata instead.",
+      "seed": 132,
+      "patch": {
+        "audio": {
+          "melody": "midi:moonlight-sonata"
+        }
+      }
+    }
+  ]
+}

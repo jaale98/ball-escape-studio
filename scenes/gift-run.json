@@ -1,0 +1,94 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Gift run",
+  "category": "escape",
+  "description": "Five presents have to get out of the workshop’s spinning rings before Christmas morning. Snow, bells and What Child Is This.",
+  "tags": [
+    "holiday",
+    "christmas",
+    "cozy"
+  ],
+  "seed": 6,
+  "duration": {
+    "endOn": "allEscaped",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 40,
+    "final": 6,
+    "rush": [
+      {
+        "do": "shrinkGap",
+        "amount": -3
+      }
+    ],
+    "timeUpText": "CHRISTMAS MORNING"
+  },
+  "world": {
+    "gravity": 380,
+    "speedScale": 0.948,
+    "spinScale": 0.909
+  },
+  "entities": [
+    {
+      "type": "nested",
+      "count": 4,
+      "inner": 170,
+      "outer": 450,
+      "spin": 1.1,
+      "spinFalloff": 0.85,
+      "gapWidth": 48,
+      "gapShrink": 3,
+      "gapOffset": 120,
+      "colors": [
+        "#f1faee",
+        "#d62828",
+        "#2a9d8f",
+        "#e9c46a"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 5,
+      "radius": 19,
+      "speed": 700,
+      "spread": 60,
+      "emoji": "🎁",
+      "colors": [
+        "#d62828",
+        "#2a9d8f",
+        "#e9c46a",
+        "#f1faee",
+        "#8ac926"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#0b1d13",
+    "backdrop": "snow",
+    "ringColor": "#f1faee",
+    "trail": 0.6,
+    "trailStyle": "comet",
+    "glow": true,
+    "confetti": true
+  },
+  "camera": {
+    "slowmo": 1.3
+  },
+  "audio": {
+    "melody": "midi:greensleeves",
+    "instrument": "bell",
+    "volume": 0.5,
+    "reverb": 0.45,
+    "bounceSpacing": 0.1,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Deliver every gift by morning",
+    "titleSize": 62,
+    "font": "rounded",
+    "counter": "ringsLeft",
+    "counterSize": 46,
+    "endCard": "Merry Christmas 🎄"
+  }
+}

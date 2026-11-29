@@ -1,0 +1,61 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Photo finish",
+      "emoji": "📸",
+      "kind": "pace",
+      "note": "Two runners cross almost together.",
+      "seed": 296,
+      "story": "photo-finish"
+    },
+    {
+      "name": "Strict",
+      "emoji": "👁️",
+      "kind": "twist",
+      "note": "Anyone moving at red is twice as likely to be out.",
+      "seed": 139,
+      "patch": {
+        "overlay": {
+          "title": "Don’t. Move."
+        }
+      },
+      "set": {
+        "timeline.0.script": "const red = (ctx.time % 5) >= 3; if (red && !ctx.state.red) { ctx.state.red = true; ctx.world.gravity(0, 0); for (const b of ctx.world.balls()) { const fast = Math.hypot(b.vx, b.vy); if (fast > 40 && ctx.rng.next() < 0.45) { ctx.world.kill(b); } else ctx.world.setVelocity(b, 0, 0); } } else if (red) { for (const b of ctx.world.balls()) ctx.world.setVelocity(b, 0, 0); } else if (!red && ctx.state.red) { ctx.state.red = false; ctx.world.gravity(0, 60); }"
+      }
+    },
+    {
+      "name": "Pastel",
+      "emoji": "🎀",
+      "kind": "look",
+      "note": "A soft pastel field.",
+      "seed": 297,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "pastel"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A camcorder tape at 3 a.m.: scanlines, hum, a PLAY stamp and glitches.",
+      "seed": 509,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Glitch",
+      "emoji": "📺",
+      "kind": "vibe",
+      "note": "The frame tears into color-split slices on every big moment.",
+      "seed": 225,
+      "modifiers": [
+        "glitch"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Battle royale",
+  "description": "Hit points, last ball standing.",
   "seed": 8,
   "modifiers": [
     {

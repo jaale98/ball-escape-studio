@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Hexagon escape",
+  "description": "A spinning hexagon with a narrow exit, 30 s to find it.",
   "seed": 19,
   "duration": {
     "max": 60,

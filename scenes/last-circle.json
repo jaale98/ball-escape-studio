@@ -1,0 +1,118 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Last circle",
+  "category": "battle",
+  "description": "Thirty drop in, the storm closes and every hit costs a point. Battle royale until one is left.",
+  "tags": [
+    "games",
+    "battle royale",
+    "crowd"
+  ],
+  "seed": 14,
+  "modifiers": [
+    {
+      "use": "battle",
+      "hp": 3
+    },
+    {
+      "use": "storm",
+      "rate": 8,
+      "min": 140
+    }
+  ],
+  "duration": {
+    "max": 60,
+    "tail": 2
+  },
+  "clock": {
+    "seconds": 35,
+    "final": 6,
+    "rush": [
+      {
+        "do": "speedUp",
+        "factor": 1.06,
+        "max": 3200
+      }
+    ]
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 480,
+      "thickness": 14,
+      "spin": 0,
+      "gaps": [],
+      "color": "#7b2cbf"
+    },
+    {
+      "type": "ball",
+      "count": 30,
+      "radius": 16,
+      "speed": 560,
+      "spread": 360,
+      "arrange": "grid",
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#0d0a1a",
+    "ringColor": "#c77dff",
+    "trail": 0.3,
+    "glow": true
+  },
+  "camera": {
+    "shake": 0.5,
+    "slowmo": 1.6
+  },
+  "audio": {
+    "instrument": "pop",
+    "volume": 0.42,
+    "climax": "drop",
+    "hitSound": true
+  },
+  "overlay": {
+    "title": "30 drop in. 1 wins.",
+    "titleSize": 74,
+    "font": "condensed",
+    "winner": true,
+    "timer": false,
+    "counter": "balls",
+    "counterY": 1515,
+    "resultPosition": "title",
+    "labelSize": 18
+  }
+}

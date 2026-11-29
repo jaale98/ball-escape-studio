@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Multiply on escape",
+  "description": "Every escape makes copies until 128 are live.",
   "seed": 22,
   "duration": {
     "max": 44,

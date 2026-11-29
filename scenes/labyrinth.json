@@ -1,0 +1,354 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Labyrinth",
+  "category": "horror",
+  "description": "A ball loose in a stone maze with one exit. In the middle, something with horns wakes up and walks through the walls toward it.",
+  "tags": [
+    "myth",
+    "maze",
+    "stalker",
+    "tense"
+  ],
+  "seed": 42,
+  "duration": {
+    "max": 25,
+    "endOn": "finish",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 20,
+    "final": 6
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 510,
+      "x2": 270,
+      "y2": 510,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1230,
+      "x2": 270,
+      "y2": 1230,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1410,
+      "x2": 270,
+      "y2": 1410,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 270,
+      "y1": 510,
+      "x2": 450,
+      "y2": 510,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 270,
+      "y1": 690,
+      "x2": 450,
+      "y2": 690,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 270,
+      "y1": 1410,
+      "x2": 450,
+      "y2": 1410,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 450,
+      "y1": 510,
+      "x2": 630,
+      "y2": 510,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 450,
+      "y1": 870,
+      "x2": 630,
+      "y2": 870,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 450,
+      "y1": 1410,
+      "x2": 630,
+      "y2": 1410,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 630,
+      "y1": 510,
+      "x2": 810,
+      "y2": 510,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 630,
+      "y1": 690,
+      "x2": 810,
+      "y2": 690,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 630,
+      "y1": 1410,
+      "x2": 810,
+      "y2": 1410,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 810,
+      "y1": 510,
+      "x2": 990,
+      "y2": 510,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 810,
+      "y1": 1230,
+      "x2": 990,
+      "y2": 1230,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 810,
+      "y1": 1410,
+      "x2": 990,
+      "y2": 1410,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 510,
+      "x2": 90,
+      "y2": 690,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 690,
+      "x2": 90,
+      "y2": 870,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 870,
+      "x2": 90,
+      "y2": 1050,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1050,
+      "x2": 90,
+      "y2": 1230,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1230,
+      "x2": 90,
+      "y2": 1410,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 270,
+      "y1": 690,
+      "x2": 270,
+      "y2": 870,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 630,
+      "y1": 690,
+      "x2": 630,
+      "y2": 870,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 630,
+      "y1": 870,
+      "x2": 630,
+      "y2": 1050,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 810,
+      "y1": 690,
+      "x2": 810,
+      "y2": 870,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 810,
+      "y1": 870,
+      "x2": 810,
+      "y2": 1050,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 510,
+      "x2": 990,
+      "y2": 690,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 690,
+      "x2": 990,
+      "y2": 870,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 870,
+      "x2": 990,
+      "y2": 1050,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 1050,
+      "x2": 990,
+      "y2": 1230,
+      "thickness": 10,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "zone",
+      "x": 998,
+      "y": 1230,
+      "width": 60,
+      "height": 180,
+      "finish": true,
+      "label": "EXIT"
+    },
+    {
+      "type": "stalker",
+      "mode": "chase",
+      "x": 540.0,
+      "y": 960.0,
+      "speed": 20,
+      "accel": 3,
+      "maxSpeed": 260,
+      "start": 4,
+      "radius": 30,
+      "emoji": "🐂"
+    },
+    {
+      "type": "ball",
+      "x": 180.0,
+      "y": 600.0,
+      "radius": 14,
+      "speed": 650,
+      "color": "#fff4d1",
+      "labels": [
+        ""
+      ]
+    }
+  ],
+  "style": {
+    "background": "#1a140c",
+    "ringColor": "#c9a66b",
+    "trail": 0.6,
+    "trailStyle": "comet",
+    "glow": false,
+    "grain": true,
+    "vignette": true,
+    "darkness": 0.55,
+    "light": 300
+  },
+  "camera": {
+    "slowmo": 1.5,
+    "shake": 0.6
+  },
+  "audio": {
+    "instrument": "marimba",
+    "transpose": -5,
+    "volume": 0.45,
+    "drone": "heartbeat",
+    "droneVolume": 0.75,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Find the way out.",
+    "titleSize": 74,
+    "font": "serif",
+    "textColor": "#f4e3c1",
+    "counter": "none",
+    "timer": false,
+    "winner": false,
+    "zones": false,
+    "endCard": "It’s still in there."
+  }
+}

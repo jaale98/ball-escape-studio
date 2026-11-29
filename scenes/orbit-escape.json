@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Orbit escape",
   "category": "forces",
+  "description": "Slingshot out of a sun's pull before time runs out.",
   "seed": 135,
   "duration": {
     "max": 60,

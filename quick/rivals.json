@@ -1,0 +1,73 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Sudden death",
+      "emoji": "⚔️",
+      "kind": "twist",
+      "note": "Six hit points each: one mistake ends it.",
+      "seed": 7,
+      "patch": {
+        "overlay": {
+          "title": "Sudden death."
+        }
+      },
+      "set": {
+        "entities.1.hp": 6,
+        "entities.2.hp": 6
+      }
+    },
+    {
+      "name": "Bow vs scythe",
+      "emoji": "🏹",
+      "kind": "twist",
+      "note": "Ren swaps the sword for a bow.",
+      "seed": 409,
+      "patch": {
+        "overlay": {
+          "title": "Range vs reach."
+        }
+      },
+      "set": {
+        "entities.1.weapon": {
+          "kind": "bow",
+          "length": 34,
+          "spin": 0
+        }
+      }
+    },
+    {
+      "name": "Sakura",
+      "emoji": "🌸",
+      "kind": "look",
+      "note": "Pale pinks under falling petals.",
+      "seed": 20,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "sakura"
+        }
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🎉",
+      "kind": "vibe",
+      "note": "3-2-1 intro, slow motion into the finish, a bass drop and confetti.",
+      "seed": 22,
+      "modifiers": [
+        "hype"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A camcorder tape at 3 a.m.: scanlines, hum, a PLAY stamp and glitches.",
+      "seed": 38,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

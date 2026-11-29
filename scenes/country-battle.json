@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "extends": "battle-royale",
   "title": "Country battle",
+  "description": "Same battle with country names and colors.",
   "entities": [
     {
       "type": "ring",

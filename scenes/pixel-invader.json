@@ -1,0 +1,640 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Pixel invader",
+  "category": "destruction",
+  "description": "An 8-bit monster made of bricks. Five balls chip it apart pixel by pixel to a chiptune Turkish March.",
+  "tags": [
+    "games",
+    "retro",
+    "arcade",
+    "8-bit"
+  ],
+  "seed": 13,
+  "duration": {
+    "max": 60,
+    "endOn": "cleared",
+    "tail": 2
+  },
+  "clock": {
+    "seconds": 35,
+    "final": 5,
+    "rush": [
+      {
+        "do": "speedUp",
+        "factor": 1.06,
+        "max": 3200
+      }
+    ]
+  },
+  "world": {
+    "gravity": 0,
+    "speedScale": 0.913,
+    "spinScale": 1.054
+  },
+  "entities": [
+    {
+      "type": "polygon",
+      "sides": 4,
+      "angle": 45,
+      "radius": 620,
+      "thickness": 14,
+      "spin": 0,
+      "open": [],
+      "color": "#33ff66"
+    },
+    {
+      "type": "brick",
+      "x": 464.0,
+      "y": 540,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#b6ff3b"
+    },
+    {
+      "type": "brick",
+      "x": 540.0,
+      "y": 540,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#b6ff3b"
+    },
+    {
+      "type": "brick",
+      "x": 616.0,
+      "y": 540,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#b6ff3b"
+    },
+    {
+      "type": "brick",
+      "x": 312.0,
+      "y": 586,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#7cff6b"
+    },
+    {
+      "type": "brick",
+      "x": 388.0,
+      "y": 586,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#7cff6b"
+    },
+    {
+      "type": "brick",
+      "x": 464.0,
+      "y": 586,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#7cff6b"
+    },
+    {
+      "type": "brick",
+      "x": 540.0,
+      "y": 586,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#7cff6b"
+    },
+    {
+      "type": "brick",
+      "x": 616.0,
+      "y": 586,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#7cff6b"
+    },
+    {
+      "type": "brick",
+      "x": 692.0,
+      "y": 586,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#7cff6b"
+    },
+    {
+      "type": "brick",
+      "x": 768.0,
+      "y": 586,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#7cff6b"
+    },
+    {
+      "type": "brick",
+      "x": 236.0,
+      "y": 632,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#39ff14"
+    },
+    {
+      "type": "brick",
+      "x": 312.0,
+      "y": 632,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#39ff14"
+    },
+    {
+      "type": "brick",
+      "x": 388.0,
+      "y": 632,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#39ff14"
+    },
+    {
+      "type": "brick",
+      "x": 464.0,
+      "y": 632,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#39ff14"
+    },
+    {
+      "type": "brick",
+      "x": 540.0,
+      "y": 632,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#39ff14"
+    },
+    {
+      "type": "brick",
+      "x": 616.0,
+      "y": 632,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#39ff14"
+    },
+    {
+      "type": "brick",
+      "x": 692.0,
+      "y": 632,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#39ff14"
+    },
+    {
+      "type": "brick",
+      "x": 768.0,
+      "y": 632,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#39ff14"
+    },
+    {
+      "type": "brick",
+      "x": 844.0,
+      "y": 632,
+      "width": 70,
+      "height": 40,
+      "hp": 2,
+      "color": "#39ff14"
+    },
+    {
+      "type": "brick",
+      "x": 236.0,
+      "y": 678,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#2ee6a8"
+    },
+    {
+      "type": "brick",
+      "x": 312.0,
+      "y": 678,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#2ee6a8"
+    },
+    {
+      "type": "brick",
+      "x": 464.0,
+      "y": 678,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#2ee6a8"
+    },
+    {
+      "type": "brick",
+      "x": 540.0,
+      "y": 678,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#2ee6a8"
+    },
+    {
+      "type": "brick",
+      "x": 616.0,
+      "y": 678,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#2ee6a8"
+    },
+    {
+      "type": "brick",
+      "x": 768.0,
+      "y": 678,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#2ee6a8"
+    },
+    {
+      "type": "brick",
+      "x": 844.0,
+      "y": 678,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#2ee6a8"
+    },
+    {
+      "type": "brick",
+      "x": 160.0,
+      "y": 724,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#33ccff"
+    },
+    {
+      "type": "brick",
+      "x": 236.0,
+      "y": 724,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#33ccff"
+    },
+    {
+      "type": "brick",
+      "x": 312.0,
+      "y": 724,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#33ccff"
+    },
+    {
+      "type": "brick",
+      "x": 464.0,
+      "y": 724,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#33ccff"
+    },
+    {
+      "type": "brick",
+      "x": 540.0,
+      "y": 724,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#33ccff"
+    },
+    {
+      "type": "brick",
+      "x": 616.0,
+      "y": 724,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#33ccff"
+    },
+    {
+      "type": "brick",
+      "x": 768.0,
+      "y": 724,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#33ccff"
+    },
+    {
+      "type": "brick",
+      "x": 844.0,
+      "y": 724,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#33ccff"
+    },
+    {
+      "type": "brick",
+      "x": 920.0,
+      "y": 724,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#33ccff"
+    },
+    {
+      "type": "brick",
+      "x": 160.0,
+      "y": 770,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#3d8bff"
+    },
+    {
+      "type": "brick",
+      "x": 236.0,
+      "y": 770,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#3d8bff"
+    },
+    {
+      "type": "brick",
+      "x": 312.0,
+      "y": 770,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#3d8bff"
+    },
+    {
+      "type": "brick",
+      "x": 388.0,
+      "y": 770,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#3d8bff"
+    },
+    {
+      "type": "brick",
+      "x": 464.0,
+      "y": 770,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#3d8bff"
+    },
+    {
+      "type": "brick",
+      "x": 540.0,
+      "y": 770,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#3d8bff"
+    },
+    {
+      "type": "brick",
+      "x": 616.0,
+      "y": 770,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#3d8bff"
+    },
+    {
+      "type": "brick",
+      "x": 692.0,
+      "y": 770,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#3d8bff"
+    },
+    {
+      "type": "brick",
+      "x": 768.0,
+      "y": 770,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#3d8bff"
+    },
+    {
+      "type": "brick",
+      "x": 844.0,
+      "y": 770,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#3d8bff"
+    },
+    {
+      "type": "brick",
+      "x": 920.0,
+      "y": 770,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#3d8bff"
+    },
+    {
+      "type": "brick",
+      "x": 160.0,
+      "y": 816,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#a66bff"
+    },
+    {
+      "type": "brick",
+      "x": 236.0,
+      "y": 816,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#a66bff"
+    },
+    {
+      "type": "brick",
+      "x": 312.0,
+      "y": 816,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#a66bff"
+    },
+    {
+      "type": "brick",
+      "x": 388.0,
+      "y": 816,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#a66bff"
+    },
+    {
+      "type": "brick",
+      "x": 464.0,
+      "y": 816,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#a66bff"
+    },
+    {
+      "type": "brick",
+      "x": 616.0,
+      "y": 816,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#a66bff"
+    },
+    {
+      "type": "brick",
+      "x": 692.0,
+      "y": 816,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#a66bff"
+    },
+    {
+      "type": "brick",
+      "x": 768.0,
+      "y": 816,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#a66bff"
+    },
+    {
+      "type": "brick",
+      "x": 844.0,
+      "y": 816,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#a66bff"
+    },
+    {
+      "type": "brick",
+      "x": 920.0,
+      "y": 816,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#a66bff"
+    },
+    {
+      "type": "brick",
+      "x": 236.0,
+      "y": 862,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#ff3399"
+    },
+    {
+      "type": "brick",
+      "x": 312.0,
+      "y": 862,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#ff3399"
+    },
+    {
+      "type": "brick",
+      "x": 388.0,
+      "y": 862,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#ff3399"
+    },
+    {
+      "type": "brick",
+      "x": 692.0,
+      "y": 862,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#ff3399"
+    },
+    {
+      "type": "brick",
+      "x": 768.0,
+      "y": 862,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#ff3399"
+    },
+    {
+      "type": "brick",
+      "x": 844.0,
+      "y": 862,
+      "width": 70,
+      "height": 40,
+      "hp": 1,
+      "color": "#ff3399"
+    },
+    {
+      "type": "ball",
+      "count": 4,
+      "x": 540,
+      "y": 1300,
+      "spread": 120,
+      "radius": 13,
+      "speed": 1250,
+      "direction": -80,
+      "color": "#ffffff",
+      "shape": "square"
+    }
+  ],
+  "style": {
+    "theme": "retro",
+    "trail": 0.5,
+    "trailStyle": "dots",
+    "glow": true
+  },
+  "camera": {
+    "shake": 0.5,
+    "slowmo": 1.2
+  },
+  "audio": {
+    "instrument": "chip",
+    "melody": "midi:turkish-march",
+    "climax": "swell",
+    "volume": 0.45
+  },
+  "overlay": {
+    "title": "INSERT COIN",
+    "titleSize": 80,
+    "counter": "bricks",
+    "timer": false,
+    "counterY": 1515,
+    "endCard": "STAGE CLEAR"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Out with a split second left.",
+      "seed": 366,
+      "story": "last-second",
+      "target": 24.75
+    },
+    {
+      "name": "Faster blade",
+      "emoji": "🗡️",
+      "kind": "twist",
+      "note": "The blade spins half again as fast.",
+      "seed": 528,
+      "patch": {
+        "overlay": {
+          "title": "The blade got faster."
+        }
+      },
+      "set": {
+        "entities.1.spin": 2.4
+      }
+    },
+    {
+      "name": "Ice",
+      "emoji": "🧊",
+      "kind": "look",
+      "note": "Cold blues instead of blood red.",
+      "seed": 61,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "ice"
+        }
+      ]
+    },
+    {
+      "name": "Lights out",
+      "emoji": "🔦",
+      "kind": "vibe",
+      "note": "Pitch black but a pool of light, a failing tube and a racing heartbeat.",
+      "seed": 136,
+      "modifiers": [
+        "lights-out",
+        "heartbeat"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A camcorder tape at 3 a.m.: scanlines, hum, a PLAY stamp and glitches.",
+      "seed": 350,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

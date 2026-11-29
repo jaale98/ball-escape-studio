@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Music bounce",
+  "description": "Name the tune before the answer appears.",
   "seed": 18,
   "duration": {
     "max": 60,

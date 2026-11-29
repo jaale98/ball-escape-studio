@@ -1,0 +1,90 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Icarus",
+  "category": "forces",
+  "description": "A ball orbits a hungry sun inside a ring with one narrow gap. Get out before you fly too close.",
+  "tags": [
+    "myth",
+    "space",
+    "gold"
+  ],
+  "seed": 252,
+  "duration": {
+    "max": 60,
+    "endOn": "firstEscape",
+    "tail": 2
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 5,
+    "rush": [
+      {
+        "do": "shrinkGap",
+        "amount": -3
+      }
+    ]
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 460,
+      "thickness": 12,
+      "spin": 0.5,
+      "gaps": [
+        {
+          "at": 0,
+          "width": 12
+        }
+      ],
+      "color": "#f5d27a"
+    },
+    {
+      "type": "force",
+      "kind": "attract",
+      "strength": 1350,
+      "swallow": 46,
+      "color": "#ffb300"
+    },
+    {
+      "type": "ball",
+      "radius": 15,
+      "speed": 720,
+      "x": 540,
+      "y": 680,
+      "color": "#fff4d1"
+    }
+  ],
+  "style": {
+    "background": "#0d0905",
+    "backdrop": "embers",
+    "ringColor": "#f5d27a",
+    "trail": 0.92,
+    "trailStyle": "comet",
+    "glow": true,
+    "bloom": true,
+    "vignette": true
+  },
+  "camera": {
+    "slowmo": 1.5
+  },
+  "audio": {
+    "instrument": "bell",
+    "pitchBy": "speed",
+    "volume": 0.5,
+    "drone": "choir",
+    "droneVolume": 0.4,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Don’t fly too close.",
+    "titleSize": 70,
+    "font": "serif",
+    "textColor": "#ffe9a8",
+    "counter": "none",
+    "timer": false,
+    "endCard": "He didn’t listen. This one did."
+  }
+}

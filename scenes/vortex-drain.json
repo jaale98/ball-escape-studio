@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Vortex drain",
   "category": "forces",
+  "description": "Two opposite streams spiral into a single drain.",
   "seed": 1,
   "duration": {
     "max": 42,

@@ -278,6 +278,8 @@ export interface Stalker {
   deadly: boolean;
   /** chase: only moves while the lights are out. */
   blink: boolean;
+  /** chase: only moves for this many steps after a wall bounce (0 = always). */
+  listenSteps: number;
   /** Showing yet (a shadow appears at its start time). */
   visible: boolean;
   /** Where it is looking (its target), for the eyes. */
@@ -486,6 +488,8 @@ export class World {
   private readonly pulses: boolean;
   /** Closest any stalker came to its prey since the last pulse (px between edges, -1 = none). */
   private nearest = -1;
+  /** Step of the last wall bounce (listening stalkers hear it). */
+  private lastNoiseStep = -Infinity;
 
   constructor(scene: Scene) {
     this.scene = scene;
@@ -642,6 +646,7 @@ export class World {
           target: e.target,
           deadly: e.deadly,
           blink: e.blink,
+          listenSteps: Math.round(e.listen * PHYSICS_HZ),
           visible: e.mode === 'chase',
           lookX: 0,
           lookY: 0,
@@ -972,7 +977,9 @@ export class World {
         if (!prey) continue;
         s.speed = Math.min(s.maxSpeed, s.speed + s.accel * DT);
         // A blink stalker holds perfectly still while the lights are on.
-        const move = s.blink && !isDark(this.stepCount) ? 0 : s.speed * DT;
+        // A listening stalker only moves just after a bounce (the sound gives the ball away).
+        const deaf = s.listenSteps > 0 && this.stepCount - this.lastNoiseStep > s.listenSteps;
+        const move = (s.blink && !isDark(this.stepCount)) || deaf ? 0 : s.speed * DT;
         if (move > 0 && best <= move) [s.x, s.y] = [prey.x, prey.y];
         else if (move > 0) {
           s.x += ((prey.x - s.x) / best) * move;
@@ -1885,6 +1892,15 @@ export class World {
           world.gravityChanged();
         },
         end: () => world.endNow('script'),
+        kill: (ball) => {
+          if (ball && ball.alive) world.eliminate(ball);
+        },
+        setVelocity: (ball, vx, vy) => {
+          if (!ball || !Number.isFinite(vx) || !Number.isFinite(vy)) return;
+          ball.vx = vx;
+          ball.vy = vy;
+          ball.energy = world.energyOf(ball);
+        },
         get time() {
           return world.time;
         },
@@ -2053,6 +2069,7 @@ export class World {
   }
 
   private emit(type: SimEventType, b: Ball, ring = -1, solid = -1, zone = -1, speed = 0, x = b.x, y = b.y): void {
+    if (type === 'bounce') this.lastNoiseStep = this.stepCount;
     this.events.push({ step: this.stepCount, type, ball: b.id, ring, solid, zone, x, y, speed });
   }
 

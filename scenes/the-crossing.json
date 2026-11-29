@@ -1,0 +1,167 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "The crossing",
+  "category": "satisfying",
+  "description": "A nature documentary in 30 seconds: sixty zebras pour down to the river, and three crocodiles are waiting in it.",
+  "tags": [
+    "nature",
+    "documentary",
+    "animals",
+    "crowd"
+  ],
+  "seed": 121,
+  "duration": {
+    "max": 40,
+    "endOn": "never",
+    "tail": 2.5
+  },
+  "world": {
+    "gravity": 260,
+    "keepEnergy": false,
+    "restitution": 0.6,
+    "damping": 0.25,
+    "friction": 0.05
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 80,
+      "y2": 1450,
+      "thickness": 12,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 1450,
+      "thickness": 12,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 1450,
+      "x2": 1000,
+      "y2": 1450,
+      "thickness": 12,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "force",
+      "kind": "wind",
+      "strength": 140,
+      "direction": 0,
+      "visible": false
+    },
+    {
+      "type": "peg",
+      "x": 260,
+      "y": 960,
+      "radius": 30,
+      "color": "#6b7a5a"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 1040,
+      "radius": 36,
+      "color": "#6b7a5a"
+    },
+    {
+      "type": "peg",
+      "x": 820,
+      "y": 930,
+      "radius": 28,
+      "color": "#6b7a5a"
+    },
+    {
+      "type": "zone",
+      "x": 90,
+      "y": 1300,
+      "width": 900,
+      "height": 140,
+      "label": "MADE IT"
+    },
+    {
+      "type": "stalker",
+      "mode": "chase",
+      "count": 3,
+      "circle": 330,
+      "x": 540,
+      "y": 1000,
+      "speed": 70,
+      "accel": 4,
+      "maxSpeed": 170,
+      "start": 2.5,
+      "radius": 30,
+      "emoji": "🐊"
+    },
+    {
+      "type": "emitter",
+      "x": 540,
+      "y": 500,
+      "rate": 6,
+      "count": 60,
+      "speed": 220,
+      "direction": 90,
+      "cone": 60,
+      "jitter": 300,
+      "radius": 15,
+      "colors": [
+        "#f2f2f2",
+        "#d9d9d9"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.5,
+      "start": 12,
+      "script": "if (!ctx.world.balls().some((b) => b.y < 1300)) ctx.world.end();"
+    }
+  ],
+  "style": {
+    "background": "#2b3a2a",
+    "ringColor": "#c9a66b",
+    "trail": 0.2,
+    "glow": false,
+    "grain": true,
+    "vignette": true,
+    "catchFlash": false
+  },
+  "audio": {
+    "instrument": "marimba",
+    "volume": 0.4,
+    "bounceSpacing": 0.12,
+    "drone": "wind",
+    "droneVolume": 0.5,
+    "hitSound": false
+  },
+  "overlay": {
+    "title": "How many make it across?",
+    "titleSize": 64,
+    "font": "serif",
+    "counter": "balls",
+    "counterSize": 44,
+    "timer": false,
+    "zones": true,
+    "captions": [
+      {
+        "at": 1,
+        "text": "Every year, they make the crossing."
+      },
+      {
+        "at": 7,
+        "text": "The river has been waiting."
+      },
+      {
+        "at": 16,
+        "text": "Not all of them will reach the other side."
+      }
+    ]
+  }
+}

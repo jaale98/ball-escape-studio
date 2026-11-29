@@ -1,0 +1,77 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Rainy day",
+  "category": "satisfying",
+  "description": "Lo-fi: rain on the window, a soft flat piano and one ball drawing a web of string art until it finds the way out.",
+  "tags": [
+    "lofi",
+    "cozy",
+    "rain",
+    "calm",
+    "string art"
+  ],
+  "seed": 146,
+  "duration": {
+    "max": 45,
+    "endOn": "firstEscape",
+    "tail": 2.5
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 450,
+      "thickness": 6,
+      "spin": 0.12,
+      "gaps": [
+        {
+          "at": 0,
+          "width": 9
+        }
+      ],
+      "color": "#ffb48f"
+    },
+    {
+      "type": "ball",
+      "radius": 11,
+      "speed": 560,
+      "color": "#ffd6a5"
+    }
+  ],
+  "style": {
+    "background": "#1a1420",
+    "backdrop": "rain",
+    "backdropColor": "#b8c4dc",
+    "ringColor": "#ffb48f",
+    "lines": "web",
+    "lineAlpha": 0.28,
+    "trail": 0.85,
+    "trailStyle": "ribbon",
+    "colorMode": "rainbow",
+    "grain": true,
+    "vignette": true,
+    "bloom": true,
+    "glow": false
+  },
+  "audio": {
+    "melody": "midi:greensleeves",
+    "instrument": "piano",
+    "transpose": -3,
+    "volume": 0.55,
+    "reverb": 0.45,
+    "drone": "rain",
+    "droneVolume": 0.6,
+    "bounceSpacing": 0.15
+  },
+  "overlay": {
+    "title": "rainy day, 3 a.m.",
+    "titleSize": 64,
+    "counter": "none",
+    "timer": false,
+    "endCard": "beats to escape to",
+    "font": "serif",
+    "textColor": "#ffe8d6"
+  }
+}

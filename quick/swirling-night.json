@@ -1,0 +1,66 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Twenty brushes",
+      "emoji": "🖌️",
+      "kind": "twist",
+      "note": "Twenty paint balls instead of ten.",
+      "seed": 2,
+      "patch": {
+        "overlay": {
+          "title": "Twenty brushes, one sky."
+        }
+      },
+      "set": {
+        "entities.4.count": 20
+      }
+    },
+    {
+      "name": "Sunset sky",
+      "emoji": "🌇",
+      "kind": "look",
+      "note": "Warm sunset paints.",
+      "seed": 10,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "sunset"
+        }
+      ]
+    },
+    {
+      "name": "Vapor sky",
+      "emoji": "🌴",
+      "kind": "look",
+      "note": "Pink and teal paint.",
+      "seed": 19,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "vaporwave"
+        }
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed and reverbed: pastel haze, long trails, a huge washed-out room.",
+      "seed": 34,
+      "modifiers": [
+        "dreamcore"
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "📻",
+      "kind": "vibe",
+      "note": "Soft flat piano, record crackle, dusky colors and grain.",
+      "seed": 43,
+      "modifiers": [
+        "lofi"
+      ]
+    }
+  ]
+}

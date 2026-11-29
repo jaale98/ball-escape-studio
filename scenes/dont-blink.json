@@ -1,7 +1,8 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Don't blink",
-  "category": "surreal",
+  "category": "horror",
+  "description": "It only moves when the lights flicker out; it gets within 21 px, and the ball escapes with 0.6 s left.",
   "seed": 697,
   "duration": {
     "endOn": "allEscaped",

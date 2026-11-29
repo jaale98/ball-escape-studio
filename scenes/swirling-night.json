@@ -1,0 +1,104 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Swirling night",
+  "category": "satisfying",
+  "description": "Ten balls of blue and gold paint ride three whirlpools and leave a swirling night sky behind them.",
+  "tags": [
+    "art",
+    "painting",
+    "paint",
+    "calm"
+  ],
+  "seed": 1,
+  "modifiers": [
+    "paint"
+  ],
+  "duration": {
+    "max": 30,
+    "endOn": "never",
+    "tail": 0
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 470,
+      "thickness": 10,
+      "spin": 0,
+      "gaps": [],
+      "color": "#f2d16b"
+    },
+    {
+      "type": "force",
+      "kind": "vortex",
+      "x": 400,
+      "y": 800,
+      "strength": 1100,
+      "radius": 300,
+      "inward": 0.05,
+      "visible": false
+    },
+    {
+      "type": "force",
+      "kind": "vortex",
+      "x": 700,
+      "y": 1050,
+      "strength": -1000,
+      "radius": 280,
+      "inward": 0.05,
+      "visible": false
+    },
+    {
+      "type": "force",
+      "kind": "vortex",
+      "x": 470,
+      "y": 1250,
+      "strength": 900,
+      "radius": 220,
+      "inward": 0.05,
+      "visible": false
+    },
+    {
+      "type": "ball",
+      "count": 10,
+      "radius": 9,
+      "speed": 520,
+      "spread": 300,
+      "colors": [
+        "#f2d16b",
+        "#7aa5d8",
+        "#1e3f7a",
+        "#f7e7a1",
+        "#4f7cbf",
+        "#e8b931",
+        "#9cc3e6",
+        "#2c5aa0",
+        "#fff4c4",
+        "#3b6fb6"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#0e1a3a",
+    "ringColor": "#f2d16b",
+    "glow": false,
+    "grain": true
+  },
+  "audio": {
+    "melody": "midi:moonlight-sonata",
+    "instrument": "piano",
+    "volume": 0.42,
+    "bounceSpacing": 0.18,
+    "reverb": 0.5
+  },
+  "overlay": {
+    "title": "Painted in 30 seconds",
+    "titleSize": 66,
+    "font": "serif",
+    "textColor": "#f7e7a1",
+    "counter": "none",
+    "timer": false
+  }
+}

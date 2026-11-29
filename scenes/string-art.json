@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "String art",
   "category": "chaos",
+  "description": "Forty-two contacts thread a rosette.",
   "seed": 1,
   "modifiers": [
     "string-art"

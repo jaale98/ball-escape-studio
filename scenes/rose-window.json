@@ -1,0 +1,61 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "string-art",
+  "title": "Rose window",
+  "category": "satisfying",
+  "description": "A cathedral rose window drawn in gold string art, one contact at a time, over a slow pipe organ.",
+  "tags": [
+    "art",
+    "string art",
+    "church",
+    "gold",
+    "awe"
+  ],
+  "seed": 1,
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 470,
+      "thickness": 8,
+      "spin": 0,
+      "gaps": [],
+      "color": "#f5d27a"
+    },
+    {
+      "type": "ball",
+      "radius": 9,
+      "speed": 1120,
+      "x": 995,
+      "y": 960,
+      "direction": 146.8,
+      "color": "#fff4d1"
+    }
+  ],
+  "style": {
+    "colorMode": "fixed",
+    "lines": "star",
+    "lineAlpha": 0.7,
+    "background": "#0b0614",
+    "ringColor": "#f5d27a",
+    "palette": [
+      "#f5d27a"
+    ],
+    "glow": true,
+    "bloom": true,
+    "vignette": true
+  },
+  "audio": {
+    "melody": "midi:amazing-grace",
+    "instrument": "bell",
+    "volume": 0.42,
+    "reverb": 0.75,
+    "drone": "organ",
+    "droneVolume": 0.6
+  },
+  "overlay": {
+    "title": "Rose window",
+    "titleSize": 84,
+    "font": "serif",
+    "textColor": "#f5d27a"
+  }
+}

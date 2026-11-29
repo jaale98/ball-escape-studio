@@ -1,7 +1,8 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Last light",
-  "category": "surreal",
+  "category": "horror",
+  "description": "Eight rings and a light that shrinks to nothing by zero.",
   "seed": 26,
   "duration": {
     "endOn": "allEscaped",

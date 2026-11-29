@@ -2,7 +2,8 @@
   "$schema": "../scene.schema.json",
   "extends": "the-descent",
   "title": "Your shadow",
-  "category": "surreal",
+  "category": "horror",
+  "description": "1,000 rings down, with its own shadow one second behind: stop and it catches you.",
   "seed": 103,
   "clock": {
     "seconds": 40,

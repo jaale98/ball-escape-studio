@@ -1,7 +1,8 @@
 {
   "$schema": "../scene.schema.json",
   "title": "It follows",
-  "category": "surreal",
+  "category": "horror",
+  "description": "Six rings in the dark. Something wakes in the middle and gets within 34 px a second before the ball gets out.",
   "seed": 794,
   "duration": {
     "endOn": "allEscaped",
@@ -72,7 +73,12 @@
     "vignette": true,
     "chromatic": true,
     "glitch": true,
-    "subliminal": ["behind you", "it sees you", "don’t look back", "closer"]
+    "subliminal": [
+      "behind you",
+      "it sees you",
+      "don’t look back",
+      "closer"
+    ]
   },
   "audio": {
     "instrument": "glass",

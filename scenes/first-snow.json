@@ -1,0 +1,109 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "First snow",
+  "category": "satisfying",
+  "description": "Eight hundred flakes drift down through the pegs and settle into a quiet drift, with wind outside and a slow piano.",
+  "tags": [
+    "cozy",
+    "winter",
+    "asmr",
+    "calm"
+  ],
+  "seed": 1,
+  "duration": {
+    "max": 30,
+    "endOn": "never",
+    "tail": 0
+  },
+  "world": {
+    "gravity": 360,
+    "keepEnergy": false,
+    "restitution": 0.3,
+    "friction": 0.15,
+    "damping": 0.8,
+    "maxBalls": 900
+  },
+  "entities": [
+    {
+      "type": "pegboard",
+      "y": 700,
+      "rows": 6,
+      "cols": 9,
+      "spacing": 110,
+      "radius": 7,
+      "color": "#8fb3cf"
+    },
+    {
+      "type": "wall",
+      "x1": 70,
+      "y1": 460,
+      "x2": 70,
+      "y2": 1450,
+      "thickness": 10,
+      "color": "#8fb3cf"
+    },
+    {
+      "type": "wall",
+      "x1": 1010,
+      "y1": 460,
+      "x2": 1010,
+      "y2": 1450,
+      "thickness": 10,
+      "color": "#8fb3cf"
+    },
+    {
+      "type": "wall",
+      "x1": 70,
+      "y1": 1450,
+      "x2": 1010,
+      "y2": 1450,
+      "thickness": 12,
+      "color": "#c9dcea"
+    },
+    {
+      "type": "emitter",
+      "x": 540,
+      "y": 480,
+      "rate": 34,
+      "count": 800,
+      "speed": 60,
+      "direction": 90,
+      "cone": 70,
+      "jitter": 420,
+      "radius": 7,
+      "radiusJitter": 2,
+      "colors": [
+        "#ffffff",
+        "#eaf4ff",
+        "#dbeafe",
+        "#f8fafc"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#0f1b2d",
+    "backdrop": "snow",
+    "ringColor": "#c9dcea",
+    "trail": 0.2,
+    "glow": false,
+    "vignette": true,
+    "ballStyle": "glossy"
+  },
+  "audio": {
+    "melody": "midi:prelude-in-c",
+    "instrument": "piano",
+    "volume": 0.38,
+    "bounceSpacing": 0.22,
+    "drone": "wind",
+    "droneVolume": 0.55,
+    "reverb": 0.55,
+    "hitSound": false
+  },
+  "overlay": {
+    "title": "The first snow of the year",
+    "titleSize": 60,
+    "font": "serif",
+    "counter": "none",
+    "timer": false
+  }
+}

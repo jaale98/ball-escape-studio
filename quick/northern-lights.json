@@ -1,0 +1,66 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Thirty lights",
+      "emoji": "✨",
+      "kind": "twist",
+      "note": "Thirty pendulums instead of fifteen.",
+      "seed": 2,
+      "patch": {
+        "overlay": {
+          "title": "Thirty lights."
+        }
+      },
+      "set": {
+        "entities.0.count": 30,
+        "entities.0.bob": 12
+      }
+    },
+    {
+      "name": "Neon lights",
+      "emoji": "💡",
+      "kind": "look",
+      "note": "Neon instead of aurora.",
+      "seed": 3,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "neon"
+        }
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed and reverbed: pastel haze, long trails, a huge washed-out room.",
+      "seed": 4,
+      "modifiers": [
+        "dreamcore"
+      ]
+    },
+    {
+      "name": "Music box",
+      "emoji": "🎐",
+      "kind": "vibe",
+      "note": "A worn-out music box in a big, glassy room.",
+      "seed": 5,
+      "modifiers": [
+        "music-box"
+      ]
+    },
+    {
+      "name": "Kalimba",
+      "emoji": "🪘",
+      "kind": "sound",
+      "note": "Kalimba chimes.",
+      "seed": 6,
+      "patch": {
+        "audio": {
+          "instrument": "kalimba"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Five balls",
+      "emoji": "🎱",
+      "kind": "twist",
+      "note": "Five balls go in.",
+      "seed": 31,
+      "patch": {
+        "overlay": {
+          "title": "Five balls. One survives."
+        }
+      },
+      "set": {
+        "entities.15.count": 5,
+        "entities.15.labels": [
+          "Red",
+          "Blue",
+          "Gold",
+          "Lime",
+          "Plum"
+        ],
+        "entities.15.colors": [
+          "#ff4d6d",
+          "#4dd4ff",
+          "#ffd23f",
+          "#7cff6b",
+          "#c77dff"
+        ]
+      }
+    },
+    {
+      "name": "Vaporwave",
+      "emoji": "🌴",
+      "kind": "look",
+      "note": "Pink and teal over a grid.",
+      "seed": 37,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "vaporwave"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen, scanlines and blocky trails.",
+      "seed": 50,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Can-can",
+      "emoji": "💃",
+      "kind": "sound",
+      "note": "The can-can on chiptune.",
+      "seed": 55,
+      "patch": {
+        "audio": {
+          "melody": "midi:can-can"
+        }
+      }
+    },
+    {
+      "name": "Double time",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everything moves a fifth faster: a tighter, punchier cut.",
+      "seed": 45,
+      "patch": {
+        "world": {
+          "speedScale": 1.2,
+          "spinScale": 1.2
+        }
+      }
+    }
+  ]
+}

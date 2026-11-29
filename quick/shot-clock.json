@@ -1,0 +1,64 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Nothing but net at the buzzer.",
+      "seed": 379,
+      "story": "last-second",
+      "target": 23.75
+    },
+    {
+      "name": "Smaller ball",
+      "emoji": "🏐",
+      "kind": "twist",
+      "note": "A smaller ball: easier to sink, harder to watch.",
+      "seed": 129,
+      "patch": {
+        "overlay": {
+          "title": "Can it sink it?"
+        }
+      },
+      "set": {
+        "entities.5.radius": 20
+      }
+    },
+    {
+      "name": "Streetball",
+      "emoji": "🕹️",
+      "kind": "look",
+      "note": "Green court, scanlines, chiptune.",
+      "seed": 388,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "retro"
+        }
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🎉",
+      "kind": "vibe",
+      "note": "3-2-1 intro, slow motion into the finish, a bass drop and confetti.",
+      "seed": 434,
+      "modifiers": [
+        "hype"
+      ]
+    },
+    {
+      "name": "Chiptune",
+      "emoji": "🎮",
+      "kind": "sound",
+      "note": "8-bit bounces.",
+      "seed": 491,
+      "patch": {
+        "audio": {
+          "instrument": "chip"
+        }
+      }
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Level 0",
-  "category": "surreal",
+  "category": "horror",
+  "description": "The backrooms, and something else is in here.",
   "seed": 587,
   "modifiers": [
     "backrooms",

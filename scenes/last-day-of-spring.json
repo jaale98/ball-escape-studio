@@ -1,0 +1,90 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Last day of spring",
+  "category": "escape",
+  "description": "Petals fall over pink rings while a piano plays the Canon. A quiet, nostalgic escape for the end of something.",
+  "tags": [
+    "anime",
+    "sakura",
+    "nostalgic",
+    "calm"
+  ],
+  "seed": 57,
+  "duration": {
+    "endOn": "allEscaped",
+    "tail": 3
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 5,
+    "rush": [
+      {
+        "do": "shrinkGap",
+        "amount": -3
+      }
+    ]
+  },
+  "world": {
+    "gravity": 280
+  },
+  "entities": [
+    {
+      "type": "nested",
+      "count": 4,
+      "inner": 170,
+      "outer": 440,
+      "spin": 1.1,
+      "spinFalloff": 0.82,
+      "gapWidth": 46,
+      "gapShrink": 3,
+      "gapOffset": 130,
+      "colors": [
+        "#ffcad4",
+        "#ffb7c5",
+        "#f7a8c4",
+        "#e5989b"
+      ]
+    },
+    {
+      "type": "ball",
+      "radius": 16,
+      "speed": 760,
+      "color": "#ffffff"
+    }
+  ],
+  "style": {
+    "background": "#2a1b2e",
+    "backdrop": "snow",
+    "backdropColor": "#ffb7c5",
+    "ringColor": "#ffcad4",
+    "trail": 0.85,
+    "trailStyle": "ribbon",
+    "glow": true,
+    "bloom": true
+  },
+  "audio": {
+    "melody": "midi:canon-in-d",
+    "instrument": "piano",
+    "volume": 0.5,
+    "reverb": 0.55
+  },
+  "overlay": {
+    "title": "the last day of spring",
+    "titleSize": 66,
+    "font": "serif",
+    "textColor": "#ffe5ec",
+    "counter": "none",
+    "timer": false,
+    "captions": [
+      {
+        "at": 2,
+        "text": "We promised to meet here next year."
+      },
+      {
+        "at": 14,
+        "text": "I wonder if you remember."
+      }
+    ],
+    "endCard": "see you next spring 🌸"
+  }
+}

@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Picture reveal",
   "category": "satisfying",
+  "description": "1,600 balls settle and spell a word.",
   "seed": 1,
   "duration": {
     "max": 22.5,

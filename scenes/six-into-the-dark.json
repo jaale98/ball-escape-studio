@@ -1,7 +1,8 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Six into the dark",
-  "category": "battle",
+  "category": "horror",
+  "description": "Six eyes in a dark ring with something hungry: only one gets out.",
   "seed": 43,
   "duration": {
     "endOn": "lastStanding",
@@ -46,7 +47,14 @@
       "spread": 300,
       "arrange": "grid",
       "emoji": "👁️",
-      "labels": ["Ana", "Bo", "Cy", "Dee", "Eli", "Fen"]
+      "labels": [
+        "Ana",
+        "Bo",
+        "Cy",
+        "Dee",
+        "Eli",
+        "Fen"
+      ]
     }
   ],
   "camera": {
@@ -65,7 +73,11 @@
     "vignette": true,
     "chromatic": true,
     "glitch": true,
-    "subliminal": ["who’s next", "it’s hungry", "don’t look"]
+    "subliminal": [
+      "who’s next",
+      "it’s hungry",
+      "don’t look"
+    ]
   },
   "audio": {
     "instrument": "glass",

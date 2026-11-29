@@ -1,0 +1,101 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Sisyphus",
+  "category": "surreal",
+  "description": "It gets out of every ring. Then it is back in the middle. Again. A philosophy lecture in 30 seconds.",
+  "tags": [
+    "myth",
+    "philosophy",
+    "loop",
+    "existential"
+  ],
+  "seed": 113,
+  "duration": {
+    "max": 45,
+    "endOn": "never",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 380
+  },
+  "entities": [
+    {
+      "type": "nested",
+      "count": 3,
+      "inner": 220,
+      "outer": 440,
+      "spin": 1.5,
+      "spinFalloff": 0.82,
+      "gapWidth": 50,
+      "gapShrink": 3,
+      "gapOffset": 130,
+      "colors": [
+        "#e8e2d0",
+        "#c9bfa6",
+        "#a89f86",
+        "#857d68"
+      ]
+    },
+    {
+      "type": "ball",
+      "radius": 16,
+      "speed": 800,
+      "color": "#f2f2f2"
+    }
+  ],
+  "rules": [
+    {
+      "on": "escape",
+      "script": "const b = ctx.ball; if (!b.escaped.every(Boolean)) return; ctx.state.n = (ctx.state.n ?? 0) + 1; if (ctx.state.n >= 3) { ctx.world.end(); return; } b.x = 540; b.y = 960; ctx.world.setVelocity(b, 0, -800);"
+    }
+  ],
+  "style": {
+    "background": "#14110d",
+    "ringColor": "#e8e2d0",
+    "trail": 0.8,
+    "trailStyle": "comet",
+    "glow": false,
+    "grain": true,
+    "vignette": true
+  },
+  "camera": {
+    "shake": 0.5
+  },
+  "audio": {
+    "instrument": "piano",
+    "melody": "midi:fur-elise",
+    "volume": 0.5,
+    "reverb": 0.4,
+    "escapeStyle": "tape"
+  },
+  "overlay": {
+    "title": "Almost there.",
+    "titleSize": 76,
+    "font": "serif",
+    "counter": "ringsLeft",
+    "counterSize": 48,
+    "endCard": "One must imagine it happy.",
+    "captions": [
+      {
+        "at": 4.7,
+        "text": "Again.",
+        "for": 2.5
+      },
+      {
+        "at": 11.55,
+        "text": "Again.",
+        "for": 2.5
+      },
+      {
+        "at": 20,
+        "text": "Does it know?",
+        "for": 3
+      },
+      {
+        "at": 29,
+        "text": "Almost there…",
+        "for": 3
+      }
+    ]
+  }
+}

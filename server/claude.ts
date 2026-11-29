@@ -55,7 +55,7 @@ export function studioInstructions(scene?: string): string {
     scene
       ? `The user is currently looking at the scene "${scene}" (scenes/${scene}.json). Unless they ask for a new video, change that scene.`
       : 'No scene is selected; create a new one.',
-    'If they ask for a new video, create scenes/<short-kebab-name>.json (do not overwrite another scene).',
+    'If they ask for a new video, create scenes/<short-kebab-name>.json (do not overwrite another scene). Give it a "category", a one-line "description" and a few "tags" so the scene browser can find it.',
     'Be fast: read only what you need (CLAUDE.md is already loaded; the closest preset and src/engine/modifiers.ts are usually enough).',
     'Write the scene file FIRST so the preview updates, then check it with `npm run -s sim -- <name>` and fix any error.',
     'Only search seeds (`npm run -s sim -- <name> --seeds 1-150 --target <s>`) when the change affects how the run ends or the user asks; keep the search to one call.',

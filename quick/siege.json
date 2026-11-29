@@ -1,0 +1,63 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "The last survivor falls at the final second.",
+      "seed": 77,
+      "story": "last-second",
+      "target": 34.75
+    },
+    {
+      "name": "Stronger walls",
+      "emoji": "🧱",
+      "kind": "twist",
+      "note": "The wall takes 640 hits.",
+      "seed": 19,
+      "patch": {
+        "overlay": {
+          "title": "These walls might hold."
+        }
+      },
+      "set": {
+        "entities.1.hp": 640
+      }
+    },
+    {
+      "name": "Blood moon",
+      "emoji": "🩸",
+      "kind": "look",
+      "note": "A red night.",
+      "seed": 15,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "blood"
+        }
+      ]
+    },
+    {
+      "name": "Lights out",
+      "emoji": "🔦",
+      "kind": "vibe",
+      "note": "Pitch black but a pool of light, a failing tube and a racing heartbeat.",
+      "seed": 20,
+      "modifiers": [
+        "lights-out",
+        "heartbeat"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A camcorder tape at 3 a.m.: scanlines, hum, a PLAY stamp and glitches.",
+      "seed": 21,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

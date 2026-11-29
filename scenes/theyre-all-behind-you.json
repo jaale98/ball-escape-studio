@@ -2,7 +2,8 @@
   "$schema": "../scene.schema.json",
   "extends": "the-descent",
   "title": "They're all behind you",
-  "category": "surreal",
+  "category": "horror",
+  "description": "Climbing 1,200 rings with five shadows on its path, each a second further back.",
   "seed": 78,
   "clock": {
     "seconds": 40,

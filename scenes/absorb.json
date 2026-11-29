@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Absorb",
   "category": "teams",
+  "description": "Bigger eats smaller.",
   "seed": 268,
   "modifiers": [
     "absorb"

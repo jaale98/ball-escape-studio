@@ -1,0 +1,63 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "The last two fight to the final second.",
+      "seed": 257,
+      "story": "last-second",
+      "target": 34.75
+    },
+    {
+      "name": "Sixty players",
+      "emoji": "👥",
+      "kind": "twist",
+      "note": "Sixty drop in instead of thirty.",
+      "seed": 3,
+      "patch": {
+        "overlay": {
+          "title": "60 drop in. 1 wins."
+        }
+      },
+      "set": {
+        "entities.1.count": 60,
+        "entities.1.radius": 13
+      }
+    },
+    {
+      "name": "Neon",
+      "emoji": "💡",
+      "kind": "look",
+      "note": "Neon players in a dark arena.",
+      "seed": 67,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "neon"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen, scanlines and blocky trails.",
+      "seed": 77,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🎉",
+      "kind": "vibe",
+      "note": "3-2-1 intro, slow motion into the finish, a bass drop and confetti.",
+      "seed": 78,
+      "modifiers": [
+        "hype"
+      ]
+    }
+  ]
+}

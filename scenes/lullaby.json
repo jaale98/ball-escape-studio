@@ -1,0 +1,67 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "music-bounce",
+  "title": "Lullaby",
+  "category": "music",
+  "description": "Twinkle Twinkle on a music box, every note a bounce, under a sky of stars. Sleepy.",
+  "tags": [
+    "lullaby",
+    "cozy",
+    "cute",
+    "rhythm lock"
+  ],
+  "seed": 207,
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 420,
+      "thickness": 10,
+      "spin": 0.4,
+      "gaps": [
+        {
+          "at": 0,
+          "width": 18
+        }
+      ],
+      "color": "#e4c1f9"
+    },
+    {
+      "type": "ball",
+      "radius": 24,
+      "speed": 700,
+      "color": "#fcf6bd",
+      "emoji": "⭐"
+    }
+  ],
+  "style": {
+    "background": "#14122b",
+    "backdrop": "stars",
+    "ringColor": "#e4c1f9",
+    "trail": 0.85,
+    "trailStyle": "ribbon",
+    "glow": true
+  },
+  "audio": {
+    "melody": "midi:twinkle-twinkle",
+    "instrument": "kalimba",
+    "parts": [
+      0
+    ],
+    "rhythmLock": true,
+    "backing": true,
+    "backingParts": [
+      1
+    ],
+    "backingVolume": 0.18,
+    "reverb": 0.6,
+    "volume": 0.5
+  },
+  "overlay": {
+    "title": "Sleepy yet?",
+    "font": "rounded",
+    "endCard": "goodnight 🌙"
+  }
+}

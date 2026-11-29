@@ -1,0 +1,99 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Critical mass",
+  "category": "chaos",
+  "description": "One neutron hits a grid of sleeping atoms. Each one it wakes splits in two, and the reaction runs away.",
+  "tags": [
+    "science",
+    "chain reaction",
+    "split",
+    "crowd"
+  ],
+  "seed": 1,
+  "duration": {
+    "max": 22,
+    "endOn": "never",
+    "tail": 0
+  },
+  "world": {
+    "gravity": 0,
+    "maxBalls": 320
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 460,
+      "thickness": 12,
+      "spin": 0,
+      "gaps": [],
+      "color": "#b6ff3b"
+    },
+    {
+      "type": "ball",
+      "radius": 9,
+      "speed": 900,
+      "x": 540,
+      "y": 560,
+      "direction": 95,
+      "color": "#ffffff"
+    },
+    {
+      "type": "ball",
+      "count": 64,
+      "radius": 15,
+      "speed": 0,
+      "frozen": true,
+      "spread": 300,
+      "y": 1000,
+      "arrange": "grid",
+      "color": "#3f6b1f"
+    }
+  ],
+  "rules": [
+    {
+      "on": "wake",
+      "do": [
+        {
+          "do": "split",
+          "min": 7,
+          "angle": 40,
+          "recolor": true
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background": "#071006",
+    "palette": [
+      "#b6ff3b",
+      "#7cff6b",
+      "#39ff14",
+      "#d4ff00",
+      "#f4ff61"
+    ],
+    "ringColor": "#b6ff3b",
+    "trail": 0.5,
+    "trailStyle": "comet",
+    "glow": true,
+    "bloom": true
+  },
+  "camera": {
+    "shake": 0.8
+  },
+  "audio": {
+    "instrument": "glass",
+    "pitchBy": "size",
+    "volume": 0.4,
+    "bounceSpacing": 0.04,
+    "hitSound": false
+  },
+  "overlay": {
+    "title": "Critical mass",
+    "titleSize": 86,
+    "font": "mono",
+    "textColor": "#d4ff9a",
+    "counter": "balls",
+    "counterSize": 48,
+    "timer": false
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Siege",
+  "category": "teams",
+  "description": "Twelve survivors behind a wall that takes 520 hits. Twenty zombies outside. The walls won’t hold forever.",
+  "tags": [
+    "zombies",
+    "takeover",
+    "horror",
+    "emoji"
+  ],
+  "seed": 9,
+  "teams": [
+    {
+      "name": "zombies",
+      "color": "#7cff6b",
+      "emoji": "🧟",
+      "beats": [
+        "survivors"
+      ]
+    },
+    {
+      "name": "survivors",
+      "color": "#4dd4ff",
+      "emoji": "🙂",
+      "beats": []
+    }
+  ],
+  "duration": {
+    "max": 60,
+    "endOn": "oneTeam",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 35,
+    "final": 6,
+    "rush": [
+      {
+        "do": "speedUp",
+        "factor": 1.06,
+        "max": 3200
+      }
+    ]
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 480,
+      "thickness": 12,
+      "spin": 0,
+      "gaps": [],
+      "color": "#55606e"
+    },
+    {
+      "type": "ring",
+      "radius": 220,
+      "thickness": 18,
+      "spin": 0,
+      "gaps": [],
+      "hp": 520,
+      "color": "#c9a66b"
+    },
+    {
+      "type": "ball",
+      "count": 12,
+      "radius": 18,
+      "speed": 420,
+      "spread": 110,
+      "x": 540,
+      "y": 960,
+      "team": "survivors"
+    },
+    {
+      "type": "ball",
+      "count": 10,
+      "radius": 18,
+      "speed": 380,
+      "spread": 70,
+      "x": 540,
+      "y": 600,
+      "team": "zombies"
+    },
+    {
+      "type": "ball",
+      "count": 10,
+      "radius": 18,
+      "speed": 380,
+      "spread": 70,
+      "x": 540,
+      "y": 1320,
+      "team": "zombies"
+    }
+  ],
+  "rules": [
+    {
+      "on": "hit",
+      "do": [
+        {
+          "do": "convert",
+          "chance": 0.3
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background": "#10140f",
+    "ringColor": "#55606e",
+    "trail": 0.2,
+    "glow": false,
+    "vignette": true,
+    "grain": true
+  },
+  "camera": {
+    "shake": 0.8,
+    "slowmo": 1.5
+  },
+  "audio": {
+    "instrument": "marimba",
+    "volume": 0.42,
+    "hitSound": false,
+    "drone": "heartbeat",
+    "droneVolume": 0.5,
+    "climax": "gong"
+  },
+  "overlay": {
+    "title": "The walls won’t hold.",
+    "titleSize": 70,
+    "font": "serif",
+    "winner": true,
+    "timer": false,
+    "counter": "teams",
+    "counterY": 1515,
+    "resultPosition": "title"
+  }
+}

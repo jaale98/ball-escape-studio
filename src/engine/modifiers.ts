@@ -37,6 +37,16 @@ export const PALETTES: Record<string, { bg: string; ring: string; rings: string[
   midnight: { bg: '#070a1a', ring: '#c9d6ff', rings: ['#7b8cff', '#a6b4ff', '#5865f2', '#c9d6ff'], balls: ['#ffe066', '#ffffff', '#ff8fab', '#7bffd0', '#a6b4ff', '#ffb86b'], text: '#e6ebff', style: { backdrop: 'stars' } },
   forest: { bg: '#0b1a12', ring: '#cfe8c4', rings: ['#52b788', '#74c69d', '#95d5b2', '#2d6a4f', '#b7e4c7'], balls: ['#ffd166', '#f4a261', '#ffffff', '#e76f51', '#b7e4c7', '#ffb4a2'], text: '#e9f5db' },
   retro: { bg: '#0b0f0b', ring: '#33ff66', rings: ['#33ff66', '#ffcc33', '#ff3366', '#33ccff'], balls: ['#ffcc33', '#ff3366', '#33ccff', '#33ff66', '#cc66ff', '#ff9933'], text: '#33ff66', font: 'mono', style: { scanlines: true, glow: false } },
+  matrix: { bg: '#020a04', ring: '#39ff14', rings: ['#39ff14', '#00c853', '#b9ff9e', '#1f8a3a'], balls: ['#e8ffe0', '#39ff14', '#b9ff9e', '#00e676', '#c6ff00', '#69f0ae'], text: '#b9ff9e', font: 'mono', style: { glow: true, backdrop: 'matrix' } },
+  bubblegum: { bg: '#ffd6ec', ring: '#ff3d9a', rings: ['#ff3d9a', '#ff85c0', '#c74bff', '#ffb3d9', '#ff5fa8'], balls: ['#ff1f8e', '#ffffff', '#c74bff', '#ff85c0', '#7c4dff', '#ffe066'], text: '#a1005a', font: 'rounded', style: { glow: false, ballStyle: 'glossy' } },
+  cyberpunk: { bg: '#0d0221', ring: '#fcee0a', rings: ['#fcee0a', '#00f0ff', '#ff003c', '#fcee0a', '#711c91'], balls: ['#00f0ff', '#fcee0a', '#ff003c', '#ffffff', '#ea00d9', '#0abdc6'], text: '#fcee0a', font: 'condensed', style: { glow: true, chromatic: true, backdrop: 'grid' } },
+  western: { bg: '#2b1a0e', ring: '#e9c46a', rings: ['#e9c46a', '#d4a373', '#bc6c25', '#f4e3c1'], balls: ['#f4e3c1', '#bc6c25', '#e9c46a', '#9c2c13', '#faedcd', '#6b4423'], text: '#f4e3c1', font: 'serif', style: { glow: false, grain: true, vignette: true } },
+  meadow: { bg: '#cfe8ff', ring: '#3a7d44', rings: ['#3a7d44', '#7cb518', '#f5cb5c', '#5fa8d3', '#f28482'], balls: ['#ffffff', '#f28482', '#f5cb5c', '#3a7d44', '#5fa8d3', '#ff9f1c'], text: '#24476b', font: 'rounded', style: { glow: false, ballStyle: 'glossy' } },
+  blood: { bg: '#080000', ring: '#b3001b', rings: ['#b3001b', '#7a0010', '#ff1f3d', '#4d000a'], balls: ['#ffffff', '#ff1f3d', '#d6d6d6', '#b3001b', '#ff6b6b', '#ffccd5'], text: '#ff4d5e', font: 'serif', style: { glow: true, vignette: true, grain: true } },
+  abyss: { bg: '#000814', ring: '#1b98e0', rings: ['#1b98e0', '#00f5d4', '#3a0ca3', '#4cc9f0', '#13315c'], balls: ['#e0fbfc', '#00f5d4', '#f72585', '#4cc9f0', '#ffd60a', '#b5179e'], text: '#bde0fe', style: { glow: true, vignette: true, backdrop: 'bokeh' } },
+  autumn: { bg: '#1f130b', ring: '#e76f51', rings: ['#e76f51', '#f4a261', '#e9c46a', '#bc4749', '#a3b18a'], balls: ['#ffd6a5', '#e76f51', '#f4a261', '#e9c46a', '#bc4749', '#fefae0'], text: '#fefae0', font: 'serif', style: { glow: false, grain: true } },
+  festive: { bg: '#0b1d13', ring: '#f1faee', rings: ['#d62828', '#2a9d8f', '#f1faee', '#e9c46a', '#c1121f'], balls: ['#d62828', '#f1faee', '#2a9d8f', '#e9c46a', '#ff595e', '#8ac926'], text: '#f1faee', font: 'rounded', style: { glow: true, backdrop: 'snow' } },
+  aurora: { bg: '#020617', ring: '#7cffcb', rings: ['#7cffcb', '#4ade80', '#a78bfa', '#22d3ee', '#f0abfc'], balls: ['#ffffff', '#7cffcb', '#a78bfa', '#22d3ee', '#f0abfc', '#4ade80'], text: '#e0fff4', style: { glow: true, bloom: true, backdrop: 'stars' } },
 };
 
 /** Racers for "versus": names, colors and (optionally) emoji. */
@@ -551,7 +561,7 @@ export const MODIFIERS: Record<string, ModifierDef> = {
   },
   // ---- quick-setting looks, sounds and twists ---------------------------------------------
   palette: {
-    description: 'Repaint everything in a named palette (background, rings, balls, text), over the scene’s own colors: neon, pastel, sunset, ocean, mono, gold, toxic, sakura, ice, lava, vaporwave, candy, paper, midnight, forest, retro.',
+    description: 'Repaint everything in a named palette (background, rings, balls, text), over the scene’s own colors: neon, pastel, sunset, ocean, mono, gold, toxic, sakura, ice, lava, vaporwave, candy, paper, midnight, forest, retro, matrix, bubblegum, cyberpunk, western, meadow, blood, abyss, autumn, festive, aurora.',
     params: { name: { default: 'neon', description: 'which palette' } },
     apply: (s, p) => repaint(s, String(p.name)),
   },
@@ -616,13 +626,18 @@ export const MODIFIERS: Record<string, ModifierDef> = {
     },
   },
   lofi: {
-    description: 'Lo-fi: a soft, slightly flat piano in a warm room, dusky colors, film grain and a vignette. Beats to escape to.',
+    description: 'Lo-fi: a soft, slightly flat piano in a warm room, record crackle (or the scene’s rain), dusky colors, film grain and a vignette. Beats to escape to.',
     params: {},
     apply: (s) => {
       repaint(s, 'sunset');
       const audio = obj(s, 'audio');
-      Object.assign(audio, { instrument: 'piano', transpose: (audio.transpose ?? 0) - 3, reverb: 0.45, volume: Math.min(audio.volume ?? 0.7, 0.65), climax: 'none', drone: 'none' });
-      Object.assign(obj(s, 'style'), { grain: true, vignette: true, bloom: true, glow: false, trailStyle: 'ribbon', backdrop: 'none' });
+      // Record crackle under it, unless the scene already has rain.
+      const rain = audio.drone === 'rain';
+      Object.assign(audio, { instrument: 'piano', transpose: (audio.transpose ?? 0) - 3, reverb: 0.45, volume: Math.min(audio.volume ?? 0.7, 0.65), climax: 'none', drone: rain ? 'rain' : 'vinyl', droneVolume: rain ? (audio.droneVolume ?? 0.5) : 0.35 });
+      const style = obj(s, 'style');
+      // Weather stays (rain on the window suits it); other backdrops go.
+      const weather = ['rain', 'snow', 'bokeh'].includes(style.backdrop);
+      Object.assign(style, { grain: true, vignette: true, bloom: true, glow: false, trailStyle: 'ribbon', backdrop: weather ? style.backdrop : 'none' });
       obj(s, 'overlay').font = 'serif';
     },
   },

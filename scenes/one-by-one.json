@@ -1,0 +1,104 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "One by one",
+  "category": "escape",
+  "description": "Ten friends in a spinning ring with one way out. Every so often, another one leaves. Moonlight Sonata, autumn colors.",
+  "tags": [
+    "sad",
+    "story",
+    "autumn"
+  ],
+  "seed": 156,
+  "duration": {
+    "endOn": "allEscaped",
+    "tail": 3
+  },
+  "clock": {
+    "seconds": 40,
+    "final": 6,
+    "rush": [
+      {
+        "do": "shrinkGap",
+        "amount": -3
+      }
+    ]
+  },
+  "world": {
+    "gravity": 300
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 430,
+      "thickness": 12,
+      "spin": 0.7,
+      "gaps": [
+        {
+          "at": 0,
+          "width": 18
+        }
+      ],
+      "color": "#e76f51"
+    },
+    {
+      "type": "ball",
+      "count": 10,
+      "radius": 17,
+      "speed": 650,
+      "spread": 120,
+      "colors": [
+        "#ffd6a5",
+        "#e76f51",
+        "#f4a261",
+        "#e9c46a",
+        "#bc4749",
+        "#fefae0",
+        "#a3b18a",
+        "#d4a373",
+        "#ffb4a2",
+        "#cdb4db"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#1f130b",
+    "ringColor": "#e76f51",
+    "trail": 0.7,
+    "trailStyle": "comet",
+    "glow": false,
+    "grain": true,
+    "vignette": true,
+    "backdrop": "snow",
+    "backdropColor": "#e9a15b"
+  },
+  "audio": {
+    "melody": "midi:moonlight-sonata",
+    "instrument": "piano",
+    "volume": 0.5,
+    "reverb": 0.45,
+    "bounceSpacing": 0.12
+  },
+  "overlay": {
+    "title": "Every year, one more leaves.",
+    "titleSize": 62,
+    "font": "serif",
+    "textColor": "#fefae0",
+    "counter": "escaped",
+    "counterSize": 44,
+    "captions": [
+      {
+        "at": 2,
+        "text": "We said we’d always stay."
+      },
+      {
+        "at": 14,
+        "text": "Then college. Then jobs."
+      },
+      {
+        "at": 26,
+        "text": "Call your friends."
+      }
+    ],
+    "endCard": "and then it was quiet."
+  }
+}

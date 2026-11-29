@@ -1,0 +1,67 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "pendulum-wave",
+  "title": "Northern lights",
+  "category": "chaos",
+  "description": "A pendulum wave in aurora greens and violets drifts apart and lines back up under the stars.",
+  "tags": [
+    "calm",
+    "pendulum",
+    "aurora",
+    "satisfying"
+  ],
+  "seed": 1,
+  "entities": [
+    {
+      "type": "pendulum",
+      "arms": 1,
+      "count": 15,
+      "wave": 30,
+      "waveBase": 9,
+      "angles": [
+        16
+      ],
+      "y": 720,
+      "bob": 17,
+      "spread": 0,
+      "gravity": 2250,
+      "colors": [
+        "#7cffcb",
+        "#5ef2b8",
+        "#4ade80",
+        "#38d6c4",
+        "#22d3ee",
+        "#4fb8f0",
+        "#7aa2f7",
+        "#a78bfa",
+        "#c084fc",
+        "#e2a6fc",
+        "#f0abfc",
+        "#c084fc",
+        "#a78bfa",
+        "#7aa2f7",
+        "#4fb8f0"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#020617",
+    "backdrop": "stars",
+    "trail": 0.85,
+    "glow": true,
+    "bloom": true
+  },
+  "audio": {
+    "instrument": "glass",
+    "volume": 0.45,
+    "reverb": 0.6,
+    "drone": "wind",
+    "droneVolume": 0.35
+  },
+  "overlay": {
+    "title": "Northern lights",
+    "titleSize": 80,
+    "font": "serif",
+    "textColor": "#e0fff4"
+  }
+}

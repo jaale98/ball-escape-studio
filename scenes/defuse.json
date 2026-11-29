@@ -1,0 +1,131 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Defuse",
+  "category": "escape",
+  "description": "Twenty seconds on the timer and two wires. The ball has to hit the blue one. If it hits the red one first…",
+  "tags": [
+    "tense",
+    "thriller",
+    "bomb"
+  ],
+  "seed": 74,
+  "duration": {
+    "max": 25,
+    "endOn": "finish",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 20,
+    "final": 8,
+    "timeUpText": "💥 BOOM"
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 470,
+      "thickness": 12,
+      "color": "#9aa0ac"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 1450,
+      "x2": 1000,
+      "y2": 1450,
+      "thickness": 12,
+      "color": "#9aa0ac"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 80,
+      "y2": 1450,
+      "thickness": 12,
+      "color": "#9aa0ac"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 1450,
+      "thickness": 12,
+      "color": "#9aa0ac"
+    },
+    {
+      "type": "zone",
+      "x": 150,
+      "y": 485,
+      "width": 200,
+      "height": 60,
+      "finish": true,
+      "label": "BLUE"
+    },
+    {
+      "type": "zone",
+      "x": 730,
+      "y": 485,
+      "width": 200,
+      "height": 60,
+      "kill": true,
+      "label": "RED"
+    },
+    {
+      "type": "pegboard",
+      "y": 760,
+      "rows": 6,
+      "cols": 6,
+      "spacing": 140,
+      "radius": 14,
+      "color": "#5c6370"
+    },
+    {
+      "type": "ball",
+      "x": 540,
+      "y": 1350,
+      "radius": 18,
+      "speed": 900,
+      "color": "#ffffff",
+      "emoji": "✂️",
+      "labels": [
+        ""
+      ]
+    }
+  ],
+  "style": {
+    "background": "#14161b",
+    "ringColor": "#9aa0ac",
+    "trail": 0.6,
+    "trailStyle": "comet",
+    "glow": false,
+    "vignette": true
+  },
+  "camera": {
+    "slowmo": 1.6,
+    "shake": 0.8
+  },
+  "audio": {
+    "instrument": "glass",
+    "volume": 0.42,
+    "drone": "heartbeat",
+    "droneVolume": 0.8,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Cut the BLUE wire.",
+    "titleSize": 74,
+    "font": "mono",
+    "counter": "none",
+    "timer": false,
+    "winner": false,
+    "zones": false,
+    "endCard": "Defused. 😮‍💨"
+  }
+}

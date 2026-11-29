@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Split swarm",
   "category": "surreal",
+  "description": "One marble branches into 64.",
   "seed": 1,
   "modifiers": [
     {

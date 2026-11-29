@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Eternal loop",
+  "description": "A seamless loop found by the Director.",
   "seed": 2,
   "duration": {
     "max": 12.5,

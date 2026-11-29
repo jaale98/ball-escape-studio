@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "1000 rings down",
   "category": "escape",
+  "description": "A ball falls through 1,000 rings on a 3 a.m. tape, the last one 0.6 s before zero.",
   "seed": 17,
   "duration": {
     "endOn": "allEscaped",

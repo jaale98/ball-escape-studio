@@ -1,0 +1,229 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Red light, green light",
+  "category": "battle",
+  "description": "Twelve runners race to the line. Every red light, everyone freezes, and anyone caught twitching is out.",
+  "tags": [
+    "party game",
+    "race",
+    "tense",
+    "script"
+  ],
+  "seed": 56,
+  "duration": {
+    "max": 40,
+    "endOn": "finish",
+    "tail": 2.5
+  },
+  "world": {
+    "gravity": 60,
+    "keepEnergy": false,
+    "restitution": 0.55,
+    "damping": 1.0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 80,
+      "y2": 1450,
+      "thickness": 12,
+      "color": "#e9d8c4"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 1450,
+      "thickness": 12,
+      "color": "#e9d8c4"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 470,
+      "thickness": 12,
+      "color": "#e9d8c4"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 1450,
+      "x2": 1000,
+      "y2": 1450,
+      "thickness": 12,
+      "color": "#e9d8c4"
+    },
+    {
+      "type": "pegboard",
+      "y": 640,
+      "rows": 8,
+      "cols": 7,
+      "spacing": 120,
+      "radius": 14,
+      "color": "#c9b18f"
+    },
+    {
+      "type": "zone",
+      "x": 90,
+      "y": 1380,
+      "width": 900,
+      "height": 60,
+      "finish": true,
+      "label": "FINISH"
+    },
+    {
+      "type": "ball",
+      "count": 12,
+      "x": 540,
+      "y": 540,
+      "spread": 380,
+      "radius": 16,
+      "speed": 150,
+      "direction": 90,
+      "arrange": "grid",
+      "labels": [
+        "001",
+        "067",
+        "101",
+        "199",
+        "218",
+        "240",
+        "322",
+        "369",
+        "412",
+        "456",
+        "512",
+        "999"
+      ],
+      "colors": [
+        "#2a9d8f",
+        "#2a9d8f",
+        "#2a9d8f",
+        "#2a9d8f",
+        "#2a9d8f",
+        "#2a9d8f",
+        "#2a9d8f",
+        "#2a9d8f",
+        "#2a9d8f",
+        "#2a9d8f",
+        "#2a9d8f",
+        "#2a9d8f"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.05,
+      "script": "const red = (ctx.time % 5) >= 3; if (red && !ctx.state.red) { ctx.state.red = true; ctx.world.gravity(0, 0); for (const b of ctx.world.balls()) { const fast = Math.hypot(b.vx, b.vy); if (fast > 40 && ctx.rng.next() < 0.22) { ctx.world.kill(b); } else ctx.world.setVelocity(b, 0, 0); } } else if (red) { for (const b of ctx.world.balls()) ctx.world.setVelocity(b, 0, 0); } else if (!red && ctx.state.red) { ctx.state.red = false; ctx.world.gravity(0, 60); }"
+    }
+  ],
+  "style": {
+    "background": "#e0cba8",
+    "ringColor": "#e9d8c4",
+    "palette": [
+      "#2a9d8f"
+    ],
+    "trail": 0.2,
+    "glow": false,
+    "ballStyle": "glossy"
+  },
+  "camera": {
+    "slowmo": 1.4
+  },
+  "audio": {
+    "instrument": "marimba",
+    "volume": 0.42,
+    "climax": "swell",
+    "bounceSpacing": 0.08
+  },
+  "overlay": {
+    "title": "Red light, green light",
+    "titleSize": 68,
+    "font": "condensed",
+    "textColor": "#3d2b1f",
+    "counter": "balls",
+    "counterY": 1580,
+    "timer": false,
+    "winner": true,
+    "resultPosition": "title",
+    "labelSize": 20,
+    "captionY": 430,
+    "captions": [
+      {
+        "at": 0.05,
+        "text": "🟢 GREEN LIGHT",
+        "for": 2.9
+      },
+      {
+        "at": 3,
+        "text": "🔴 RED LIGHT",
+        "for": 1.95
+      },
+      {
+        "at": 5.05,
+        "text": "🟢 GREEN LIGHT",
+        "for": 2.9
+      },
+      {
+        "at": 8,
+        "text": "🔴 RED LIGHT",
+        "for": 1.95
+      },
+      {
+        "at": 10.05,
+        "text": "🟢 GREEN LIGHT",
+        "for": 2.9
+      },
+      {
+        "at": 13,
+        "text": "🔴 RED LIGHT",
+        "for": 1.95
+      },
+      {
+        "at": 15.05,
+        "text": "🟢 GREEN LIGHT",
+        "for": 2.9
+      },
+      {
+        "at": 18,
+        "text": "🔴 RED LIGHT",
+        "for": 1.95
+      },
+      {
+        "at": 20.05,
+        "text": "🟢 GREEN LIGHT",
+        "for": 2.9
+      },
+      {
+        "at": 23,
+        "text": "🔴 RED LIGHT",
+        "for": 1.95
+      },
+      {
+        "at": 25.05,
+        "text": "🟢 GREEN LIGHT",
+        "for": 2.9
+      },
+      {
+        "at": 28,
+        "text": "🔴 RED LIGHT",
+        "for": 1.95
+      },
+      {
+        "at": 30.05,
+        "text": "🟢 GREEN LIGHT",
+        "for": 2.9
+      },
+      {
+        "at": 33,
+        "text": "🔴 RED LIGHT",
+        "for": 1.95
+      }
+    ]
+  }
+}

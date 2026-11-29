@@ -1,0 +1,86 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Night drive",
+  "category": "music",
+  "description": "Synthwave: neon rings turn over a striped sunset while a synth plays Canon in D on every bounce.",
+  "tags": [
+    "synthwave",
+    "retro",
+    "80s",
+    "neon"
+  ],
+  "seed": 213,
+  "duration": {
+    "endOn": "allEscaped",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 35,
+    "final": 5,
+    "rush": [
+      {
+        "do": "shrinkGap",
+        "amount": -3
+      }
+    ]
+  },
+  "world": {
+    "gravity": 250,
+    "speedScale": 1.058,
+    "spinScale": 0.998
+  },
+  "entities": [
+    {
+      "type": "nested",
+      "count": 5,
+      "inner": 140,
+      "outer": 440,
+      "y": 900,
+      "thickness": 9,
+      "spin": 1.2,
+      "spinFalloff": 0.82,
+      "gapWidth": 44,
+      "gapShrink": 3,
+      "gapOffset": 130,
+      "colors": [
+        "#ff71ce",
+        "#01cdfe",
+        "#b967ff",
+        "#05ffa1",
+        "#fffb96"
+      ]
+    },
+    {
+      "type": "ball",
+      "radius": 15,
+      "speed": 780,
+      "color": "#fffb96"
+    }
+  ],
+  "style": {
+    "background": "#12002b",
+    "backdrop": "sun",
+    "ringColor": "#ff71ce",
+    "ringStyle": "double",
+    "trail": 0.86,
+    "trailStyle": "ribbon",
+    "glow": true,
+    "bloom": true,
+    "scanlines": true
+  },
+  "audio": {
+    "melody": "midi:canon-in-d",
+    "instrument": "synth",
+    "volume": 0.5,
+    "reverb": 0.5,
+    "climax": "drop"
+  },
+  "overlay": {
+    "title": "NIGHT DRIVE",
+    "titleSize": 92,
+    "font": "condensed",
+    "textColor": "#fffb96",
+    "counter": "ringsLeft",
+    "counterSize": 44
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Heist",
+  "category": "escape",
+  "description": "The diamond sits in a spinning safe with one way in, behind two sweeping laser bars. Thirty seconds before the alarm.",
+  "tags": [
+    "heist",
+    "tense",
+    "cyberpunk",
+    "lasers"
+  ],
+  "seed": 158,
+  "duration": {
+    "max": 35,
+    "endOn": "finish",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 6,
+    "timeUpText": "ALARM"
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 470,
+      "thickness": 12,
+      "color": "#00f0ff"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 1450,
+      "x2": 1000,
+      "y2": 1450,
+      "thickness": 12,
+      "color": "#00f0ff"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 80,
+      "y2": 1450,
+      "thickness": 12,
+      "color": "#00f0ff"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 1450,
+      "thickness": 12,
+      "color": "#00f0ff"
+    },
+    {
+      "type": "ring",
+      "x": 540,
+      "y": 700,
+      "radius": 130,
+      "thickness": 12,
+      "spin": 1.3,
+      "gaps": [
+        {
+          "at": 0,
+          "width": 40
+        }
+      ],
+      "color": "#00f0ff"
+    },
+    {
+      "type": "zone",
+      "x": 500,
+      "y": 660,
+      "width": 80,
+      "height": 80,
+      "finish": true,
+      "label": "💎"
+    },
+    {
+      "type": "spinner",
+      "x": 300,
+      "y": 1080,
+      "length": 260,
+      "width": 6,
+      "spin": 1.2,
+      "color": "#ff003c"
+    },
+    {
+      "type": "spinner",
+      "x": 780,
+      "y": 1080,
+      "length": 260,
+      "width": 6,
+      "spin": -1.2,
+      "color": "#ff003c"
+    },
+    {
+      "type": "ball",
+      "x": 540,
+      "y": 1350,
+      "radius": 14,
+      "speed": 700,
+      "color": "#fcee0a",
+      "labels": [
+        ""
+      ]
+    }
+  ],
+  "style": {
+    "background": "#0d0221",
+    "backdrop": "grid",
+    "ringColor": "#00f0ff",
+    "trail": 0.75,
+    "trailStyle": "comet",
+    "glow": true,
+    "chromatic": true
+  },
+  "camera": {
+    "slowmo": 1.5,
+    "shake": 0.6
+  },
+  "audio": {
+    "instrument": "synth",
+    "volume": 0.45,
+    "drone": "heartbeat",
+    "droneVolume": 0.7,
+    "climax": "drop"
+  },
+  "overlay": {
+    "title": "30 seconds to crack the vault",
+    "titleSize": 60,
+    "font": "condensed",
+    "textColor": "#fcee0a",
+    "counter": "none",
+    "timer": false,
+    "winner": false,
+    "zones": false,
+    "endCard": "We’re in. 💎"
+  }
+}

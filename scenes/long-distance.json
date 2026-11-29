@@ -1,0 +1,134 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Long distance",
+  "category": "surreal",
+  "description": "Two balls in two rings, far apart. Each has to get out before they can finally meet.",
+  "tags": [
+    "love",
+    "wholesome",
+    "story",
+    "cute"
+  ],
+  "seed": 61,
+  "duration": {
+    "max": 45,
+    "endOn": "never",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "x": 540,
+      "y": 700,
+      "radius": 210,
+      "thickness": 10,
+      "spin": 0.9,
+      "gaps": [
+        {
+          "at": 90,
+          "width": 46
+        }
+      ],
+      "color": "#ff8fab"
+    },
+    {
+      "type": "ring",
+      "x": 540,
+      "y": 1220,
+      "radius": 210,
+      "thickness": 10,
+      "spin": -0.9,
+      "gaps": [
+        {
+          "at": 270,
+          "width": 46
+        }
+      ],
+      "color": "#7ab8ff"
+    },
+    {
+      "type": "ring",
+      "radius": 520,
+      "thickness": 8,
+      "spin": 0,
+      "gaps": [],
+      "color": "#f3d6e4"
+    },
+    {
+      "type": "force",
+      "kind": "attract",
+      "strength": 420,
+      "visible": false
+    },
+    {
+      "type": "ball",
+      "x": 540,
+      "y": 700,
+      "radius": 18,
+      "speed": 560,
+      "color": "#ff5d8f",
+      "emoji": "💗"
+    },
+    {
+      "type": "ball",
+      "x": 540,
+      "y": 1220,
+      "radius": 18,
+      "speed": 560,
+      "color": "#4ea8ff",
+      "emoji": "💙"
+    }
+  ],
+  "rules": [
+    {
+      "on": "hit",
+      "script": "ctx.world.end();"
+    }
+  ],
+  "style": {
+    "background": "#1c1420",
+    "ringColor": "#f3d6e4",
+    "trail": 0.8,
+    "trailStyle": "ribbon",
+    "glow": true,
+    "confetti": true,
+    "backdrop": "snow",
+    "backdropColor": "#ffb7c5"
+  },
+  "camera": {
+    "slowmo": 1.6,
+    "slowmoLead": 1
+  },
+  "audio": {
+    "melody": "midi:canon-in-d",
+    "instrument": "piano",
+    "volume": 0.5,
+    "reverb": 0.5,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Two rings apart",
+    "titleSize": 76,
+    "font": "serif",
+    "counter": "none",
+    "timer": false,
+    "captions": [
+      {
+        "at": 1,
+        "text": "1,200 miles apart."
+      },
+      {
+        "at": 8,
+        "text": "Every night, they talk until 3 a.m."
+      },
+      {
+        "at": 16,
+        "text": "Someday."
+      }
+    ],
+    "endCard": "finally. ❤️"
+  }
+}

@@ -173,6 +173,9 @@ export class Renderer {
   private streakShown = 0;
   private ripples: { x: number; y: number; t: number; color: string }[] = [];
   private stars: { x: number; y: number; r: number; tw: number }[] = [];
+  /** Backdrop particles (rain, snow, embers, matrix, bokeh): fixed per scene, moved as a function of time. */
+  private motes: { x: number; y: number; r: number; v: number; ph: number; k: number }[] = [];
+  private glyphs = '';
   private grain: HTMLCanvasElement | null = null;
   private scan: CanvasPattern | null = null;
   private fxBuf: HTMLCanvasElement | null = null;
@@ -235,6 +238,14 @@ export class Renderer {
     if (style.backdrop === 'stars') {
       const r = new Rng(scene.seed, 'stars');
       for (let i = 0; i < 170; i++) this.stars.push({ x: r.range(0, WIDTH), y: r.range(0, HEIGHT), r: r.range(0.6, 2.4), tw: r.range(0, TAU) });
+    }
+    if (['rain', 'snow', 'embers', 'matrix', 'bokeh'].includes(style.backdrop)) {
+      const r = new Rng(scene.seed, 'backdrop');
+      const n = { rain: 150, snow: 120, embers: 80, matrix: 34, bokeh: 26 }[style.backdrop as 'rain'] ?? 0;
+      for (let i = 0; i < n; i++) {
+        this.motes.push({ x: style.backdrop === 'matrix' ? (i + 0.5) * (WIDTH / n) : r.range(-40, WIDTH + 40), y: r.range(0, HEIGHT), r: r.next(), v: r.next(), ph: r.range(0, TAU), k: r.int(1000) });
+      }
+      if (style.backdrop === 'matrix') for (let i = 0; i < 97; i++) this.glyphs += 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ0123456789ﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜ:=*+<>'[r.int(52)];
     }
     const noise = !this.safe?.dropNoise;
     if (this.safe?.gradients === 'dither') this.dither = makeDither(new Rng(scene.seed, 'dither'));
@@ -966,6 +977,125 @@ export class Renderer {
         g.addColorStop(1, `hsla(${(h + 120) % 360}, 70%, 20%, 0.55)`);
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, WIDTH, HEIGHT);
+        break;
+      }
+      case 'rain': {
+        // Slanted streaks falling fast; nearer drops are longer, brighter and quicker.
+        ctx.strokeStyle = scene.style.backdropColor ?? '#a9c3e8';
+        ctx.lineCap = 'round';
+        for (const m of this.motes) {
+          const len = 30 + 50 * m.r;
+          const v = 1300 + 900 * m.r;
+          const y = ((m.y + t * v) % (HEIGHT + 200)) - 100;
+          const x = m.x - y * 0.12;
+          ctx.globalAlpha = this.safe ? 0.4 : 0.12 + 0.3 * m.r;
+          ctx.lineWidth = this.lw(1 + 1.6 * m.r);
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x - len * 0.12, y + len);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        break;
+      }
+      case 'snow': {
+        ctx.fillStyle = scene.style.backdropColor ?? '#ffffff';
+        for (const m of this.motes) {
+          const v = 40 + 90 * m.r;
+          const y = ((m.y + t * v) % (HEIGHT + 40)) - 20;
+          const x = m.x + Math.sin(t * (0.4 + m.v) + m.ph) * (14 + 26 * m.v);
+          ctx.globalAlpha = this.safe ? 0.7 : 0.35 + 0.5 * m.r;
+          ctx.beginPath();
+          ctx.ellipse(x, y, 2 + 4 * m.r, (2 + 4 * m.r) * (0.6 + 0.4 * Math.abs(Math.sin(t + m.ph))), t * (0.5 + m.v) + m.ph, 0, TAU);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        break;
+      }
+      case 'embers': {
+        ctx.fillStyle = scene.style.backdropColor ?? '#ff8a3d';
+        for (const m of this.motes) {
+          const v = 50 + 130 * m.v;
+          const y = HEIGHT + 20 - ((m.y + t * v) % (HEIGHT + 40));
+          const x = m.x + Math.sin(t * (0.7 + m.v) + m.ph) * (20 + 30 * m.r);
+          const flick = 0.5 + 0.5 * Math.sin(t * (5 + 6 * m.r) + m.ph);
+          ctx.globalAlpha = this.safe ? 0.7 : (0.25 + 0.6 * flick) * (0.4 + 0.6 * (y / HEIGHT));
+          ctx.beginPath();
+          ctx.arc(x, y, this.safe ? 3 : 1.5 + 3 * m.r, 0, TAU);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        break;
+      }
+      case 'sun': {
+        // A big striped sun sinking into a horizon (synthwave).
+        const cx = WIDTH / 2;
+        const cy = 1160;
+        const R = 300;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, TAU);
+        ctx.clip();
+        if (this.safe?.gradients === 'solid') ctx.fillStyle = '#ff7a3d';
+        else {
+          const g = ctx.createLinearGradient(0, cy - R, 0, cy + R);
+          g.addColorStop(0, '#ffe45e');
+          g.addColorStop(0.55, '#ff7a3d');
+          g.addColorStop(1, '#ff2975');
+          ctx.fillStyle = g;
+        }
+        ctx.globalAlpha = 0.42;
+        ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+        // Stripes cut through the lower half and drift down.
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = scene.style.background;
+        const off = (t * 14) % 44;
+        for (let y = cy - 40 + off; y < cy + R; y += 44) ctx.fillRect(cx - R, y, R * 2, 4 + ((y - cy + 40) / (R + 40)) * 16);
+        ctx.restore();
+        ctx.strokeStyle = 'rgba(255, 60, 172, 0.22)';
+        ctx.lineWidth = this.lw(3);
+        ctx.beginPath();
+        ctx.moveTo(0, cy + 60);
+        ctx.lineTo(WIDTH, cy + 60);
+        ctx.stroke();
+        break;
+      }
+      case 'matrix': {
+        ctx.save();
+        ctx.font = `600 30px ${FONTS.mono}`;
+        ctx.textAlign = 'center';
+        const color = scene.style.backdropColor ?? '#39ff14';
+        const L = this.glyphs.length;
+        for (const m of this.motes) {
+          const v = 160 + 260 * m.v;
+          const head = ((m.y + t * v) % (HEIGHT + 700)) - 100;
+          const cell = Math.floor(head / 34);
+          for (let j = 0; j < 16; j++) {
+            const y = (cell - j) * 34;
+            if (y < -34 || y > HEIGHT + 34) continue;
+            ctx.globalAlpha = (j === 0 ? 0.55 : 0.32 * (1 - j / 16)) * (this.safe ? 1.2 : 1);
+            ctx.fillStyle = j === 0 ? '#e8ffe0' : color;
+            const ch = this.glyphs[(m.k + (cell - j) * 7 + Math.floor(t * (j === 0 ? 12 : 2) + j)) % L] ?? '0';
+            ctx.fillText(ch, m.x, y);
+          }
+        }
+        ctx.restore();
+        break;
+      }
+      case 'bokeh': {
+        const pal = scene.style.palette;
+        for (const m of this.motes) {
+          const R = 30 + 90 * m.r;
+          const x = m.x + Math.sin(t * 0.15 * (0.5 + m.v) + m.ph) * 60;
+          const y = ((m.y - t * (8 + 14 * m.v)) % HEIGHT + HEIGHT) % HEIGHT;
+          const c = scene.style.backdropColor ?? pal[m.k % pal.length];
+          ctx.globalAlpha = (0.08 + 0.14 * m.v) * (0.75 + 0.25 * Math.sin(t * 0.8 + m.ph));
+          ctx.fillStyle = c;
+          ctx.beginPath();
+          ctx.arc(x, y, R, 0, TAU);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
         break;
       }
       default:
@@ -2347,6 +2477,10 @@ export class Renderer {
           this.burst(e.x, e.y, ballColor(e.ball), 3, 180);
           break;
         case 'caught':
+          if (!style.catchFlash) {
+            this.burst(e.x, e.y, ballColor(e.ball), 16, 320);
+            break;
+          }
           this.caughtFlash = 1;
           kick(1.5);
           if (style.glitch) this.glitch = 1;
@@ -2401,6 +2535,40 @@ export class Renderer {
     if (pts.length > 8) pts.shift();
     this.lastBounce.set(id, pts);
     g.globalAlpha = 1;
+  }
+
+  /** Timed captions (overlay.captions), typed out letter by letter, on world time. */
+  private drawCaptions(world: World, counterY: number, font: string): void {
+    const { ctx } = this;
+    const { overlay } = this.scene;
+    const list = overlay.captions!;
+    const t = world.stepCount / PHYSICS_HZ;
+    let i = -1;
+    for (let k = 0; k < list.length; k++) if (list[k].at <= t) i = k;
+    if (i < 0) return;
+    const c = list[i];
+    const next = list[i + 1]?.at ?? Infinity;
+    const end = Math.min(next, c.at + (c.for ?? 4));
+    if (t >= end) return;
+    const age = t - c.at;
+    const a = Math.min(1, age / 0.25, (end - t) / 0.3);
+    const shown = c.text.slice(0, Math.max(1, Math.ceil(age * 38)));
+    const size = overlay.captionSize;
+    const y = Math.min(overlay.captionY ?? counterY - overlay.counterSize - 40, TEXT_BAND.bottom);
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, a);
+    ctx.font = `600 ${size}px ${font}`;
+    const w = Math.min(TEXT_BAND.width + 40, ctx.measureText(c.text).width + size * 1.2);
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.fillStyle = 'rgba(0,0,0,0.62)';
+    ctx.beginPath();
+    ctx.roundRect(WIDTH / 2 - w / 2, y - size * 1.05, w, size * 1.5, size * 0.35);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'left';
+    ctx.fillText(shown, WIDTH / 2 - w / 2 + size * 0.6, y, w - size * 1.2);
+    ctx.restore();
   }
 
   private burst(x: number, y: number, color: string, n: number, speed: number): void {
@@ -2523,6 +2691,7 @@ export class Renderer {
     if (clock && world.endReason === 'timeUp' && world.climaxStep >= 0) this.drawTimeUp(world, clock.timeUpText, font);
     if (world.endReason === 'caught' && world.climaxStep >= 0) this.drawTimeUp(world, 'CAUGHT', font);
     if (overlay.reveal) this.drawReveal(world, counterY, font);
+    if (overlay.captions?.length) this.drawCaptions(world, counterY, font);
 
     // Winner banner once a race or battle is decided.
     if (hasResult) {

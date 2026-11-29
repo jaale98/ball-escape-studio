@@ -1,0 +1,95 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Entropy",
+  "category": "chaos",
+  "description": "Red on one side, blue on the other, and a thin wall between them that cracks after a few hits. It never unmixes.",
+  "tags": [
+    "science",
+    "satisfying",
+    "crowd"
+  ],
+  "seed": 1,
+  "duration": {
+    "max": 26,
+    "endOn": "never",
+    "tail": 0
+  },
+  "world": {
+    "gravity": 0,
+    "maxBalls": 400
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 470,
+      "thickness": 12,
+      "spin": 0,
+      "gaps": [],
+      "color": "#e6e6f0"
+    },
+    {
+      "type": "wall",
+      "x1": 540,
+      "y1": 495,
+      "x2": 540,
+      "y2": 1425,
+      "thickness": 8,
+      "hp": 6,
+      "color": "#e6e6f0"
+    },
+    {
+      "type": "ball",
+      "count": 140,
+      "radius": 10,
+      "speed": 260,
+      "spread": 190,
+      "x": 330,
+      "y": 960,
+      "arrange": "grid",
+      "color": "#ff4d6d"
+    },
+    {
+      "type": "ball",
+      "count": 140,
+      "radius": 10,
+      "speed": 260,
+      "spread": 190,
+      "x": 750,
+      "y": 960,
+      "arrange": "grid",
+      "color": "#4dd4ff"
+    }
+  ],
+  "style": {
+    "background": "#101018",
+    "ringColor": "#e6e6f0",
+    "trail": 0.3,
+    "glow": false
+  },
+  "audio": {
+    "instrument": "glass",
+    "volume": 0.35,
+    "bounceSpacing": 0.06,
+    "hitSound": false
+  },
+  "overlay": {
+    "title": "Entropy only goes one way.",
+    "titleSize": 64,
+    "counter": "none",
+    "timer": false,
+    "captions": [
+      {
+        "at": 6,
+        "text": "Mixing is easy."
+      },
+      {
+        "at": 14,
+        "text": "Unmixing is impossible."
+      },
+      {
+        "at": 21,
+        "text": "Some things you can’t take back."
+      }
+    ]
+  }
+}

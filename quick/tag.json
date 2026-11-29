@@ -1,0 +1,87 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "The last kid is tagged at the buzzer.",
+      "seed": 285,
+      "story": "last-second",
+      "target": 24.75
+    },
+    {
+      "name": "Two are it",
+      "emoji": "🏃",
+      "kind": "twist",
+      "note": "Two kids start as it.",
+      "seed": 7,
+      "patch": {
+        "overlay": {
+          "title": "Two of them are it."
+        }
+      },
+      "set": {
+        "entities.1.teams": [
+          "it",
+          "it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it",
+          "not it"
+        ]
+      }
+    },
+    {
+      "name": "Candy",
+      "emoji": "🍭",
+      "kind": "look",
+      "note": "Candy colors.",
+      "seed": 21,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "candy"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen, scanlines and blocky trails.",
+      "seed": 62,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🎉",
+      "kind": "vibe",
+      "note": "3-2-1 intro, slow motion into the finish, a bass drop and confetti.",
+      "seed": 111,
+      "modifiers": [
+        "hype"
+      ]
+    }
+  ]
+}

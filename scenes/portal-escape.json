@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Portal escape",
   "category": "forces",
+  "description": "The only way out is a portal, with 30 s to find it.",
   "seed": 212,
   "duration": {
     "max": 60,

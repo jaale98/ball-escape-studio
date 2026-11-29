@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Every bounce a side",
   "category": "surreal",
+  "description": "Triangle to circle.",
   "seed": 775,
   "modifiers": [
     {

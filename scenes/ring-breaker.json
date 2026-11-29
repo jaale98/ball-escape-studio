@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Ring breaker",
   "category": "destruction",
+  "description": "Smash through 12 layers of breakable segments.",
   "seed": 11,
   "duration": {
     "max": 60,

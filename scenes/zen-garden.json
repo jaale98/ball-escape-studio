@@ -1,0 +1,119 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Zen garden",
+  "category": "satisfying",
+  "description": "Ink on paper: one black ball draws a quiet web across a rice-paper circle while the captions breathe with you.",
+  "tags": [
+    "calm",
+    "asmr",
+    "string art",
+    "meditation"
+  ],
+  "seed": 89,
+  "modifiers": [
+    {
+      "use": "asmr",
+      "instrument": "kalimba"
+    }
+  ],
+  "duration": {
+    "max": 45,
+    "endOn": "firstEscape",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 440,
+      "thickness": 8,
+      "spin": 0.1,
+      "gaps": [
+        {
+          "at": 0,
+          "width": 12
+        }
+      ],
+      "color": "#1b1b1b"
+    },
+    {
+      "type": "ball",
+      "radius": 12,
+      "speed": 520,
+      "color": "#1b1b1b"
+    }
+  ],
+  "style": {
+    "theme": "paper",
+    "background": "#f4efe6",
+    "ringColor": "#1b1b1b",
+    "lines": "web",
+    "lineAlpha": 0.4,
+    "trail": 0.6,
+    "glow": false,
+    "grain": true
+  },
+  "overlay": {
+    "title": "breathe.",
+    "titleSize": 80,
+    "font": "serif",
+    "textColor": "#1b1b1b",
+    "counter": "none",
+    "timer": false,
+    "captions": [
+      {
+        "at": 2,
+        "text": "breathe in…",
+        "for": 3.6
+      },
+      {
+        "at": 6,
+        "text": "…and out.",
+        "for": 3.6
+      },
+      {
+        "at": 10,
+        "text": "breathe in…",
+        "for": 3.6
+      },
+      {
+        "at": 14,
+        "text": "…and out.",
+        "for": 3.6
+      },
+      {
+        "at": 18,
+        "text": "breathe in…",
+        "for": 3.6
+      },
+      {
+        "at": 22,
+        "text": "…and out.",
+        "for": 3.6
+      },
+      {
+        "at": 26,
+        "text": "breathe in…",
+        "for": 3.6
+      },
+      {
+        "at": 30,
+        "text": "…and out.",
+        "for": 3.6
+      },
+      {
+        "at": 34,
+        "text": "breathe in…",
+        "for": 3.6
+      },
+      {
+        "at": 38,
+        "text": "…and out.",
+        "for": 3.6
+      }
+    ],
+    "endCard": "there."
+  }
+}

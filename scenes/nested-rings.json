@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Nested rings",
+  "description": "Fourteen shells to slip through or break.",
   "seed": 68,
   "duration": {
     "max": 60,

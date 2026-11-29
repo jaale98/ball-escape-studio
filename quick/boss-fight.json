@@ -1,0 +1,63 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Decided right before the clock runs out.",
+      "seed": 560,
+      "story": "last-second",
+      "target": 39.75
+    },
+    {
+      "name": "Enraged boss",
+      "emoji": "😡",
+      "kind": "twist",
+      "note": "The boss hits harder and moves faster.",
+      "seed": 409,
+      "patch": {
+        "overlay": {
+          "title": "Phase 2: it’s angry."
+        }
+      },
+      "set": {
+        "entities.1.speed": 650,
+        "entities.1.weapon.spin": 2.8
+      }
+    },
+    {
+      "name": "Blood moon",
+      "emoji": "🩸",
+      "kind": "look",
+      "note": "Dark reds and a heavy vignette.",
+      "seed": 110,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "blood"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen, scanlines and blocky trails.",
+      "seed": 110,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🎉",
+      "kind": "vibe",
+      "note": "3-2-1 intro, slow motion into the finish, a bass drop and confetti.",
+      "seed": 110,
+      "modifiers": [
+        "hype"
+      ]
+    }
+  ]
+}

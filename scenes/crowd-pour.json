@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Crowd pour",
+  "description": "Fill a vessel with 2,000 beads, then drain it.",
   "seed": 1,
   "duration": {
     "max": 43,

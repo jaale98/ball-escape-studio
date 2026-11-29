@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Gravity flip",
+  "description": "Predict which way the next arc will bend.",
   "seed": 207,
   "duration": {
     "max": 60,

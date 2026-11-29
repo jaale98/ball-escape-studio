@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Merge jar",
   "category": "surreal",
+  "description": "Combine equal pairs until the first level seven.",
   "seed": 1,
   "modifiers": [
     {

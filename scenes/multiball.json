@@ -1,0 +1,203 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Multiball",
+  "category": "chaos",
+  "description": "A pinball table with bumpers, two spinning flippers and a hungry drain. Three balls go in; which one lasts?",
+  "tags": [
+    "games",
+    "pinball",
+    "arcade"
+  ],
+  "seed": 207,
+  "duration": {
+    "max": 60,
+    "endOn": "lastStanding",
+    "tail": 2.2
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 5
+  },
+  "world": {
+    "gravity": 1000,
+    "keepEnergy": false,
+    "restitution": 0.95
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 470,
+      "x2": 990,
+      "y2": 470,
+      "thickness": 16
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 470,
+      "x2": 90,
+      "y2": 1260,
+      "thickness": 16
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 470,
+      "x2": 990,
+      "y2": 1260,
+      "thickness": 16
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1260,
+      "x2": 500,
+      "y2": 1400,
+      "thickness": 16
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 1260,
+      "x2": 580,
+      "y2": 1400,
+      "thickness": 16
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 600,
+      "x2": 230,
+      "y2": 470,
+      "thickness": 16
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 600,
+      "x2": 850,
+      "y2": 470,
+      "thickness": 16
+    },
+    {
+      "type": "peg",
+      "x": 360,
+      "y": 700,
+      "radius": 42,
+      "boost": 1.12,
+      "color": "#ff4d9d"
+    },
+    {
+      "type": "peg",
+      "x": 720,
+      "y": 700,
+      "radius": 42,
+      "boost": 1.12,
+      "color": "#4dd4ff"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 880,
+      "radius": 46,
+      "boost": 1.12,
+      "color": "#ffd23f"
+    },
+    {
+      "type": "peg",
+      "x": 250,
+      "y": 1000,
+      "radius": 26,
+      "boost": 1.12,
+      "color": "#7cff6b"
+    },
+    {
+      "type": "peg",
+      "x": 830,
+      "y": 1000,
+      "radius": 26,
+      "boost": 1.12,
+      "color": "#7cff6b"
+    },
+    {
+      "type": "spinner",
+      "x": 320,
+      "y": 1130,
+      "length": 150,
+      "width": 18,
+      "spin": 2.4,
+      "pivot": "center",
+      "color": "#ffffff"
+    },
+    {
+      "type": "spinner",
+      "x": 760,
+      "y": 1130,
+      "length": 150,
+      "width": 18,
+      "spin": -2.4,
+      "pivot": "center",
+      "color": "#ffffff"
+    },
+    {
+      "type": "zone",
+      "x": 400,
+      "y": 1440,
+      "width": 280,
+      "height": 120,
+      "kill": true,
+      "label": "DRAIN"
+    },
+    {
+      "type": "ball",
+      "count": 3,
+      "x": 540,
+      "y": 620,
+      "spread": 70,
+      "arrange": "grid",
+      "radius": 20,
+      "speed": 900,
+      "labels": [
+        "Red",
+        "Blue",
+        "Gold"
+      ],
+      "colors": [
+        "#ff4d6d",
+        "#4dd4ff",
+        "#ffd23f"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#0c0a1d",
+    "ringColor": "#e0e0ff",
+    "trail": 0.5,
+    "ballStyle": "3d",
+    "glow": true,
+    "scanlines": true
+  },
+  "camera": {
+    "shake": 0.6,
+    "slowmo": 1.4
+  },
+  "audio": {
+    "instrument": "chip",
+    "volume": 0.45,
+    "climax": "swell",
+    "melody": "midi:the-entertainer"
+  },
+  "overlay": {
+    "title": "Multiball! Which one lasts?",
+    "titleSize": 64,
+    "font": "mono",
+    "winner": true,
+    "timer": false,
+    "counter": "balls",
+    "counterY": 1600,
+    "resultPosition": "title",
+    "labelSize": 22,
+    "zones": false
+  }
+}

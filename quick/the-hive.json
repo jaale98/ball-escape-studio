@@ -1,0 +1,64 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "It bursts with a split second left.",
+      "seed": 198,
+      "story": "last-second",
+      "target": 24.75
+    },
+    {
+      "name": "Swarm",
+      "emoji": "🐝",
+      "kind": "twist",
+      "note": "Fifty bees instead of thirty.",
+      "seed": 160,
+      "patch": {
+        "overlay": {
+          "title": "Fifty bees. One hive."
+        }
+      },
+      "set": {
+        "entities.1.count": 50,
+        "entities.1.radius": 14,
+        "entities.0.hp": 1150
+      }
+    },
+    {
+      "name": "Honey",
+      "emoji": "🍯",
+      "kind": "look",
+      "note": "Deep gold honeycomb.",
+      "seed": 129,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "gold"
+        }
+      ]
+    },
+    {
+      "name": "ASMR",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft, close taps in a small room, no big hits, long silky trails.",
+      "seed": 302,
+      "modifiers": [
+        "asmr"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed and reverbed: pastel haze, long trails, a huge washed-out room.",
+      "seed": 237,
+      "modifiers": [
+        "dreamcore"
+      ]
+    }
+  ]
+}

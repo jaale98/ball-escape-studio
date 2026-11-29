@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Bouncing square",
+  "description": "A gold square tries to clear a round exit.",
   "seed": 271,
   "duration": {
     "max": 60,

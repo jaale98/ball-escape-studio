@@ -1,0 +1,70 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "More crocodiles",
+      "emoji": "🐊",
+      "kind": "twist",
+      "note": "Five crocodiles instead of three.",
+      "seed": 370,
+      "patch": {
+        "overlay": {
+          "title": "Five crocodiles. Sixty zebras."
+        }
+      },
+      "set": {
+        "entities.8.count": 5
+      }
+    },
+    {
+      "name": "Faster crocodiles",
+      "emoji": "💨",
+      "kind": "twist",
+      "note": "The crocodiles are quicker.",
+      "seed": 591,
+      "patch": {
+        "overlay": {
+          "title": "The river is hungry."
+        }
+      },
+      "set": {
+        "entities.8.accel": 8
+      }
+    },
+    {
+      "name": "Dry season",
+      "emoji": "🌾",
+      "kind": "look",
+      "note": "Golden dry-season colors.",
+      "seed": 449,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "autumn"
+        }
+      ]
+    },
+    {
+      "name": "ASMR",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft, close taps in a small room, no big hits, long silky trails.",
+      "seed": 314,
+      "modifiers": [
+        "asmr"
+      ]
+    },
+    {
+      "name": "Kalimba",
+      "emoji": "🪘",
+      "kind": "sound",
+      "note": "Kalimba plucks over the wind.",
+      "seed": 277,
+      "patch": {
+        "audio": {
+          "instrument": "kalimba"
+        }
+      }
+    }
+  ]
+}

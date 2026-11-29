@@ -1,0 +1,74 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Photo finish",
+      "emoji": "📸",
+      "kind": "pace",
+      "note": "Decided by a nose.",
+      "seed": 137,
+      "story": "photo-finish"
+    },
+    {
+      "name": "Ten horses",
+      "emoji": "🐎",
+      "kind": "twist",
+      "note": "A field of ten.",
+      "seed": 428,
+      "patch": {
+        "overlay": {
+          "title": "Ten horses. One winner."
+        }
+      },
+      "set": {
+        "entities.3.count": 10,
+        "entities.3.radius": 16,
+        "entities.3.labels": [
+          "Lucky Star",
+          "Dust Devil",
+          "Old Faithful",
+          "Moonshine",
+          "Thunder",
+          "Biscuit",
+          "Rosie",
+          "Bandit",
+          "Clover",
+          "Jester"
+        ]
+      }
+    },
+    {
+      "name": "Sunset race",
+      "emoji": "🌅",
+      "kind": "look",
+      "note": "Race day at dusk.",
+      "seed": 474,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "sunset"
+        }
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🎉",
+      "kind": "vibe",
+      "note": "3-2-1 intro, slow motion into the finish, a bass drop and confetti.",
+      "seed": 243,
+      "modifiers": [
+        "hype"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A camcorder tape at 3 a.m.: scanlines, hum, a PLAY stamp and glitches.",
+      "seed": 100,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

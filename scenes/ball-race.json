@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Ball race",
+  "description": "Four named colors, first out wins.",
   "seed": 100,
   "duration": {
     "max": 60,

@@ -1,7 +1,8 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Poolrooms",
-  "category": "surreal",
+  "category": "horror",
+  "description": "A tiled pool room inside a pool room, a huge echo, nobody here.",
   "seed": 116,
   "duration": {
     "endOn": "firstEscape",

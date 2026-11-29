@@ -1,0 +1,89 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "marble-race",
+  "title": "Derby",
+  "category": "satisfying",
+  "description": "Six horses down the switchbacks to the finish line, called like a race day, with a 3-2-1 start.",
+  "tags": [
+    "race",
+    "horses",
+    "sports",
+    "western"
+  ],
+  "seed": 71,
+  "modifiers": [
+    {
+      "use": "palette",
+      "name": "western"
+    }
+  ],
+  "entities": [
+    {
+      "type": "course",
+      "top": 560,
+      "bottom": 1450,
+      "levels": 7,
+      "opening": 110,
+      "color": "#91a5af"
+    },
+    {
+      "type": "zone",
+      "x": 80,
+      "y": 1440,
+      "width": 920,
+      "height": 60,
+      "finish": true,
+      "label": "FINISH"
+    },
+    {
+      "type": "wall",
+      "x1": 70,
+      "y1": 1500,
+      "x2": 1010,
+      "y2": 1500,
+      "thickness": 12
+    },
+    {
+      "type": "ball",
+      "count": 6,
+      "x": 540,
+      "y": 430,
+      "spread": 120,
+      "radius": 19,
+      "speed": 50,
+      "arrange": "grid",
+      "emoji": "🏇",
+      "labels": [
+        "Lucky Star",
+        "Dust Devil",
+        "Old Faithful",
+        "Moonshine",
+        "Thunder",
+        "Biscuit"
+      ],
+      "colors": [
+        "#ff4d6d",
+        "#4dd4ff",
+        "#ffd23f",
+        "#7cff6b",
+        "#c77dff",
+        "#ff9f1c"
+      ]
+    }
+  ],
+  "camera": {
+    "slowmo": 1.3,
+    "countdown": 3,
+    "slowmoLead": 0.75
+  },
+  "audio": {
+    "instrument": "marimba",
+    "melody": "midi:william-tell",
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "And they’re off!",
+    "titleSize": 76,
+    "labelSize": 21
+  }
+}

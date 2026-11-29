@@ -17,6 +17,7 @@
  *   GET  /__studio/exports           past exports (from exports/log.csv)
  *   POST /__studio/reveal            { file } show an export (or the folder) in Finder / Explorer
  *   POST /__studio/scene-op          { op: derive|duplicate|rename|delete, name, to? }
+ *   GET  /__studio/scene-dates       { name: { created, modified } } for every scene file (ms)
  *
  * Renaming, duplicating or deleting a scene takes its quick/<name>.json along.
  *
@@ -107,6 +108,23 @@ export function studioPlugin(): Plugin {
       const onChange = (file: string) => file.endsWith('.json') && snapshot(file, 'edited in a file');
       server.watcher.on('change', onChange);
       server.watcher.on('add', onChange);
+
+      // When each scene file was created and last changed (the scene browser's Newest sort and New badges).
+      server.middlewares.use('/__studio/scene-dates', (_req, res) => {
+        const out: Record<string, { created: number; modified: number }> = {};
+        if (existsSync(scenesDir())) {
+          for (const f of readdirSync(scenesDir())) {
+            if (!f.endsWith('.json')) continue;
+            const name = basename(f, '.json');
+            const st = statSync(join(scenesDir(), f));
+            // The first snapshot in its history is when the studio first saw it (file birth times reset on rewrites).
+            const first = Date.parse(readIndex(name)[0]?.time ?? '');
+            const created = Number.isFinite(first) ? first : st.birthtimeMs > 0 ? Math.min(st.birthtimeMs, st.mtimeMs) : st.mtimeMs;
+            out[name] = { created: Math.round(created), modified: Math.round(st.mtimeMs) };
+          }
+        }
+        send(res, 200, out);
+      });
 
       server.middlewares.use('/__studio/capture', async (req, res) => {
         if (req.method !== 'POST') return send(res, 405, { error: 'POST only' });

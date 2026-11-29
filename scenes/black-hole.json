@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Black hole",
   "category": "forces",
+  "description": "Which of seven moons will survive?",
   "seed": 25,
   "modifiers": [
     {

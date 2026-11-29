@@ -1,0 +1,81 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "hundred-rings",
+  "title": "Just one more",
+  "category": "escape",
+  "description": "A hundred rings in phone-screen blue. It is 4 a.m. and the ball keeps saying just one more.",
+  "tags": [
+    "meme",
+    "relatable",
+    "many rings",
+    "doomscroll"
+  ],
+  "seed": 6,
+  "entities": [
+    {
+      "type": "nested",
+      "count": 100,
+      "inner": 70,
+      "spacing": 13,
+      "thickness": 4,
+      "spin": 0.9,
+      "spinFalloff": 1,
+      "alternate": false,
+      "gapWidth": 68,
+      "gapCount": 3,
+      "gapShrink": 0,
+      "gapOffset": 8,
+      "rainbow": false,
+      "colors": [
+        "#3a86ff",
+        "#4895ef",
+        "#4cc9f0",
+        "#56cfe1",
+        "#64dfdf",
+        "#72efdd"
+      ]
+    },
+    {
+      "type": "ball",
+      "radius": 5.5,
+      "speed": 2300,
+      "color": "#e0fbfc"
+    }
+  ],
+  "style": {
+    "background": "#050914",
+    "trail": 0.8,
+    "trailStyle": "comet",
+    "glow": true,
+    "bloom": true
+  },
+  "overlay": {
+    "title": "just one more ring",
+    "subtitle": "",
+    "font": "rounded",
+    "titleSize": 66,
+    "captions": [
+      {
+        "at": 3,
+        "text": "one more."
+      },
+      {
+        "at": 9,
+        "text": "ok one more."
+      },
+      {
+        "at": 15,
+        "text": "just one more."
+      },
+      {
+        "at": 21,
+        "text": "it’s 4 a.m."
+      },
+      {
+        "at": 27,
+        "text": "one. more."
+      }
+    ],
+    "endCard": "go to sleep."
+  }
+}

@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Shrinking gap",
+  "description": "The exit loses 1.5° on every hit, with 25 s on the clock.",
   "seed": 191,
   "duration": {
     "max": 60,

@@ -1,0 +1,71 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Short fuse",
+      "emoji": "🧨",
+      "kind": "twist",
+      "note": "The bomb goes off every three seconds, on a 22-second clock.",
+      "seed": 2,
+      "patch": {
+        "overlay": {
+          "title": "3-second fuse."
+        },
+        "clock": {
+          "seconds": 22,
+          "final": 5
+        }
+      },
+      "set": {
+        "timeline.0.every": 3,
+        "timeline.0.start": 3
+      }
+    },
+    {
+      "name": "Too hot",
+      "emoji": "🔥",
+      "kind": "look",
+      "note": "Lava colors.",
+      "seed": 3,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "lava"
+        }
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🎉",
+      "kind": "vibe",
+      "note": "3-2-1 intro, slow motion into the finish, a bass drop and confetti.",
+      "seed": 4,
+      "modifiers": [
+        "hype"
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen, scanlines and blocky trails.",
+      "seed": 5,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Can-can",
+      "emoji": "💃",
+      "kind": "sound",
+      "note": "The can-can, faster and sillier.",
+      "seed": 6,
+      "patch": {
+        "audio": {
+          "melody": "midi:can-can",
+          "instrument": "pluck"
+        }
+      }
+    }
+  ]
+}

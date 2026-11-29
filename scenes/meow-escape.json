@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Meow escape",
   "category": "surreal",
+  "description": "The cat meows the song.",
   "seed": 108,
   "modifiers": [
     "meow"

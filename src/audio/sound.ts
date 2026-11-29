@@ -160,6 +160,8 @@ export class SoundMapper {
     // hundreds of escapes a second, and each one is several oscillators.
     if (e.type === 'escape') return this.escapeVoices(e, time, pan);
     if (e.type === 'caught') {
+      // Without the catch flash (animals, games) a catch is a gulp, not a shriek.
+      if (!this.scene.style.catchFlash) return this.allow('gulp', time, 0.1, 3) ? one({ kind: 'gulp', midi: [60], gain: 0.8, pan }) : [];
       if (time - this.lastScare < 0.5) return [];
       this.lastScare = time;
       return one({ kind: 'scare', midi: [], gain: 1, pan });
@@ -1110,6 +1112,99 @@ function drone(ctx: BaseAudioContext, dest: AudioNode, v: Voice, when: number): 
     g.gain.value = 0.08 + 0.12 * v.gain;
     src.connect(hp).connect(g).connect(out);
     src.start(when, src.loopStart);
+    src.stop(stopAt);
+    return;
+  }
+  if (v.variant === 'organ') {
+    // Pipe organ: a slow minor progression, each pipe a fundamental with octave ranks, a gentle tremulant.
+    const chords = [
+      [45, 52, 57, 60, 64],
+      [41, 53, 57, 60, 65],
+      [48, 55, 60, 64, 67],
+      [43, 55, 59, 62, 67],
+    ];
+    const chord = chords[Math.floor(v.time / 9.6) % chords.length];
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 1400 + 1600 * v.gain;
+    const trem = ctx.createGain();
+    trem.gain.value = 0.85;
+    const lfo = ctx.createOscillator();
+    lfo.frequency.value = 5.2;
+    const la = ctx.createGain();
+    la.gain.value = 0.08;
+    lfo.connect(la).connect(trem.gain);
+    lp.connect(trem).connect(out);
+    lfo.start(when);
+    lfo.stop(stopAt);
+    for (const m of chord) {
+      for (const [mult, amp, type] of [
+        [1, 0.32, 'sine'],
+        [2, 0.18, 'triangle'],
+        [4, 0.07, 'sine'],
+        [0.5, m < 50 ? 0.3 : 0, 'sine'],
+      ] as const) {
+        if (!amp) continue;
+        const osc = ctx.createOscillator();
+        osc.type = type;
+        osc.frequency.value = hz(m) * mult;
+        const g = ctx.createGain();
+        g.gain.value = amp;
+        osc.connect(g).connect(lp);
+        osc.start(when);
+        osc.stop(stopAt);
+      }
+    }
+    return;
+  }
+  if (v.variant === 'rain' || v.variant === 'wind' || v.variant === 'vinyl') {
+    const src = ctx.createBufferSource();
+    src.buffer = noise(ctx);
+    src.loop = true;
+    const offset = (v.time * 0.37) % 0.9;
+    if (v.variant === 'rain') {
+      // Steady rain: bright hiss over a soft low rumble.
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'bandpass';
+      hp.frequency.value = 2600;
+      hp.Q.value = 0.5;
+      const g = ctx.createGain();
+      g.gain.value = 0.55;
+      src.connect(hp).connect(g).connect(out);
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 260;
+      const g2 = ctx.createGain();
+      g2.gain.value = 0.9;
+      src.connect(lp).connect(g2).connect(out);
+    } else if (v.variant === 'wind') {
+      // Gusts: a resonant band that sweeps slowly up and down, swelling with it.
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.value = 2.2;
+      const f = (t: number) => 380 + 300 * Math.sin(t * 0.35) + 160 * Math.sin(t * 0.91);
+      bp.frequency.setValueAtTime(f(v.time), when);
+      bp.frequency.linearRampToValueAtTime(f(v.time + dur / 2), when + dur / 2);
+      bp.frequency.linearRampToValueAtTime(f(v.time + dur), when + dur);
+      const g = ctx.createGain();
+      g.gain.value = 1.6;
+      src.connect(bp).connect(g).connect(out);
+    } else {
+      // Vinyl: warm hiss plus sparse crackle (clicks placed by the run time, so a seek repeats them).
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 5000;
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 1200;
+      const g = ctx.createGain();
+      g.gain.value = 0.12;
+      src.connect(hp).connect(lp).connect(g).connect(out);
+      const rng = new Rng(Math.floor(v.time * 10), 'vinyl');
+      const clicks = Math.round(dur * 7);
+      for (let i = 0; i < clicks; i++) noiseHit(ctx, out, when + rng.range(0, dur), 'highpass', 2500 + rng.range(0, 3000), 1, 0.3 + rng.range(0, 1.2), 0.004 + rng.range(0, 0.01));
+    }
+    src.start(when, offset);
     src.stop(stopAt);
     return;
   }

@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Ring escape",
+  "description": "Five rotating gates and one lime marble.",
   "seed": 49,
   "duration": {
     "max": 60,

@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Grow on bounce",
+  "description": "Escape before the ball outgrows the gap.",
   "seed": 184,
   "duration": {
     "max": 60,

@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Shrinking arena",
   "category": "battle",
+  "description": "Battle royale with a storm.",
   "seed": 9,
   "modifiers": [
     {

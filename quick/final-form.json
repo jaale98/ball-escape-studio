@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "The ring gives way with a split second left.",
+      "seed": 1,
+      "story": "last-second",
+      "target": 24.75
+    },
+    {
+      "name": "Power overwhelming",
+      "emoji": "💥",
+      "kind": "twist",
+      "note": "It grows twice as fast per hit.",
+      "seed": 2,
+      "patch": {
+        "overlay": {
+          "title": "It’s getting out of hand."
+        }
+      },
+      "set": {
+        "rules.0.do.0.amount": 3
+      }
+    },
+    {
+      "name": "Toxic aura",
+      "emoji": "☢️",
+      "kind": "look",
+      "note": "A green, radioactive power-up.",
+      "seed": 3,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "toxic"
+        }
+      ]
+    },
+    {
+      "name": "Glitch",
+      "emoji": "📺",
+      "kind": "vibe",
+      "note": "The frame tears into color-split slices on every big moment.",
+      "seed": 4,
+      "modifiers": [
+        "glitch"
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🎉",
+      "kind": "vibe",
+      "note": "3-2-1 intro, slow motion into the finish, a bass drop and confetti.",
+      "seed": 5,
+      "modifiers": [
+        "hype"
+      ]
+    }
+  ]
+}

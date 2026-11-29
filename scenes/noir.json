@@ -1,0 +1,115 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Noir",
+  "category": "surreal",
+  "description": "Black and white, rain on the glass and a narrator who has seen too much. Somebody is following the ball home.",
+  "tags": [
+    "cinematic",
+    "rain",
+    "mystery",
+    "story"
+  ],
+  "seed": 136,
+  "duration": {
+    "endOn": "allEscaped",
+    "tail": 3
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 5,
+    "rush": [
+      {
+        "do": "shrinkGap",
+        "amount": -3
+      }
+    ]
+  },
+  "world": {
+    "gravity": 300
+  },
+  "entities": [
+    {
+      "type": "nested",
+      "count": 4,
+      "inner": 170,
+      "outer": 450,
+      "spin": 1.2,
+      "spinFalloff": 0.82,
+      "gapWidth": 44,
+      "gapShrink": 3,
+      "gapOffset": 130,
+      "colors": [
+        "#f2f2f2",
+        "#bdbdbd",
+        "#8a8a8a",
+        "#5e5e5e"
+      ]
+    },
+    {
+      "type": "stalker",
+      "mode": "chase",
+      "x": 1000,
+      "y": 1500,
+      "speed": 25,
+      "accel": 3,
+      "start": 4,
+      "radius": 26,
+      "deadly": false,
+      "eyes": "#ffffff"
+    },
+    {
+      "type": "ball",
+      "radius": 15,
+      "speed": 780,
+      "color": "#ffffff"
+    }
+  ],
+  "style": {
+    "theme": "noir",
+    "background": "#000000",
+    "backdrop": "rain",
+    "backdropColor": "#bdbdbd",
+    "trail": 0.7,
+    "trailStyle": "comet",
+    "darkness": 0.6,
+    "light": 320,
+    "grain": true,
+    "vignette": true
+  },
+  "audio": {
+    "melody": "midi:moonlight-sonata",
+    "instrument": "piano",
+    "transpose": -2,
+    "volume": 0.5,
+    "reverb": 0.5,
+    "drone": "rain",
+    "droneVolume": 0.55,
+    "escapeStyle": "tape"
+  },
+  "overlay": {
+    "title": "It was raining that night.",
+    "titleSize": 64,
+    "font": "serif",
+    "counter": "ringsLeft",
+    "counterSize": 46,
+    "captions": [
+      {
+        "at": 1,
+        "text": "The city never sleeps. Neither do I."
+      },
+      {
+        "at": 9,
+        "text": "Nobody saw the ball leave."
+      },
+      {
+        "at": 17,
+        "text": "Nobody but me."
+      },
+      {
+        "at": 24,
+        "text": "And whoever was behind it."
+      }
+    ],
+    "endCard": "Case closed."
+  }
+}

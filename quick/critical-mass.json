@@ -1,0 +1,67 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Bigger core",
+      "emoji": "☢️",
+      "kind": "twist",
+      "note": "A hundred sleeping atoms.",
+      "seed": 2,
+      "patch": {
+        "overlay": {
+          "title": "Critical mass: 100 atoms"
+        }
+      },
+      "set": {
+        "entities.2.count": 100,
+        "entities.2.radius": 13
+      }
+    },
+    {
+      "name": "Meltdown",
+      "emoji": "🔥",
+      "kind": "look",
+      "note": "Molten colors.",
+      "seed": 3,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "lava"
+        }
+      ]
+    },
+    {
+      "name": "Glitch",
+      "emoji": "📺",
+      "kind": "vibe",
+      "note": "The frame tears into color-split slices on every big moment.",
+      "seed": 4,
+      "modifiers": [
+        "glitch"
+      ]
+    },
+    {
+      "name": "ASMR",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft, close taps in a small room, no big hits, long silky trails.",
+      "seed": 5,
+      "modifiers": [
+        "asmr"
+      ]
+    },
+    {
+      "name": "Double time",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everything moves a fifth faster: a tighter, punchier cut.",
+      "seed": 6,
+      "patch": {
+        "world": {
+          "speedScale": 1.2,
+          "spinScale": 1.2
+        }
+      }
+    }
+  ]
+}

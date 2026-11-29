@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Are you sleeping?",
   "category": "music",
+  "description": "Frère Jacques on a music box, every bounce on the beat, in the dark with something waking up.",
   "seed": 465,
   "duration": {
     "endOn": "allEscaped",

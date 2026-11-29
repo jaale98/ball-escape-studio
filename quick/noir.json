@@ -1,0 +1,63 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Out with a second left.",
+      "seed": 530,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "It’s closing in",
+      "emoji": "🕵️",
+      "kind": "twist",
+      "note": "Whoever is following can catch the ball.",
+      "seed": 314,
+      "patch": {
+        "overlay": {
+          "title": "Don’t look back."
+        }
+      },
+      "set": {
+        "entities.1.deadly": true,
+        "entities.1.accel": 6
+      }
+    },
+    {
+      "name": "Red noir",
+      "emoji": "🌹",
+      "kind": "look",
+      "note": "Black, white and red.",
+      "seed": 537,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "blood"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A camcorder tape at 3 a.m.: scanlines, hum, a PLAY stamp and glitches.",
+      "seed": 224,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "📻",
+      "kind": "vibe",
+      "note": "Soft flat piano, record crackle, dusky colors and grain.",
+      "seed": 284,
+      "modifiers": [
+        "lofi"
+      ]
+    }
+  ]
+}

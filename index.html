@@ -31,8 +31,16 @@
       </header>
 
       <div class="scene-bar">
-        <select id="scene" aria-label="Scene"></select>
-        <button id="browse" title="Browse, create and manage scenes (B)">Browse</button>
+        <button id="scene-current" class="scene-current" aria-label="Current scene: browse scenes (B)">
+          <img id="sc-thumb" alt="" />
+          <span class="sc-text"><b id="sc-title"></b><span id="sc-meta"></span></span>
+          <span id="sc-star" class="sc-star" hidden>★</span>
+        </button>
+        <div class="scene-step">
+          <button id="scene-prev" title="Previous scene ([)" aria-label="Previous scene">‹</button>
+          <span id="scene-pos" class="muted"></span>
+          <button id="scene-next" title="Next scene (])" aria-label="Next scene">›</button>
+        </div>
       </div>
 
       <div id="dirty-bar" class="dirty-bar" hidden>
@@ -322,21 +330,27 @@
         </div>
       </section>
 
-      <section id="gallery" class="overlay" hidden aria-label="Scenes">
-        <header class="director-bar">
-          <h2>Scenes</h2>
-          <input id="g-search" type="text" placeholder="Search scenes…" />
+      <section id="gallery" class="overlay browser" hidden aria-label="Scenes">
+        <header class="b-head">
+          <input id="g-search" type="search" placeholder="Search scenes, vibes, songs, modifiers…   ↑↓ pick · ↵ open · esc close" autocomplete="off" spellcheck="false" />
+          <label class="b-sort"><span class="muted">Sort</span>
+            <select id="g-sort"><option value="family">Family</option><option value="newest">Newest</option><option value="az">A–Z</option><option value="length">Length</option></select>
+          </label>
+          <div id="g-view" class="seg" role="group" aria-label="View"><button data-view="grid" title="Cards">▦</button><button data-view="list" title="List">☰</button></div>
+          <button id="g-random" title="Open a random scene from this list">🎲 Surprise me</button>
           <button id="g-close">Close</button>
         </header>
-        <p class="muted">Click a scene to open it. <b>New from this</b> makes a scene that builds on it; <b>Duplicate</b> makes an independent copy.</p>
-        <div id="g-groups"></div>
+        <div class="b-body">
+          <nav id="g-rail" class="b-rail" aria-label="Filters"></nav>
+          <div id="g-groups" class="b-results"></div>
+        </div>
       </section>
 
       <section id="welcome" class="overlay welcome" hidden aria-label="Welcome">
         <div class="welcome-card">
           <h2>Make a satisfying physics short</h2>
           <ol>
-            <li><b>Pick a format.</b> Browse 69 scenes by family: escapes, destruction, battles, teams, black holes and portals, surreal and horror, chaos pendulums, picture reveals, music… (B)</li>
+            <li><b>Pick a format.</b> Browse 126 scenes: escapes, destruction, battles, teams, black holes and portals, surreal and horror, chaos pendulums, picture reveals, music, and formats inspired by movies, games and the internet. Search, star favorites, hover to watch. (B or ⌘K)</li>
             <li><b>Watch it.</b> Space plays and pauses; the timeline jumps to the climax. Turn sound on: bounces play music.</li>
             <li><b>Change it.</b> Try a <b>quick setting</b> on the Tune tab (keys 1–9: ready-made variations with runs the Director picked), ask Claude in plain words, restyle it in Look, pick a song in Music, or press <b>Make it weird</b>.</li>
             <li><b>Make it great.</b> The Director tries hundreds of runs and finds the most dramatic one.</li>
@@ -360,7 +374,8 @@
             <dt>M</dt><dd>Sound on / off</dd>
             <dt>R</dt><dd>New random seed</dd>
             <dt>1–9 / 0</dt><dd>Pick a quick setting / back to the original</dd>
-            <dt>B</dt><dd>Browse scenes</dd>
+            <dt>B / ⌘K / /</dt><dd>Browse scenes (type to search, ↑↓ ↵)</dd>
+            <dt>[ / ]</dt><dd>Previous / next scene in the browser's list</dd>
             <dt>D</dt><dd>Director</dd>
             <dt>E</dt><dd>Export MP4</dd>
             <dt>⌘S</dt><dd>Save changes to the scene file</dd>

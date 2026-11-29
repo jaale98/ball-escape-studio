@@ -1,0 +1,110 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Everything is fine",
+  "category": "forces",
+  "description": "Twenty-four smiling balls orbit a black hole that keeps getting hungrier. The captions insist everything is fine.",
+  "tags": [
+    "meme",
+    "black hole",
+    "emoji",
+    "dark humor"
+  ],
+  "seed": 56,
+  "modifiers": [
+    {
+      "use": "black-hole",
+      "strength": 900,
+      "swallow": 36,
+      "grow": 1.1
+    }
+  ],
+  "duration": {
+    "max": 60,
+    "endOn": "lastStanding",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 5,
+    "rush": [
+      {
+        "do": "speedUp",
+        "factor": 1.06,
+        "max": 3200
+      }
+    ]
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 470,
+      "thickness": 12,
+      "spin": 0,
+      "gaps": [],
+      "color": "#ff9500"
+    },
+    {
+      "type": "ball",
+      "count": 24,
+      "radius": 17,
+      "speed": 600,
+      "spread": 330,
+      "arrange": "grid",
+      "emoji": "🙂",
+      "color": "#ffd23f"
+    }
+  ],
+  "style": {
+    "background": "#1a0703",
+    "backdrop": "embers",
+    "ringColor": "#ff9500",
+    "trail": 0.6,
+    "trailStyle": "comet",
+    "glow": true
+  },
+  "camera": {
+    "slowmo": 1.5,
+    "shake": 0.5
+  },
+  "audio": {
+    "instrument": "kalimba",
+    "volume": 0.45,
+    "pitchBy": "speed",
+    "climax": "gong"
+  },
+  "overlay": {
+    "title": "everything is fine.",
+    "titleSize": 72,
+    "font": "rounded",
+    "counter": "balls",
+    "counterY": 1515,
+    "timer": false,
+    "winner": true,
+    "resultPosition": "title",
+    "captions": [
+      {
+        "at": 3,
+        "text": "everything is fine."
+      },
+      {
+        "at": 10,
+        "text": "still fine."
+      },
+      {
+        "at": 16,
+        "text": "totally under control."
+      },
+      {
+        "at": 22,
+        "text": "this is fine actually."
+      },
+      {
+        "at": 27,
+        "text": "ok maybe not fine."
+      }
+    ]
+  }
+}

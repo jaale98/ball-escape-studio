@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Plinko",
+  "description": "Balls rain through pegs into counted bins.",
   "seed": 8,
   "duration": {
     "max": 28,

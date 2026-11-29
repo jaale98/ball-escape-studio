@@ -386,6 +386,7 @@ export const StalkerSchema = z
     target: z.number().int().min(0).default(0).describe('shadow: which starting ball it follows (0 = the first).'),
     deadly: z.boolean().default(true).describe('Touching it eliminates the ball. Off: it only haunts (the "caught" moment still plays).'),
     blink: z.boolean().default(false).describe('chase: it only moves while the lights are out (the flicker schedule; give the scene style.flicker so you see it). Every time they come back on, it is closer.'),
+    listen: z.number().min(0).max(5).default(0).describe('chase: it hunts by sound. It only moves for this many seconds after a ball hits a wall (0 = always moves). Quiet stretches are safe; every bounce gives the ball away.'),
     count: z.number().int().min(1).max(64).default(1).describe('chase: this many, spaced evenly on a circle of radius `circle` around (x, y) (a ring of watchers). shadow: this many, each `delay` further behind (a line of them).'),
     circle: z.number().nonnegative().default(0).describe('chase with count > 1: radius of the circle they start on (px).'),
     emoji: z.string().optional().describe('Draw it as this emoji instead of a shadow with eyes (a mimic): red eyes show on it only when it gets close.'),
@@ -416,7 +417,9 @@ export const SceneSchema = z
   .object({
     version: z.literal(1).default(1),
     title: z.string().default('Untitled'),
-    category: z.enum(['escape', 'destruction', 'teams', 'battle', 'forces', 'surreal', 'chaos', 'satisfying', 'music']).optional().describe('Gallery family.'),
+    category: z.enum(['escape', 'destruction', 'teams', 'battle', 'forces', 'surreal', 'horror', 'chaos', 'satisfying', 'music']).optional().describe('Gallery family.'),
+    description: z.string().max(200).optional().describe('One line for the scene browser: what happens and why it is watchable. Not inherited by scenes that extend this one.'),
+    tags: z.array(z.string().max(30)).max(12).optional().describe('Vibe words for the scene browser’s search and filters ("cozy", "liminal", "anime", "sports").'),
     teams: z
       .array(
         z
@@ -514,7 +517,11 @@ export const SceneSchema = z
         colorMode: z.enum(['fixed', 'bounce', 'rainbow', 'speed']).default('fixed').describe('bounce: new color every bounce; rainbow: hue drifts; speed: blue when slow, white-hot when fast.'),
         lines: z.enum(['none', 'center', 'web', 'star', 'tether']).default('none').describe('String art: center = each bounce point to the ring center; web = to the previous bounce point; star = to the bounce 5 back; tether = a live line from ball to center.'),
         lineAlpha: z.number().min(0).max(1).default(0.35),
-        backdrop: z.enum(['none', 'stars', 'grid', 'gradient', 'ripples']).default('none'),
+        backdrop: z
+          .enum(['none', 'stars', 'grid', 'gradient', 'ripples', 'rain', 'snow', 'embers', 'sun', 'matrix', 'bokeh'])
+          .default('none')
+          .describe('Behind the playfield: rain (slanted streaks), snow (drifting flakes; pink makes petals), embers (rising sparks), sun (a striped synthwave sun on a horizon), matrix (falling code), bokeh (soft out-of-focus lights).'),
+        backdropColor: z.string().optional().describe('Color for rain, snow, embers, matrix and bokeh. Default: one that suits each.'),
         vignette: z.boolean().default(false),
         grain: z.boolean().default(false),
         scanlines: z.boolean().default(false),
@@ -525,6 +532,7 @@ export const SceneSchema = z
         darkness: z.number().min(0).max(1).default(0).describe('Lights out: the frame goes dark except a pool of light around each ball (1 = pitch black outside it). Stalker eyes still glow.'),
         light: z.number().positive().default(190).describe('darkness: radius of the light around each ball (px).'),
         lightEnd: z.number().positive().optional().describe('darkness: the light shrinks (or grows) to this radius by the time the clock hits zero (or duration.max). The light is dying.'),
+        catchFlash: z.boolean().default(true).describe('A red flash, a shake and a forced subliminal frame when a stalker catches a ball. Off: just a small splash (animals, games).'),
         flicker: z.boolean().default(false).describe('Failing fluorescent tube: the light stutters, and now and then cuts out for a moment.'),
         subliminal: z.array(z.string().max(40)).max(12).optional().describe('Words flashed for a single frame now and then (and on big moments), easy to miss.'),
         droste: z.number().int().min(0).max(6).default(0).describe('The frame repeats inside itself this many times, shrinking toward the middle (the room repeats).'),
@@ -578,9 +586,9 @@ export const SceneSchema = z
           .describe('A sound on a streak of escapes (burstAt or more within 0.4 s): dive = a falling, endless-seeming swoop and sub; drop = a bass drop; choir = a dissonant choir swell; rewind = a tape being sucked backwards.'),
         burstAt: z.number().int().min(2).max(100).default(6).describe('Escapes within 0.4 s that count as a streak (burst sound, shake, glitch, streak counter).'),
         drone: z
-          .enum(['none', 'shepard', 'hum', 'choir', 'heartbeat'])
+          .enum(['none', 'shepard', 'hum', 'choir', 'heartbeat', 'organ', 'rain', 'wind', 'vinyl'])
           .default('none')
-          .describe('A bed under everything. shepard: a tone that seems to fall forever; hum: mains hum and tape hiss (analog horror); choir: a low, slowly shifting vowel cluster; heartbeat: a heartbeat that races as a stalker closes in (or as the clock runs down). It swells as the clock runs down.'),
+          .describe('A bed under everything. shepard: a tone that seems to fall forever; hum: mains hum and tape hiss (analog horror); choir: a low, slowly shifting vowel cluster; heartbeat: a heartbeat that races as a stalker closes in (or as the clock runs down); organ: a slow pipe-organ progression (space, awe); rain: steady rain on a window; wind: a cold, gusting wind; vinyl: record crackle and a warm hiss (lo-fi). It swells as the clock runs down.'),
         droneVolume: z.number().min(0).max(1).default(0.5),
         reverb: z.number().min(0).max(1).default(0).describe('Room: 0 = dry, 1 = a huge, washed-out hall (slowed + reverb, dreamcore).'),
         hitSound: z.boolean().default(true).describe('Click when balls hit each other.'),
@@ -611,6 +619,21 @@ export const SceneSchema = z
         vhs: z.boolean().default(false).describe('A camcorder stamp: PLAY ▶ and a running tape timestamp in the corners (analog horror).'),
         clockLies: z.boolean().default(false).describe('The countdown sometimes shows the wrong number for a split second (it skips back, or flashes 0:00).'),
         endCard: z.string().optional().describe('Text shown over the tail after the climax ("Follow for part 2").'),
+        captions: z
+          .array(
+            z
+              .object({
+                at: z.number().nonnegative().describe('Run time (seconds) it appears.'),
+                text: z.string().max(90),
+                for: z.number().positive().optional().describe('Seconds on screen. Default: until the next caption, at most 4 s.'),
+              })
+              .strict(),
+          )
+          .max(40)
+          .optional()
+          .describe('Timed lines, typed out like subtitles or a narrator (“Day 1.”, “Day 400.”, “POV: you’re the last ball”). They run on world time, so the export matches the preview.'),
+        captionY: z.number().min(300).max(1700).optional().describe('Where captions sit (baseline). Default: just above the counter.'),
+        captionSize: z.number().min(20).max(100).default(44),
         reveal: z.string().optional().describe('A message revealed one word (or letter) per bounce.'),
         revealBy: z.enum(['words', 'letters']).default('words'),
         progress: z.enum(['none', 'bar', 'ring']).default('none').describe('Time left, as a bar under the title or a ring around the counter.'),

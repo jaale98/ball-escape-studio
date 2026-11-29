@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "The last present makes it just before morning.",
+      "seed": 342,
+      "story": "last-second",
+      "target": 39.75
+    },
+    {
+      "name": "Eight gifts",
+      "emoji": "🎁",
+      "kind": "twist",
+      "note": "Eight presents instead of five.",
+      "seed": 404,
+      "patch": {
+        "overlay": {
+          "title": "Eight gifts, one night."
+        }
+      },
+      "set": {
+        "entities.1.count": 8
+      }
+    },
+    {
+      "name": "Frozen",
+      "emoji": "❄️",
+      "kind": "look",
+      "note": "Icy blue rings and glass presents.",
+      "seed": 316,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "ice"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "📻",
+      "kind": "vibe",
+      "note": "Soft flat piano, record crackle, dusky colors and grain.",
+      "seed": 326,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Music box",
+      "emoji": "🎐",
+      "kind": "vibe",
+      "note": "A worn-out music box in a big, glassy room.",
+      "seed": 448,
+      "modifiers": [
+        "music-box"
+      ]
+    }
+  ]
+}

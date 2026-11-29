@@ -1,0 +1,68 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Stained glass",
+      "emoji": "🌈",
+      "kind": "twist",
+      "note": "Every thread a new color.",
+      "seed": 2,
+      "patch": {
+        "style": {
+          "colorMode": "rainbow"
+        },
+        "overlay": {
+          "title": "Stained glass"
+        }
+      }
+    },
+    {
+      "name": "Ice cathedral",
+      "emoji": "❄️",
+      "kind": "look",
+      "note": "Pale blue glass.",
+      "seed": 3,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "ice"
+        }
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed and reverbed: pastel haze, long trails, a huge washed-out room.",
+      "seed": 4,
+      "modifiers": [
+        "dreamcore"
+      ]
+    },
+    {
+      "name": "Canon",
+      "emoji": "🎻",
+      "kind": "sound",
+      "note": "Canon in D on bells.",
+      "seed": 5,
+      "patch": {
+        "audio": {
+          "melody": "midi:canon-in-d"
+        }
+      }
+    },
+    {
+      "name": "Moonlight",
+      "emoji": "🌙",
+      "kind": "sound",
+      "note": "The Moonlight Sonata on piano.",
+      "seed": 6,
+      "patch": {
+        "audio": {
+          "melody": "midi:moonlight-sonata",
+          "instrument": "piano"
+        }
+      }
+    }
+  ]
+}

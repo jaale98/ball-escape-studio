@@ -1,0 +1,63 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Out with a split second left.",
+      "seed": 203,
+      "story": "last-second",
+      "target": 19.75
+    },
+    {
+      "name": "It’s faster",
+      "emoji": "🐂",
+      "kind": "twist",
+      "note": "The minotaur closes in faster.",
+      "seed": 300,
+      "patch": {
+        "overlay": {
+          "title": "It’s faster in the dark."
+        }
+      },
+      "set": {
+        "entities.30.accel": 6
+      }
+    },
+    {
+      "name": "Golden maze",
+      "emoji": "🏛️",
+      "kind": "look",
+      "note": "A gold and marble labyrinth.",
+      "seed": 560,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "gold"
+        }
+      ]
+    },
+    {
+      "name": "Lights out",
+      "emoji": "🔦",
+      "kind": "vibe",
+      "note": "Pitch black but a pool of light, a failing tube and a racing heartbeat.",
+      "seed": 485,
+      "modifiers": [
+        "lights-out",
+        "heartbeat"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A camcorder tape at 3 a.m.: scanlines, hum, a PLAY stamp and glitches.",
+      "seed": 63,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

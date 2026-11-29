@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Pong wars",
   "category": "teams",
+  "description": "Day and Night trade territory for 24 seconds.",
   "seed": 2,
   "duration": {
     "max": 26,

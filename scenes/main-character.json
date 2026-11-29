@@ -1,0 +1,109 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Main character",
+  "category": "battle",
+  "description": "Twenty grey NPCs and one gold ball that gets faster with every hit it lands. Guess who wins.",
+  "tags": [
+    "meme",
+    "pov",
+    "underdog"
+  ],
+  "seed": 240,
+  "duration": {
+    "max": 60,
+    "endOn": "lastStanding",
+    "tail": 2.2
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 6,
+    "rush": [
+      {
+        "do": "speedUp",
+        "factor": 1.06,
+        "max": 3200
+      }
+    ]
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 470,
+      "thickness": 12,
+      "spin": 0,
+      "gaps": [],
+      "color": "#9aa0ac"
+    },
+    {
+      "type": "ball",
+      "radius": 26,
+      "speed": 650,
+      "hp": 14,
+      "labels": [
+        "you"
+      ],
+      "color": "#ffd23f",
+      "x": 540,
+      "y": 960,
+      "weapon": {
+        "kind": "unarmed",
+        "length": 1,
+        "spin": 0
+      }
+    },
+    {
+      "type": "ball",
+      "count": 20,
+      "radius": 18,
+      "speed": 420,
+      "hp": 3,
+      "spread": 360,
+      "arrange": "grid",
+      "labels": [
+        "NPC"
+      ],
+      "color": "#7d828c"
+    }
+  ],
+  "rules": [
+    {
+      "on": "hit",
+      "do": [
+        {
+          "do": "damage",
+          "amount": 1,
+          "when": "defending"
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background": "#15161a",
+    "ringColor": "#9aa0ac",
+    "trail": 0.3,
+    "glow": true
+  },
+  "camera": {
+    "shake": 0.5,
+    "slowmo": 1.6
+  },
+  "audio": {
+    "instrument": "synth",
+    "volume": 0.45,
+    "climax": "drop"
+  },
+  "overlay": {
+    "title": "POV: you’re the main character",
+    "titleSize": 58,
+    "winner": true,
+    "timer": false,
+    "counter": "balls",
+    "counterY": 1515,
+    "resultPosition": "title",
+    "labelSize": 18,
+    "endCard": "main character energy ✨"
+  }
+}

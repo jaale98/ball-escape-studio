@@ -1,0 +1,190 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Kaiju",
+  "category": "destruction",
+  "description": "A giant lizard bounces into a sleeping city and flattens it block by block before dawn.",
+  "tags": [
+    "monster",
+    "city",
+    "cinematic",
+    "emoji"
+  ],
+  "seed": 21,
+  "duration": {
+    "max": 50,
+    "endOn": "cleared",
+    "tail": 3
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 6,
+    "rush": [
+      {
+        "do": "speedUp",
+        "factor": 1.06,
+        "max": 3200
+      }
+    ],
+    "timeUpText": "DAWN"
+  },
+  "world": {
+    "gravity": 900,
+    "speedScale": 1.078,
+    "spinScale": 1.014
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 460,
+      "x2": 1000,
+      "y2": 460,
+      "thickness": 14,
+      "color": "#4a4f6e"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 1450,
+      "x2": 1000,
+      "y2": 1450,
+      "thickness": 14,
+      "color": "#4a4f6e"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 460,
+      "x2": 80,
+      "y2": 1450,
+      "thickness": 14,
+      "color": "#4a4f6e"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 460,
+      "x2": 1000,
+      "y2": 1450,
+      "thickness": 14,
+      "color": "#4a4f6e"
+    },
+    {
+      "type": "brick",
+      "x": 160.0,
+      "y": 1340.0,
+      "width": 94,
+      "height": 200,
+      "hp": 2,
+      "color": "#3a3f5c"
+    },
+    {
+      "type": "brick",
+      "x": 265.0,
+      "y": 1250.0,
+      "width": 104,
+      "height": 380,
+      "hp": 3,
+      "color": "#4a4f6e"
+    },
+    {
+      "type": "brick",
+      "x": 360.0,
+      "y": 1360.0,
+      "width": 74,
+      "height": 160,
+      "hp": 2,
+      "color": "#2e3350"
+    },
+    {
+      "type": "brick",
+      "x": 440.0,
+      "y": 1320.0,
+      "width": 74,
+      "height": 240,
+      "hp": 2,
+      "color": "#575c7a"
+    },
+    {
+      "type": "brick",
+      "x": 520.0,
+      "y": 1280.0,
+      "width": 74,
+      "height": 320,
+      "hp": 3,
+      "color": "#3a3f5c"
+    },
+    {
+      "type": "brick",
+      "x": 605.0,
+      "y": 1360.0,
+      "width": 84,
+      "height": 160,
+      "hp": 2,
+      "color": "#4a4f6e"
+    },
+    {
+      "type": "brick",
+      "x": 690.0,
+      "y": 1300.0,
+      "width": 74,
+      "height": 280,
+      "hp": 2,
+      "color": "#2e3350"
+    },
+    {
+      "type": "brick",
+      "x": 785.0,
+      "y": 1360.0,
+      "width": 104,
+      "height": 160,
+      "hp": 2,
+      "color": "#575c7a"
+    },
+    {
+      "type": "brick",
+      "x": 885.0,
+      "y": 1360.0,
+      "width": 84,
+      "height": 160,
+      "hp": 2,
+      "color": "#3a3f5c"
+    },
+    {
+      "type": "ball",
+      "x": 540,
+      "y": 650,
+      "radius": 64,
+      "speed": 1300,
+      "color": "#2d6a4f",
+      "emoji": "🦖"
+    }
+  ],
+  "style": {
+    "background": "#0b0d1a",
+    "backdrop": "bokeh",
+    "backdropColor": "#ffd166",
+    "trail": 0.3,
+    "glow": false
+  },
+  "camera": {
+    "shake": 1.6,
+    "slowmo": 1.4
+  },
+  "audio": {
+    "instrument": "synth",
+    "transpose": -12,
+    "volume": 0.5,
+    "climax": "gong",
+    "eventSounds": true
+  },
+  "overlay": {
+    "title": "It’s coming for the city.",
+    "titleSize": 66,
+    "font": "condensed",
+    "counter": "bricks",
+    "counterY": 1515,
+    "timer": false,
+    "endCard": "Nobody saw it coming. 🦖"
+  }
+}

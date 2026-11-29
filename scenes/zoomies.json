@@ -1,0 +1,107 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "3 a.m. zoomies",
+  "category": "chaos",
+  "description": "Six cats in a dark room get faster with every wall they bounce off until every one of them is out the door.",
+  "tags": [
+    "cats",
+    "cute",
+    "animals",
+    "emoji",
+    "meow"
+  ],
+  "seed": 26,
+  "duration": {
+    "max": 60,
+    "endOn": "allEscaped",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 5,
+    "rush": [
+      {
+        "do": "speedUp",
+        "factor": 1.06,
+        "max": 3200
+      }
+    ]
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "polygon",
+      "sides": 4,
+      "angle": 45,
+      "radius": 560,
+      "thickness": 14,
+      "spin": 0,
+      "open": [
+        1
+      ],
+      "gap": 170,
+      "color": "#c9b8e8"
+    },
+    {
+      "type": "ball",
+      "count": 6,
+      "radius": 24,
+      "speed": 520,
+      "spread": 200,
+      "emojis": [
+        "🐈",
+        "🐈‍⬛",
+        "🐱",
+        "😼",
+        "🐈",
+        "😹"
+      ],
+      "colors": [
+        "#ffb3c6",
+        "#3a3a3a",
+        "#ffd6a5",
+        "#e5e5e5",
+        "#ffc09f",
+        "#ffe066"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "on": "bounce",
+      "do": [
+        {
+          "do": "speedUp",
+          "factor": 1.04,
+          "max": 2400
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background": "#14101c",
+    "ringColor": "#c9b8e8",
+    "trail": 0.5,
+    "trailStyle": "comet",
+    "darkness": 0.82,
+    "light": 240
+  },
+  "camera": {
+    "shake": 0.5
+  },
+  "audio": {
+    "instrument": "meow",
+    "volume": 0.5,
+    "bounceSpacing": 0.08
+  },
+  "overlay": {
+    "title": "3 a.m. zoomies",
+    "titleSize": 80,
+    "font": "rounded",
+    "counter": "escaped",
+    "counterSize": 46,
+    "endCard": "and now they sleep 😴"
+  }
+}

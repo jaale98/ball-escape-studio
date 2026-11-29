@@ -1,0 +1,77 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "The last cat bolts out right before zero.",
+      "seed": 170,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "Dog zoomies",
+      "emoji": "🐕",
+      "kind": "twist",
+      "note": "Six dogs instead of six cats.",
+      "seed": 48,
+      "patch": {
+        "audio": {
+          "instrument": "pop"
+        },
+        "overlay": {
+          "title": "dog zoomies at 3 a.m."
+        }
+      },
+      "set": {
+        "entities.1.emojis": [
+          "🐕",
+          "🐶",
+          "🦮",
+          "🐩",
+          "🐕‍🦺",
+          "🐶"
+        ]
+      }
+    },
+    {
+      "name": "Pastel",
+      "emoji": "🧸",
+      "kind": "look",
+      "note": "Lights on, pastel room.",
+      "seed": 58,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "pastel"
+        }
+      ],
+      "patch": {
+        "style": {
+          "darkness": 0
+        }
+      }
+    },
+    {
+      "name": "ASMR",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft, close taps in a small room, no big hits, long silky trails.",
+      "seed": 81,
+      "modifiers": [
+        "asmr"
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "📻",
+      "kind": "vibe",
+      "note": "Soft flat piano, record crackle, dusky colors and grain.",
+      "seed": 92,
+      "modifiers": [
+        "lofi"
+      ]
+    }
+  ]
+}

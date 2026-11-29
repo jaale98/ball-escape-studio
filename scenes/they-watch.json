@@ -1,7 +1,8 @@
 {
   "$schema": "../scene.schema.json",
   "title": "They watch",
-  "category": "surreal",
+  "category": "horror",
+  "description": "Fifteen pairs of eyes circle the rings. Only one of them is real, and it gets within 2 px.",
   "seed": 303,
   "duration": {
     "endOn": "allEscaped",

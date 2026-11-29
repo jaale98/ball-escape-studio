@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "The last one is swallowed (or not) right at zero.",
+      "seed": 251,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "It’s worse",
+      "emoji": "🔥",
+      "kind": "twist",
+      "note": "The black hole gets hungrier faster.",
+      "seed": 62,
+      "patch": {
+        "overlay": {
+          "title": "everything is (not) fine."
+        }
+      },
+      "set": {
+        "modifiers.0.grow": 1.13
+      }
+    },
+    {
+      "name": "Toxic",
+      "emoji": "☢️",
+      "kind": "look",
+      "note": "Radioactive green.",
+      "seed": 93,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "toxic"
+        }
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed and reverbed: pastel haze, long trails, a huge washed-out room.",
+      "seed": 130,
+      "modifiers": [
+        "dreamcore"
+      ]
+    },
+    {
+      "name": "Glitch",
+      "emoji": "📺",
+      "kind": "vibe",
+      "note": "The frame tears into color-split slices on every big moment.",
+      "seed": 148,
+      "modifiers": [
+        "glitch"
+      ]
+    }
+  ]
+}

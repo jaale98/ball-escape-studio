@@ -1,7 +1,8 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Hide and seek",
-  "category": "battle",
+  "category": "horror",
+  "description": "Five kids hide among pegs in the dark; it moves only when the lights go out.",
   "seed": 418,
   "duration": {
     "endOn": "lastStanding",

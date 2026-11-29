@@ -1,0 +1,85 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Eruption",
+  "category": "satisfying",
+  "description": "Hundreds of drops of lava blast out of a vent and rain back down, filling the crater with a glowing pile.",
+  "tags": [
+    "nature",
+    "lava",
+    "pour",
+    "crowd"
+  ],
+  "seed": 1,
+  "duration": {
+    "max": 26,
+    "endOn": "never",
+    "tail": 0
+  },
+  "world": {
+    "gravity": 1200,
+    "keepEnergy": false,
+    "restitution": 0.35,
+    "friction": 0.1,
+    "damping": 0.4,
+    "maxBalls": 520
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 480,
+      "thickness": 40,
+      "spin": 0,
+      "gaps": [],
+      "color": "#ff5a1f"
+    },
+    {
+      "type": "emitter",
+      "x": 540,
+      "y": 1380,
+      "rate": 24,
+      "count": 480,
+      "speed": 1750,
+      "direction": -90,
+      "cone": 22,
+      "jitter": 8,
+      "radius": 11,
+      "radiusJitter": 2,
+      "colors": [
+        "#fff1a8",
+        "#ffcc00",
+        "#ff9500",
+        "#ff5a1f",
+        "#ff2e00"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#120402",
+    "backdrop": "embers",
+    "ringColor": "#ff5a1f",
+    "trail": 0.4,
+    "trailStyle": "comet",
+    "glow": true,
+    "bloom": true
+  },
+  "camera": {
+    "shake": 0.4
+  },
+  "audio": {
+    "instrument": "marimba",
+    "pitchBy": "height",
+    "volume": 0.38,
+    "bounceSpacing": 0.05,
+    "drone": "wind",
+    "droneVolume": 0.4,
+    "hitSound": false
+  },
+  "overlay": {
+    "title": "Eruption",
+    "titleSize": 96,
+    "font": "condensed",
+    "textColor": "#ffd2a6",
+    "counter": "none",
+    "timer": false
+  }
+}

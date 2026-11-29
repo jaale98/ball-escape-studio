@@ -1,0 +1,110 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Undocking",
+  "category": "escape",
+  "description": "Two station rings spin far too fast under a slow pipe organ. In the final seconds the spin finally slows, just enough.",
+  "tags": [
+    "space",
+    "cinematic",
+    "awe"
+  ],
+  "seed": 82,
+  "duration": {
+    "endOn": "allEscaped",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 6,
+    "rush": [
+      {
+        "do": "spinUp",
+        "factor": 0.82,
+        "max": 8
+      }
+    ]
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 290,
+      "thickness": 16,
+      "spin": 4.6,
+      "gaps": [
+        {
+          "at": 0,
+          "width": 36
+        }
+      ],
+      "color": "#e8eeff"
+    },
+    {
+      "type": "ring",
+      "radius": 450,
+      "thickness": 16,
+      "spin": -2.3,
+      "gaps": [
+        {
+          "at": 180,
+          "width": 26
+        }
+      ],
+      "color": "#9fb0d9"
+    },
+    {
+      "type": "ball",
+      "radius": 14,
+      "speed": 700,
+      "color": "#ffffff"
+    }
+  ],
+  "style": {
+    "background": "#02030a",
+    "backdrop": "stars",
+    "ringColor": "#e8eeff",
+    "ringStyle": "segments",
+    "trail": 0.86,
+    "trailStyle": "comet",
+    "glow": true,
+    "bloom": true,
+    "vignette": true
+  },
+  "camera": {
+    "slowmo": 1.6,
+    "shake": 0.3
+  },
+  "audio": {
+    "instrument": "bell",
+    "volume": 0.42,
+    "reverb": 0.6,
+    "drone": "organ",
+    "droneVolume": 0.75,
+    "climax": "swell",
+    "bounceSpacing": 0.08
+  },
+  "overlay": {
+    "title": "The station is spinning out of control.",
+    "titleSize": 58,
+    "font": "serif",
+    "counter": "ringsLeft",
+    "counterSize": 48,
+    "captions": [
+      {
+        "at": 1,
+        "text": "Spin: 44 rpm."
+      },
+      {
+        "at": 9,
+        "text": "Too fast to undock."
+      },
+      {
+        "at": 24.2,
+        "text": "It’s slowing. Now."
+      }
+    ],
+    "endCard": "Clear of the station."
+  }
+}

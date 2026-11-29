@@ -1,0 +1,111 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Hot potato",
+  "category": "battle",
+  "description": "Eight balls pass a bomb on every touch. Every four seconds it goes off, and whoever is holding it is out.",
+  "tags": [
+    "party game",
+    "emoji",
+    "script"
+  ],
+  "seed": 1,
+  "duration": {
+    "max": 60,
+    "endOn": "lastStanding",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 6
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 440,
+      "thickness": 12,
+      "spin": 0,
+      "gaps": [],
+      "color": "#ffb703"
+    },
+    {
+      "type": "ball",
+      "radius": 26,
+      "speed": 560,
+      "labels": [
+        "Ada"
+      ],
+      "color": "#ff4d6d",
+      "emoji": "💣",
+      "x": 540,
+      "y": 960
+    },
+    {
+      "type": "ball",
+      "count": 7,
+      "radius": 26,
+      "speed": 560,
+      "spread": 300,
+      "arrange": "grid",
+      "labels": [
+        "Bo",
+        "Cy",
+        "Dee",
+        "Eli",
+        "Fin",
+        "Gus",
+        "Hal"
+      ],
+      "colors": [
+        "#4dd4ff",
+        "#ffd23f",
+        "#7cff6b",
+        "#c77dff",
+        "#ff9f1c",
+        "#80ffdb",
+        "#ff8fab"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "on": "hit",
+      "script": "const a = ctx.ball, b = ctx.other; if (!a || !b || (ctx.state.last ?? -1) > ctx.time - 0.35) return; if (a.emoji === '💣') { a.emoji = undefined; b.emoji = '💣'; } else if (b.emoji === '💣') { b.emoji = undefined; a.emoji = '💣'; } else return; ctx.state.last = ctx.time;"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 4,
+      "start": 4,
+      "script": "const alive = ctx.world.balls(); const h = alive.find((b) => b.emoji === '💣'); if (!h) return; ctx.world.kill(h); h.emoji = '💥'; const rest = ctx.world.balls(); if (rest.length > 1) rest[ctx.rng.int(rest.length)].emoji = '💣';"
+    }
+  ],
+  "style": {
+    "background": "#1d1a2b",
+    "ringColor": "#ffb703",
+    "trail": 0.25,
+    "glow": true
+  },
+  "camera": {
+    "shake": 1.0,
+    "slowmo": 1.4
+  },
+  "audio": {
+    "instrument": "pop",
+    "volume": 0.45,
+    "climax": "drop"
+  },
+  "overlay": {
+    "title": "Don’t be holding it at zero",
+    "titleSize": 62,
+    "font": "rounded",
+    "winner": true,
+    "timer": false,
+    "counter": "balls",
+    "counterY": 1515,
+    "resultPosition": "title",
+    "labelSize": 24
+  }
+}

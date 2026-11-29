@@ -1,0 +1,92 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "One hit",
+  "category": "horror",
+  "description": "One ball, a spinning blade and one narrow way out. Touch the blade and it is over. Heartbeat under everything.",
+  "tags": [
+    "games",
+    "tense",
+    "souls"
+  ],
+  "seed": 121,
+  "duration": {
+    "endOn": "firstEscape",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 25,
+    "final": 6,
+    "rush": [
+      {
+        "do": "shrinkGap",
+        "amount": -3
+      }
+    ]
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 450,
+      "thickness": 12,
+      "spin": 0.6,
+      "gaps": [
+        {
+          "at": 0,
+          "width": 16
+        }
+      ],
+      "color": "#b3001b"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 200,
+      "width": 14,
+      "spin": 1.6,
+      "deadly": true,
+      "color": "#ff1f3d"
+    },
+    {
+      "type": "ball",
+      "radius": 13,
+      "speed": 650,
+      "x": 400,
+      "y": 760,
+      "color": "#ffffff"
+    }
+  ],
+  "style": {
+    "background": "#080000",
+    "ringColor": "#b3001b",
+    "trail": 0.75,
+    "trailStyle": "comet",
+    "glow": true,
+    "vignette": true,
+    "grain": true
+  },
+  "camera": {
+    "shake": 0.8,
+    "slowmo": 1.5
+  },
+  "audio": {
+    "instrument": "glass",
+    "transpose": -7,
+    "volume": 0.45,
+    "drone": "heartbeat",
+    "droneVolume": 0.85,
+    "climax": "gong"
+  },
+  "overlay": {
+    "title": "One hit and it’s over.",
+    "titleSize": 68,
+    "font": "serif",
+    "textColor": "#ff4d5e",
+    "counter": "none",
+    "timer": false,
+    "endCard": "Victory achieved."
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Lighter boulder",
+      "emoji": "🪶",
+      "kind": "twist",
+      "note": "Less gravity: longer, floatier climbs.",
+      "seed": 544,
+      "patch": {
+        "world": {
+          "gravity": 220
+        },
+        "overlay": {
+          "captions": [
+            {
+              "at": 20,
+              "text": "Does it know?",
+              "for": 3
+            }
+          ],
+          "title": "Again. And again."
+        }
+      }
+    },
+    {
+      "name": "Golden boulder",
+      "emoji": "🏛️",
+      "kind": "look",
+      "note": "Marble and gold.",
+      "seed": 438,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "gold"
+        }
+      ],
+      "patch": {
+        "overlay": {
+          "captions": [
+            {
+              "at": 20,
+              "text": "Does it know?",
+              "for": 3
+            }
+          ],
+          "title": "Again. And again."
+        }
+      }
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A camcorder tape at 3 a.m.: scanlines, hum, a PLAY stamp and glitches.",
+      "seed": 430,
+      "modifiers": [
+        "vhs"
+      ],
+      "patch": {
+        "overlay": {
+          "captions": [
+            {
+              "at": 20,
+              "text": "Does it know?",
+              "for": 3
+            }
+          ],
+          "title": "Again. And again."
+        }
+      }
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed and reverbed: pastel haze, long trails, a huge washed-out room.",
+      "seed": 249,
+      "modifiers": [
+        "dreamcore"
+      ],
+      "patch": {
+        "overlay": {
+          "captions": [
+            {
+              "at": 20,
+              "text": "Does it know?",
+              "for": 3
+            }
+          ],
+          "title": "Again. And again."
+        }
+      }
+    },
+    {
+      "name": "Moonlight",
+      "emoji": "🌙",
+      "kind": "sound",
+      "note": "The Moonlight Sonata instead.",
+      "seed": 426,
+      "patch": {
+        "audio": {
+          "melody": "midi:moonlight-sonata"
+        },
+        "overlay": {
+          "captions": [
+            {
+              "at": 20,
+              "text": "Does it know?",
+              "for": 3
+            }
+          ],
+          "title": "Again. And again."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "It gets faster",
+  "category": "music",
+  "description": "Every bounce speeds the ball up, so In the Hall of the Mountain King accelerates on its own until the ball bursts out.",
+  "tags": [
+    "classical",
+    "accelerando",
+    "chaos"
+  ],
+  "seed": 261,
+  "duration": {
+    "endOn": "firstEscape",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 5,
+    "rush": [
+      {
+        "do": "shrinkGap",
+        "amount": -3
+      }
+    ]
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 440,
+      "thickness": 14,
+      "spin": 0.9,
+      "gaps": [
+        {
+          "at": 0,
+          "width": 15
+        }
+      ],
+      "color": "#e7d7ff"
+    },
+    {
+      "type": "ball",
+      "radius": 20,
+      "speed": 380,
+      "color": "#ff4d6d"
+    }
+  ],
+  "rules": [
+    {
+      "on": "bounce",
+      "do": [
+        {
+          "do": "speedUp",
+          "factor": 1.045,
+          "max": 4200
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background": "#140a1f",
+    "ringColor": "#e7d7ff",
+    "trail": 0.85,
+    "trailStyle": "ribbon",
+    "colorMode": "speed",
+    "glow": true,
+    "chromatic": true
+  },
+  "camera": {
+    "shake": 0.8,
+    "slowmo": 1.2
+  },
+  "audio": {
+    "melody": "midi:hall-of-the-mountain-king",
+    "instrument": "piano",
+    "volume": 0.55,
+    "climax": "gong"
+  },
+  "overlay": {
+    "title": "It only gets faster.",
+    "titleSize": 72,
+    "counter": "bounces",
+    "counterSize": 46,
+    "endCard": "In the Hall of the Mountain King"
+  }
+}

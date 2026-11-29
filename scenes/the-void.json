@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "The void",
   "category": "forces",
+  "description": "Nine named eyes around a black hole that keeps growing.",
   "seed": 119,
   "modifiers": [
     {

@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Survival",
   "category": "battle",
+  "description": "Dodge the spinning blade.",
   "seed": 30,
   "modifiers": [
     {

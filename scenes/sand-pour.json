@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Sand pour",
   "category": "satisfying",
+  "description": "Six batches of colored grains settle into layers.",
   "seed": 1,
   "duration": {
     "max": 25,

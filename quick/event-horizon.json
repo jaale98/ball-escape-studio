@@ -1,0 +1,65 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "The last ship holds on until the final second.",
+      "seed": 121,
+      "story": "last-second",
+      "target": 31.75
+    },
+    {
+      "name": "Hungrier",
+      "emoji": "🕳️",
+      "kind": "twist",
+      "note": "The black hole grows stronger faster.",
+      "seed": 49,
+      "patch": {
+        "overlay": {
+          "title": "It gets hungrier every year."
+        }
+      },
+      "set": {
+        "modifiers.0.grow": 1.08
+      }
+    },
+    {
+      "name": "Aurora",
+      "emoji": "🌌",
+      "kind": "look",
+      "note": "Green and violet ships under a glowing sky.",
+      "seed": 60,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "aurora"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A camcorder tape at 3 a.m.: scanlines, hum, a PLAY stamp and glitches.",
+      "seed": 63,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Moonlight",
+      "emoji": "🎹",
+      "kind": "sound",
+      "note": "The Moonlight Sonata on piano over the organ.",
+      "seed": 88,
+      "patch": {
+        "audio": {
+          "melody": "midi:moonlight-sonata",
+          "instrument": "piano"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "One more ring, with a split second left.",
+      "seed": 207,
+      "story": "last-second",
+      "target": 34.75
+    },
+    {
+      "name": "Faster spiral",
+      "emoji": "🌀",
+      "kind": "twist",
+      "note": "The rings turn faster.",
+      "seed": 23,
+      "patch": {
+        "world": {
+          "spinScale": 1.4
+        },
+        "overlay": {
+          "title": "just. one. more."
+        }
+      }
+    },
+    {
+      "name": "Vapor",
+      "emoji": "🌴",
+      "kind": "look",
+      "note": "Pink and teal rings.",
+      "seed": 36,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "vaporwave"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A camcorder tape at 3 a.m.: scanlines, hum, a PLAY stamp and glitches.",
+      "seed": 58,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed and reverbed: pastel haze, long trails, a huge washed-out room.",
+      "seed": 73,
+      "modifiers": [
+        "dreamcore"
+      ]
+    }
+  ]
+}

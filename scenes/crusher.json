@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Crusher",
   "category": "destruction",
+  "description": "A spinning paddle makes more balls until the ring bursts.",
   "seed": 64,
   "duration": {
     "max": 60,

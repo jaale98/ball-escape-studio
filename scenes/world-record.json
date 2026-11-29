@@ -1,0 +1,77 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "marble-race",
+  "title": "World record",
+  "category": "satisfying",
+  "description": "One marble, one course and a world record of 0:30 to beat. The clock is the rival.",
+  "tags": [
+    "speedrun",
+    "race",
+    "clock"
+  ],
+  "seed": 119,
+  "clock": {
+    "seconds": 30,
+    "final": 5,
+    "timeUpText": "NO RECORD"
+  },
+  "entities": [
+    {
+      "type": "course",
+      "top": 560,
+      "bottom": 1450,
+      "levels": 7,
+      "opening": 110,
+      "color": "#91a5af"
+    },
+    {
+      "type": "zone",
+      "x": 80,
+      "y": 1440,
+      "width": 920,
+      "height": 60,
+      "finish": true,
+      "label": "FINISH"
+    },
+    {
+      "type": "wall",
+      "x1": 70,
+      "y1": 1500,
+      "x2": 1010,
+      "y2": 1500,
+      "thickness": 12
+    },
+    {
+      "type": "ball",
+      "x": 540,
+      "y": 440,
+      "radius": 18,
+      "speed": 60,
+      "color": "#ffd23f",
+      "labels": [
+        "Goldie"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#0f1720",
+    "trail": 0.6,
+    "trailStyle": "comet",
+    "ballStyle": "3d"
+  },
+  "camera": {
+    "slowmo": 1.2,
+    "countdown": 3
+  },
+  "audio": {
+    "instrument": "marimba",
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "World record: 0:30",
+    "titleSize": 72,
+    "font": "mono",
+    "winner": false,
+    "endCard": "NEW WORLD RECORD"
+  }
+}

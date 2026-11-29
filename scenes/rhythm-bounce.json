@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Psychedelic escape",
+  "description": "Six neon rings play the can-can.",
   "seed": 54,
   "modifiers": [
     "zero-g"

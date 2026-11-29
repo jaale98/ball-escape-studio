@@ -1,0 +1,73 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Double time",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "A little quicker, for a shorter cut.",
+      "seed": 286,
+      "patch": {
+        "world": {
+          "speedScale": 1.2,
+          "spinScale": 1.2
+        }
+      }
+    },
+    {
+      "name": "Two drops",
+      "emoji": "💧",
+      "kind": "twist",
+      "note": "A second ball draws its own web.",
+      "seed": 227,
+      "patch": {
+        "overlay": {
+          "title": "two of us, 3 a.m."
+        }
+      },
+      "set": {
+        "entities.2": {
+          "type": "ball",
+          "radius": 11,
+          "speed": 560,
+          "color": "#a9def9"
+        }
+      }
+    },
+    {
+      "name": "Autumn",
+      "emoji": "🍂",
+      "kind": "look",
+      "note": "Warm autumn colors behind the rain.",
+      "seed": 390,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "autumn"
+        }
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed and reverbed: pastel haze, long trails, a huge washed-out room.",
+      "seed": 492,
+      "modifiers": [
+        "dreamcore"
+      ]
+    },
+    {
+      "name": "Prelude in C",
+      "emoji": "🎹",
+      "kind": "sound",
+      "note": "Bach’s Prelude in C instead.",
+      "seed": 555,
+      "patch": {
+        "audio": {
+          "melody": "midi:prelude-in-c"
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Paint the ring",
+  "description": "Three brushes compete for painted area over 24 seconds.",
   "seed": 4,
   "modifiers": [
     "zero-g"

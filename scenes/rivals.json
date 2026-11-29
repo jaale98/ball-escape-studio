@@ -1,0 +1,119 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Rivals",
+  "category": "battle",
+  "description": "Two rivals, one sword and one scythe, settle it under falling petals. Anime duel energy, 3-2-1 and slow motion.",
+  "tags": [
+    "anime",
+    "duel",
+    "weapons",
+    "sakura"
+  ],
+  "seed": 168,
+  "duration": {
+    "max": 60,
+    "endOn": "lastStanding",
+    "tail": 2.2
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 6,
+    "rush": [
+      {
+        "do": "speedUp",
+        "factor": 1.06,
+        "max": 3200
+      }
+    ]
+  },
+  "world": {
+    "gravity": 600
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 360,
+      "thickness": 14,
+      "spin": 0,
+      "gaps": [],
+      "color": "#ffd1dc"
+    },
+    {
+      "type": "ball",
+      "radius": 32,
+      "speed": 850,
+      "hp": 12,
+      "labels": [
+        "Ren"
+      ],
+      "color": "#5c7cfa",
+      "x": 440,
+      "y": 900,
+      "weapon": {
+        "kind": "sword",
+        "length": 85,
+        "spin": 3.6
+      }
+    },
+    {
+      "type": "ball",
+      "radius": 32,
+      "speed": 850,
+      "hp": 12,
+      "labels": [
+        "Kaito"
+      ],
+      "color": "#ff4d6d",
+      "x": 640,
+      "y": 1020,
+      "weapon": {
+        "kind": "scythe",
+        "length": 75,
+        "spin": 3.0
+      }
+    }
+  ],
+  "rules": [
+    {
+      "on": "hit",
+      "do": [
+        {
+          "do": "damage",
+          "amount": 0.5,
+          "when": "defending"
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background": "#1a0f1f",
+    "backdrop": "snow",
+    "backdropColor": "#ffb7c5",
+    "ringColor": "#ffd1dc",
+    "trail": 0.4,
+    "trailStyle": "ribbon",
+    "glow": true,
+    "vignette": true
+  },
+  "camera": {
+    "shake": 0.6,
+    "slowmo": 2,
+    "countdown": 3
+  },
+  "audio": {
+    "instrument": "synth",
+    "volume": 0.45,
+    "climax": "gong",
+    "reverb": 0.3
+  },
+  "overlay": {
+    "title": "Rivals. Final round.",
+    "titleSize": 74,
+    "font": "condensed",
+    "counter": "balls",
+    "timer": false,
+    "counterY": 1515,
+    "resultPosition": "title",
+    "labelSize": 28
+  }
+}

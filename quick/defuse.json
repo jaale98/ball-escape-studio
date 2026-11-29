@@ -1,0 +1,64 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Defused at 0:00.1.",
+      "seed": 201,
+      "story": "last-second",
+      "target": 19.75
+    },
+    {
+      "name": "Thin wire",
+      "emoji": "✂️",
+      "kind": "twist",
+      "note": "The blue wire is half as wide.",
+      "seed": 500,
+      "patch": {
+        "overlay": {
+          "title": "The blue wire is tiny."
+        }
+      },
+      "set": {
+        "entities.4.width": 110,
+        "entities.4.x": 195
+      }
+    },
+    {
+      "name": "Terminal",
+      "emoji": "🖥️",
+      "kind": "look",
+      "note": "A green bomb terminal.",
+      "seed": 97,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "retro"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A camcorder tape at 3 a.m.: scanlines, hum, a PLAY stamp and glitches.",
+      "seed": 126,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Lights out",
+      "emoji": "🔦",
+      "kind": "vibe",
+      "note": "Pitch black but a pool of light, a failing tube and a racing heartbeat.",
+      "seed": 19,
+      "modifiers": [
+        "lights-out",
+        "heartbeat"
+      ]
+    }
+  ]
+}

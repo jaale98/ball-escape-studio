@@ -1,0 +1,129 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Tag",
+  "category": "teams",
+  "description": "Playground tag in a sunny ring: one kid is it, and every touch makes another one it.",
+  "tags": [
+    "takeover",
+    "cute",
+    "wholesome",
+    "emoji"
+  ],
+  "seed": 1,
+  "teams": [
+    {
+      "name": "it",
+      "color": "#ff4d6d",
+      "emoji": "🏃",
+      "beats": [
+        "not it"
+      ]
+    },
+    {
+      "name": "not it",
+      "color": "#4dd4ff",
+      "emoji": "🙂",
+      "beats": []
+    }
+  ],
+  "duration": {
+    "max": 60,
+    "endOn": "oneTeam",
+    "tail": 2
+  },
+  "clock": {
+    "seconds": 25,
+    "final": 5,
+    "rush": [
+      {
+        "do": "speedUp",
+        "factor": 1.06,
+        "max": 3200
+      }
+    ]
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 470,
+      "thickness": 12,
+      "spin": 0,
+      "gaps": [],
+      "color": "#3a7d44"
+    },
+    {
+      "type": "ball",
+      "count": 24,
+      "radius": 22,
+      "speed": 430,
+      "spread": 330,
+      "teams": [
+        "it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it",
+        "not it"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "on": "hit",
+      "do": [
+        {
+          "do": "convert",
+          "chance": 0.22
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background": "#cfe8ff",
+    "ringColor": "#3a7d44",
+    "trail": 0.12,
+    "glow": false,
+    "ballStyle": "glossy"
+  },
+  "camera": {
+    "slowmo": 1.4
+  },
+  "audio": {
+    "instrument": "pop",
+    "volume": 0.45,
+    "hitSound": false,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Tag, you’re it!",
+    "titleSize": 80,
+    "font": "rounded",
+    "textColor": "#24476b",
+    "winner": true,
+    "timer": false,
+    "counter": "teams",
+    "counterY": 1515,
+    "resultPosition": "title"
+  }
+}

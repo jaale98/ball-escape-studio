@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Out at the last second, without a sound.",
+      "seed": 567,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "Sharper ears",
+      "emoji": "👂",
+      "kind": "twist",
+      "note": "It hears more of every bounce.",
+      "seed": 29,
+      "patch": {
+        "overlay": {
+          "title": "It hears everything."
+        }
+      },
+      "set": {
+        "entities.1.listen": 0.6
+      }
+    },
+    {
+      "name": "Cold",
+      "emoji": "🧊",
+      "kind": "look",
+      "note": "Icy blues in the dark.",
+      "seed": 441,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "ice"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A camcorder tape at 3 a.m.: scanlines, hum, a PLAY stamp and glitches.",
+      "seed": 567,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Glitch",
+      "emoji": "📺",
+      "kind": "vibe",
+      "note": "The frame tears into color-split slices on every big moment.",
+      "seed": 567,
+      "modifiers": [
+        "glitch"
+      ]
+    }
+  ]
+}

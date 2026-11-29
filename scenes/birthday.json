@@ -1,0 +1,64 @@
+{
+  "$schema": "../scene.schema.json",
+  "extends": "music-bounce",
+  "title": "Birthday",
+  "category": "music",
+  "description": "A cake bounces out Happy Birthday note by note, in candy colors, and escapes in a shower of confetti.",
+  "tags": [
+    "birthday",
+    "party",
+    "cute",
+    "rhythm lock"
+  ],
+  "seed": 182,
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 430,
+      "thickness": 12,
+      "spin": 0.6,
+      "gaps": [
+        {
+          "at": 0,
+          "width": 20
+        }
+      ],
+      "color": "#ffe3f1"
+    },
+    {
+      "type": "ball",
+      "radius": 30,
+      "speed": 850,
+      "color": "#ff4d9d",
+      "emoji": "🎂"
+    }
+  ],
+  "style": {
+    "background": "#2b0a3d",
+    "ringColor": "#ffe3f1",
+    "ringStyle": "double",
+    "trail": 0.8,
+    "trailStyle": "rainbow",
+    "confetti": true,
+    "backdrop": "bokeh"
+  },
+  "audio": {
+    "melody": "midi:happy-birthday",
+    "instrument": "pop",
+    "parts": [
+      0
+    ],
+    "rhythmLock": true,
+    "backing": true,
+    "backingParts": [
+      1
+    ],
+    "backingVolume": 0.2,
+    "climax": "drop"
+  },
+  "overlay": {
+    "title": "Wait for the last note 🎉",
+    "font": "rounded",
+    "endCard": "Happy birthday! 🎂"
+  }
+}

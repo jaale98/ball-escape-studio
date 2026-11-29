@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Pendulum wave",
   "category": "chaos",
+  "description": "Fifteen bobs drift apart and line up again.",
   "seed": 1,
   "duration": {
     "max": 30.15,

@@ -1,0 +1,69 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Out at 11:59:59.",
+      "seed": 530,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "Race to midnight",
+      "emoji": "🏁",
+      "kind": "twist",
+      "note": "Four balls race to be first out before twelve.",
+      "seed": 519,
+      "patch": {
+        "overlay": {
+          "title": "Who gets out before midnight?"
+        }
+      },
+      "modifiers": [
+        {
+          "use": "versus",
+          "count": 4,
+          "set": 0
+        }
+      ]
+    },
+    {
+      "name": "Neon party",
+      "emoji": "🪩",
+      "kind": "look",
+      "note": "Neon rings and a club glow.",
+      "seed": 99,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "neon"
+        }
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🎉",
+      "kind": "vibe",
+      "note": "3-2-1 intro, slow motion into the finish, a bass drop and confetti.",
+      "seed": 439,
+      "modifiers": [
+        "hype"
+      ]
+    },
+    {
+      "name": "Can-can",
+      "emoji": "💃",
+      "kind": "sound",
+      "note": "The can-can instead of Auld Lang Syne.",
+      "seed": 490,
+      "patch": {
+        "audio": {
+          "melody": "midi:can-can",
+          "instrument": "pluck"
+        }
+      }
+    }
+  ]
+}

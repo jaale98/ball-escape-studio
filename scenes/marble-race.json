@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Marble race",
   "category": "satisfying",
+  "description": "Eight marbles race a course to the line.",
   "seed": 26,
   "duration": {
     "max": 60,

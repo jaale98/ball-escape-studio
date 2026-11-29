@@ -1,6 +1,7 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Chain reaction",
+  "description": "One moving ball passes its motion along a grid of frozen balls.",
   "seed": 39,
   "duration": {
     "max": 60,

@@ -1,0 +1,66 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Oh! Susanna",
+      "emoji": "🪕",
+      "kind": "sound",
+      "note": "Oh! Susanna on banjo-ish plucks.",
+      "seed": 225,
+      "patch": {
+        "audio": {
+          "melody": "midi:oh-susanna",
+          "instrument": "pluck"
+        }
+      }
+    },
+    {
+      "name": "Cat birthday",
+      "emoji": "🐱",
+      "kind": "sound",
+      "note": "Every note is a meow.",
+      "seed": 553,
+      "patch": {
+        "audio": {
+          "instrument": "meow"
+        }
+      }
+    },
+    {
+      "name": "Bubblegum",
+      "emoji": "🍬",
+      "kind": "look",
+      "note": "Pink bubblegum colors.",
+      "seed": 379,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "bubblegum"
+        }
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🎉",
+      "kind": "vibe",
+      "note": "3-2-1 intro, slow motion into the finish, a bass drop and confetti.",
+      "seed": 130,
+      "modifiers": [
+        "hype"
+      ]
+    },
+    {
+      "name": "Auld Lang Syne",
+      "emoji": "🥂",
+      "kind": "sound",
+      "note": "A New Year’s version.",
+      "seed": 100,
+      "patch": {
+        "audio": {
+          "melody": "midi:auld-lang-syne",
+          "instrument": "bell"
+        }
+      }
+    }
+  ]
+}

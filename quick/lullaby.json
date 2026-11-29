@@ -1,0 +1,64 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Are you sleeping?",
+      "emoji": "😴",
+      "kind": "sound",
+      "note": "Frère Jacques on the music box.",
+      "seed": 479,
+      "patch": {
+        "audio": {
+          "melody": "midi:frere-jacques"
+        }
+      }
+    },
+    {
+      "name": "Row your boat",
+      "emoji": "🚣",
+      "kind": "sound",
+      "note": "Row, Row, Row Your Boat instead.",
+      "seed": 414,
+      "patch": {
+        "audio": {
+          "melody": "midi:row-your-boat"
+        }
+      }
+    },
+    {
+      "name": "Little lamb",
+      "emoji": "🐑",
+      "kind": "sound",
+      "note": "Mary Had a Little Lamb instead.",
+      "seed": 98,
+      "patch": {
+        "audio": {
+          "melody": "midi:mary-had-a-little-lamb"
+        }
+      }
+    },
+    {
+      "name": "Pastel",
+      "emoji": "🧸",
+      "kind": "look",
+      "note": "A soft pastel nursery.",
+      "seed": 260,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "pastel"
+        }
+      ]
+    },
+    {
+      "name": "Music box",
+      "emoji": "🎐",
+      "kind": "vibe",
+      "note": "A worn-out music box in a big, glassy room.",
+      "seed": 600,
+      "modifiers": [
+        "music-box"
+      ]
+    }
+  ]
+}

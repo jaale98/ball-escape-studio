@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "One element takes it at the last second.",
+      "seed": 150,
+      "story": "last-second",
+      "target": 24.75
+    },
+    {
+      "name": "Fast spread",
+      "emoji": "⚡",
+      "kind": "twist",
+      "note": "Every hit converts.",
+      "seed": 578,
+      "patch": {
+        "overlay": {
+          "title": "One touch is enough."
+        }
+      },
+      "set": {
+        "rules.0.do.0.chance": 1
+      }
+    },
+    {
+      "name": "Neon elements",
+      "emoji": "💡",
+      "kind": "look",
+      "note": "Neon glow on every element.",
+      "seed": 48,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "neon"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen, scanlines and blocky trails.",
+      "seed": 66,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🎉",
+      "kind": "vibe",
+      "note": "3-2-1 intro, slow motion into the finish, a bass drop and confetti.",
+      "seed": 110,
+      "modifiers": [
+        "hype"
+      ]
+    }
+  ]
+}

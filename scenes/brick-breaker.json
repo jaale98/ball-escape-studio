@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Brick breaker",
   "category": "destruction",
+  "description": "Clear the wall of numbered bricks in 40 s.",
   "seed": 1,
   "duration": {
     "max": 60,

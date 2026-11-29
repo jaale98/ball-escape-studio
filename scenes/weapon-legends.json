@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Weapon legends",
   "category": "battle",
+  "description": "Sword vs dagger vs spear vs bow vs fists vs hammer.",
   "seed": 18,
   "duration": {
     "max": 60,

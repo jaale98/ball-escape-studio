@@ -1,0 +1,103 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Group of death",
+  "category": "escape",
+  "description": "Four countries race out of five spinning rings. First one out of all of them wins the group.",
+  "tags": [
+    "sports",
+    "countries",
+    "race",
+    "flags"
+  ],
+  "seed": 40,
+  "duration": {
+    "max": 60,
+    "endOn": "firstOut",
+    "tail": 2.2
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 5,
+    "rush": [
+      {
+        "do": "shrinkGap",
+        "amount": -3
+      }
+    ]
+  },
+  "world": {
+    "gravity": 300
+  },
+  "entities": [
+    {
+      "type": "nested",
+      "count": 5,
+      "inner": 160,
+      "outer": 470,
+      "spin": 1.3,
+      "spinFalloff": 0.82,
+      "gapWidth": 46,
+      "gapShrink": 3,
+      "gapOffset": 130,
+      "colors": [
+        "#f1faee",
+        "#a8dadc",
+        "#e9c46a",
+        "#f4a261",
+        "#e76f51"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 4,
+      "radius": 20,
+      "speed": 760,
+      "spread": 50,
+      "arrange": "grid",
+      "labels": [
+        "Brazil",
+        "Japan",
+        "France",
+        "Mexico"
+      ],
+      "emojis": [
+        "🇧🇷",
+        "🇯🇵",
+        "🇫🇷",
+        "🇲🇽"
+      ],
+      "colors": [
+        "#ffd23f",
+        "#ffffff",
+        "#3d5afe",
+        "#2e7d32"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#0e1b2c",
+    "ringColor": "#f1faee",
+    "trail": 0.6,
+    "trailStyle": "comet",
+    "confetti": true
+  },
+  "camera": {
+    "slowmo": 1.5
+  },
+  "audio": {
+    "instrument": "marimba",
+    "volume": 0.5,
+    "climax": "drop",
+    "melody": "midi:can-can"
+  },
+  "overlay": {
+    "title": "Who wins the group?",
+    "titleSize": 72,
+    "font": "condensed",
+    "counter": "rings",
+    "counterY": 1515,
+    "timer": false,
+    "resultPosition": "title",
+    "labelSize": 22
+  }
+}

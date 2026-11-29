@@ -1,0 +1,65 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "The last pixel falls right before zero.",
+      "seed": 249,
+      "story": "last-second",
+      "target": 34.75
+    },
+    {
+      "name": "One coin",
+      "emoji": "🪙",
+      "kind": "twist",
+      "note": "Only two balls, with 55 seconds to clear it.",
+      "seed": 11,
+      "patch": {
+        "overlay": {
+          "title": "One coin. Two balls. 55 seconds."
+        },
+        "clock": {
+          "seconds": 55
+        }
+      },
+      "set": {
+        "entities.63.count": 2
+      }
+    },
+    {
+      "name": "Cyberpunk",
+      "emoji": "🌃",
+      "kind": "look",
+      "note": "Neon yellow and cyan.",
+      "seed": 18,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "cyberpunk"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A camcorder tape at 3 a.m.: scanlines, hum, a PLAY stamp and glitches.",
+      "seed": 37,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Glitch",
+      "emoji": "📺",
+      "kind": "vibe",
+      "note": "The frame tears into color-split slices on every big moment.",
+      "seed": 52,
+      "modifiers": [
+        "glitch"
+      ]
+    }
+  ]
+}

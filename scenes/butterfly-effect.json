@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Butterfly effect",
   "category": "chaos",
+  "description": "12 balls a hair apart drift into chaos.",
   "seed": 120,
   "modifiers": [
     {

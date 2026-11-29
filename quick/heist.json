@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "In the safe with a split second before the alarm.",
+      "seed": 60,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "Faster safe",
+      "emoji": "🔒",
+      "kind": "twist",
+      "note": "The safe spins twice as fast.",
+      "seed": 511,
+      "patch": {
+        "overlay": {
+          "title": "The safe is spinning faster."
+        }
+      },
+      "set": {
+        "entities.4.spin": 2.6
+      }
+    },
+    {
+      "name": "Hacker",
+      "emoji": "💻",
+      "kind": "look",
+      "note": "Green code everywhere.",
+      "seed": 460,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "matrix"
+        }
+      ]
+    },
+    {
+      "name": "Security cam",
+      "emoji": "📹",
+      "kind": "vibe",
+      "note": "Caught on the vault camera: scanlines, hum and a timestamp.",
+      "seed": 83,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Glitch",
+      "emoji": "📺",
+      "kind": "vibe",
+      "note": "The frame tears into color-split slices on every big moment.",
+      "seed": 267,
+      "modifiers": [
+        "glitch"
+      ]
+    }
+  ]
+}

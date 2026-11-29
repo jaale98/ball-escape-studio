@@ -1,16 +1,30 @@
 {
   "$schema": "../scene.schema.json",
   "title": "The room repeats",
-  "category": "surreal",
+  "category": "horror",
+  "description": "A yellow room inside a room inside a room, a music box, and a clock that lies.",
   "seed": 131,
   "modifiers": [
     "backrooms",
-    { "use": "droste", "levels": 4 },
+    {
+      "use": "droste",
+      "levels": 4
+    },
     "music-box",
-    { "use": "unease", "amount": 0.7 },
+    {
+      "use": "unease",
+      "amount": 0.7
+    },
     "liar",
-    { "use": "whisper", "line": 6 },
-    { "use": "breathe", "amount": 14, "rate": 0.3 }
+    {
+      "use": "whisper",
+      "line": 6
+    },
+    {
+      "use": "breathe",
+      "amount": 14,
+      "rate": 0.3
+    }
   ],
   "duration": {
     "endOn": "firstEscape",
@@ -38,7 +52,9 @@
       "thickness": 16,
       "spin": 0.45,
       "angle": 45,
-      "open": [0],
+      "open": [
+        0
+      ],
       "gap": 70
     },
     {

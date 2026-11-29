@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Chaos pendulums",
   "category": "chaos",
+  "description": "8 double pendulums 0.001° apart.",
   "seed": 1,
   "duration": {
     "max": 32,

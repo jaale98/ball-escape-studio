@@ -1,0 +1,185 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Penalty",
+  "category": "satisfying",
+  "description": "A football against a keeper that never stops turning and a wall of defenders. Fifteen seconds to score.",
+  "tags": [
+    "sports",
+    "football",
+    "soccer"
+  ],
+  "seed": 21,
+  "duration": {
+    "max": 20,
+    "endOn": "finish",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 15,
+    "final": 5,
+    "timeUpText": "FULL TIME"
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 560,
+      "x2": 90,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#e9f5db"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 560,
+      "x2": 990,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#e9f5db"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1440,
+      "x2": 990,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#e9f5db"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 560,
+      "x2": 390,
+      "y2": 560,
+      "thickness": 12,
+      "color": "#e9f5db"
+    },
+    {
+      "type": "wall",
+      "x1": 690,
+      "y1": 560,
+      "x2": 990,
+      "y2": 560,
+      "thickness": 12,
+      "color": "#e9f5db"
+    },
+    {
+      "type": "wall",
+      "x1": 390,
+      "y1": 480,
+      "x2": 390,
+      "y2": 560,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 690,
+      "y1": 480,
+      "x2": 690,
+      "y2": 560,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 390,
+      "y1": 480,
+      "x2": 690,
+      "y2": 480,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "zone",
+      "x": 400,
+      "y": 490,
+      "width": 280,
+      "height": 55,
+      "finish": true,
+      "label": ""
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 650,
+      "length": 200,
+      "width": 26,
+      "spin": 2.2,
+      "color": "#ffd23f"
+    },
+    {
+      "type": "peg",
+      "x": 400,
+      "y": 900,
+      "radius": 30,
+      "color": "#4dd4ff"
+    },
+    {
+      "type": "peg",
+      "x": 480,
+      "y": 900,
+      "radius": 30,
+      "color": "#4dd4ff"
+    },
+    {
+      "type": "peg",
+      "x": 600,
+      "y": 900,
+      "radius": 30,
+      "color": "#4dd4ff"
+    },
+    {
+      "type": "peg",
+      "x": 680,
+      "y": 900,
+      "radius": 30,
+      "color": "#4dd4ff"
+    },
+    {
+      "type": "ball",
+      "x": 540,
+      "y": 1300,
+      "radius": 24,
+      "speed": 1300,
+      "color": "#ffffff",
+      "emoji": "⚽",
+      "labels": [
+        ""
+      ]
+    }
+  ],
+  "style": {
+    "background": "#1f6b3a",
+    "ringColor": "#e9f5db",
+    "trail": 0.5,
+    "trailStyle": "comet",
+    "glow": false,
+    "confetti": true
+  },
+  "camera": {
+    "slowmo": 1.5,
+    "slowmoLead": 0.8,
+    "shake": 0.6
+  },
+  "audio": {
+    "instrument": "pop",
+    "volume": 0.5,
+    "climax": "drop"
+  },
+  "overlay": {
+    "title": "Top bins or nothing",
+    "titleSize": 74,
+    "font": "condensed",
+    "counter": "bounces",
+    "counterSize": 44,
+    "winner": false,
+    "zones": false,
+    "endCard": "GOOOOAL ⚽"
+  }
+}

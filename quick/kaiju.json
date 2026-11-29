@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "The last building falls right before dawn.",
+      "seed": 171,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "Bigger lizard",
+      "emoji": "🦖",
+      "kind": "twist",
+      "note": "A much bigger lizard.",
+      "seed": 45,
+      "patch": {
+        "overlay": {
+          "title": "It got bigger."
+        }
+      },
+      "set": {
+        "entities.13.radius": 90
+      }
+    },
+    {
+      "name": "Radioactive",
+      "emoji": "☢️",
+      "kind": "look",
+      "note": "Glowing green city.",
+      "seed": 13,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "toxic"
+        }
+      ]
+    },
+    {
+      "name": "Breaking news",
+      "emoji": "📺",
+      "kind": "vibe",
+      "note": "News footage from the night it happened.",
+      "seed": 29,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Glitch",
+      "emoji": "📺",
+      "kind": "vibe",
+      "note": "The frame tears into color-split slices on every big moment.",
+      "seed": 34,
+      "modifiers": [
+        "glitch"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "In at the last second.",
+      "seed": 67,
+      "story": "last-second",
+      "target": 14.75
+    },
+    {
+      "name": "Fast keeper",
+      "emoji": "🧤",
+      "kind": "twist",
+      "note": "The keeper spins twice as fast.",
+      "seed": 4,
+      "patch": {
+        "overlay": {
+          "title": "The keeper’s on fire."
+        }
+      },
+      "set": {
+        "entities.9.spin": 4.4
+      }
+    },
+    {
+      "name": "Night match",
+      "emoji": "🌙",
+      "kind": "look",
+      "note": "A neon night game.",
+      "seed": 39,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "neon"
+        }
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🎉",
+      "kind": "vibe",
+      "note": "3-2-1 intro, slow motion into the finish, a bass drop and confetti.",
+      "seed": 140,
+      "modifiers": [
+        "hype"
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen, scanlines and blocky trails.",
+      "seed": 158,
+      "modifiers": [
+        "arcade"
+      ]
+    }
+  ]
+}

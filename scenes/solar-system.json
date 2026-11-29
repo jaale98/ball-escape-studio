@@ -1,0 +1,171 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Solar system",
+  "category": "forces",
+  "description": "Eight planets orbit a sun inside a ring with one gap. Which planet leaves the solar system first?",
+  "tags": [
+    "space",
+    "race",
+    "science"
+  ],
+  "seed": 146,
+  "modifiers": [
+    "race"
+  ],
+  "duration": {
+    "max": 60,
+    "endOn": "firstEscape",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 30,
+    "final": 5,
+    "rush": [
+      {
+        "do": "shrinkGap",
+        "amount": -3
+      }
+    ]
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 475,
+      "thickness": 8,
+      "spin": 0.35,
+      "gaps": [
+        {
+          "at": 0,
+          "width": 7
+        }
+      ],
+      "color": "#3a3f5c"
+    },
+    {
+      "type": "force",
+      "kind": "attract",
+      "strength": 900,
+      "color": "#ffd23f"
+    },
+    {
+      "type": "ball",
+      "x": 680.0,
+      "y": 960.0,
+      "radius": 11,
+      "speed": 560,
+      "labels": [
+        "Mercury"
+      ],
+      "color": "#b5b5b5"
+    },
+    {
+      "type": "ball",
+      "x": 399.9,
+      "y": 1088.4,
+      "radius": 11,
+      "speed": 535,
+      "labels": [
+        "Venus"
+      ],
+      "color": "#e8c27a"
+    },
+    {
+      "type": "ball",
+      "x": 561.4,
+      "y": 715.9,
+      "radius": 11,
+      "speed": 510,
+      "labels": [
+        "Earth"
+      ],
+      "color": "#4ea8ff"
+    },
+    {
+      "type": "ball",
+      "x": 719.6,
+      "y": 1194.0,
+      "radius": 11,
+      "speed": 485,
+      "labels": [
+        "Mars"
+      ],
+      "color": "#ff6b4a"
+    },
+    {
+      "type": "ball",
+      "x": 195.3,
+      "y": 899.2,
+      "radius": 15,
+      "speed": 460,
+      "labels": [
+        "Jupiter"
+      ],
+      "color": "#e0a96d"
+    },
+    {
+      "type": "ball",
+      "x": 873.1,
+      "y": 747.8,
+      "radius": 15,
+      "speed": 435,
+      "labels": [
+        "Saturn"
+      ],
+      "color": "#f2d16b"
+    },
+    {
+      "type": "ball",
+      "x": 428.7,
+      "y": 1375.3,
+      "radius": 15,
+      "speed": 410,
+      "labels": [
+        "Uranus"
+      ],
+      "color": "#9be7ef"
+    },
+    {
+      "type": "ball",
+      "x": 329.9,
+      "y": 556.4,
+      "radius": 15,
+      "speed": 385,
+      "labels": [
+        "Neptune"
+      ],
+      "color": "#4d6bff"
+    }
+  ],
+  "style": {
+    "background": "#03030a",
+    "backdrop": "stars",
+    "ringColor": "#3a3f5c",
+    "trail": 0.9,
+    "trailStyle": "comet",
+    "glow": true
+  },
+  "camera": {
+    "slowmo": 1.5
+  },
+  "audio": {
+    "instrument": "bell",
+    "pitchBy": "speed",
+    "volume": 0.45,
+    "reverb": 0.5,
+    "drone": "organ",
+    "droneVolume": 0.45,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Which planet leaves first?",
+    "titleSize": 68,
+    "font": "serif",
+    "counter": "none",
+    "timer": false,
+    "resultPosition": "title",
+    "labelSize": 20
+  }
+}

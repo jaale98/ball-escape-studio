@@ -1,0 +1,168 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Boss fight",
+  "category": "battle",
+  "description": "Four heroes with sword, dagger, bow and spear take on one huge boss with a hammer and a lot of hit points.",
+  "tags": [
+    "games",
+    "rpg",
+    "weapons",
+    "underdog"
+  ],
+  "seed": 110,
+  "duration": {
+    "max": 60,
+    "endOn": "lastStanding",
+    "tail": 2
+  },
+  "clock": {
+    "seconds": 40,
+    "final": 6,
+    "rush": [
+      {
+        "do": "speedUp",
+        "factor": 1.06,
+        "max": 3200
+      }
+    ]
+  },
+  "world": {
+    "gravity": 900
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 480,
+      "thickness": 14,
+      "spin": 0,
+      "gaps": [],
+      "color": "#b9a6d6"
+    },
+    {
+      "type": "ball",
+      "radius": 72,
+      "speed": 420,
+      "hp": 70,
+      "labels": [
+        "BOSS"
+      ],
+      "color": "#6a1b9a",
+      "emoji": "👹",
+      "x": 540,
+      "y": 760,
+      "weapon": {
+        "kind": "hammer",
+        "length": 90,
+        "width": 22,
+        "spin": 1.8
+      }
+    },
+    {
+      "type": "ball",
+      "radius": 26,
+      "speed": 720,
+      "hp": 14,
+      "labels": [
+        "Knight"
+      ],
+      "color": "#4dd4ff",
+      "x": 320,
+      "y": 1150,
+      "weapon": {
+        "kind": "sword",
+        "length": 70,
+        "spin": 3.5
+      }
+    },
+    {
+      "type": "ball",
+      "radius": 26,
+      "speed": 720,
+      "hp": 14,
+      "labels": [
+        "Rogue"
+      ],
+      "color": "#7cff6b",
+      "x": 470,
+      "y": 1250,
+      "weapon": {
+        "kind": "dagger",
+        "length": 40,
+        "spin": 5
+      }
+    },
+    {
+      "type": "ball",
+      "radius": 26,
+      "speed": 720,
+      "hp": 14,
+      "labels": [
+        "Ranger"
+      ],
+      "color": "#ffd23f",
+      "x": 620,
+      "y": 1250,
+      "weapon": {
+        "kind": "bow",
+        "length": 34,
+        "spin": 0
+      }
+    },
+    {
+      "type": "ball",
+      "radius": 26,
+      "speed": 720,
+      "hp": 14,
+      "labels": [
+        "Lancer"
+      ],
+      "color": "#ff9f1c",
+      "x": 770,
+      "y": 1150,
+      "weapon": {
+        "kind": "spear",
+        "length": 65,
+        "spin": 2.5
+      }
+    }
+  ],
+  "rules": [
+    {
+      "on": "hit",
+      "do": [
+        {
+          "do": "damage",
+          "amount": 0.5,
+          "when": "defending"
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background": "#140f1f",
+    "ringColor": "#b9a6d6",
+    "trail": 0.3,
+    "glow": true,
+    "vignette": true
+  },
+  "camera": {
+    "shake": 0.7,
+    "slowmo": 2
+  },
+  "audio": {
+    "instrument": "chip",
+    "volume": 0.45,
+    "climax": "gong",
+    "melody": "midi:hall-of-the-mountain-king"
+  },
+  "overlay": {
+    "title": "4 heroes vs 1 boss",
+    "titleSize": 72,
+    "font": "mono",
+    "counter": "balls",
+    "timer": false,
+    "counterY": 1515,
+    "resultPosition": "title",
+    "labelSize": 24
+  }
+}

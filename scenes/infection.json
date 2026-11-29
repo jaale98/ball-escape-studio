@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Infection",
   "category": "teams",
+  "description": "1 zombie vs 30 humans.",
   "seed": 285,
   "modifiers": [
     {

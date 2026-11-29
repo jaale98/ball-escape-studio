@@ -1,0 +1,63 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "The last one leaves right before the clock runs out.",
+      "seed": 512,
+      "story": "last-second",
+      "target": 39.75
+    },
+    {
+      "name": "Twenty friends",
+      "emoji": "👥",
+      "kind": "twist",
+      "note": "Twenty instead of ten.",
+      "seed": 166,
+      "patch": {
+        "overlay": {
+          "title": "Twenty friends. One door."
+        }
+      },
+      "set": {
+        "entities.1.count": 20,
+        "entities.1.radius": 14
+      }
+    },
+    {
+      "name": "Night",
+      "emoji": "🌙",
+      "kind": "look",
+      "note": "Cool night blues.",
+      "seed": 362,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "midnight"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "📻",
+      "kind": "vibe",
+      "note": "Soft flat piano, record crackle, dusky colors and grain.",
+      "seed": 387,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Music box",
+      "emoji": "🎐",
+      "kind": "vibe",
+      "note": "A worn-out music box in a big, glassy room.",
+      "seed": 180,
+      "modifiers": [
+        "music-box"
+      ]
+    }
+  ]
+}

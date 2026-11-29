@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "HP ring",
   "category": "destruction",
+  "description": "45 hits to break out before the clock runs out.",
   "seed": 8,
   "duration": {
     "max": 60,

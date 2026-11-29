@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Patient zero",
   "category": "teams",
+  "description": "One infected in a flickering dark: it only takes one.",
   "seed": 47,
   "modifiers": [
     {

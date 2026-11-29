@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Hundred rings",
   "category": "escape",
+  "description": "Can it escape 100 rings?",
   "seed": 6,
   "duration": {
     "max": 55,

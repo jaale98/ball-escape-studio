@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Corner hit",
   "category": "surreal",
+  "description": "Will it hit the corner?",
   "seed": 296,
   "duration": {
     "max": 60,

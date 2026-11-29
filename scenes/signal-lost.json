@@ -1,7 +1,8 @@
 {
   "$schema": "../scene.schema.json",
   "title": "Signal lost",
-  "category": "surreal",
+  "category": "horror",
+  "description": "Dead-channel rings on a 3 a.m. tape: if you can read this, look away.",
   "seed": 502,
   "modifiers": [
     "vhs",

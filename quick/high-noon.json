@@ -1,0 +1,71 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "The last shot lands right before sundown.",
+      "seed": 586,
+      "story": "last-second",
+      "target": 24.75
+    },
+    {
+      "name": "Swords drawn",
+      "emoji": "⚔️",
+      "kind": "twist",
+      "note": "Swords instead of bows.",
+      "seed": 17,
+      "patch": {
+        "overlay": {
+          "title": "Steel at noon."
+        }
+      },
+      "set": {
+        "entities.1.weapon": {
+          "kind": "sword",
+          "length": 80,
+          "spin": 3.5
+        },
+        "entities.2.weapon": {
+          "kind": "sword",
+          "length": 80,
+          "spin": -3.5
+        }
+      }
+    },
+    {
+      "name": "Sepia",
+      "emoji": "🤠",
+      "kind": "look",
+      "note": "Dusty sepia.",
+      "seed": 476,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "western"
+        }
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🎉",
+      "kind": "vibe",
+      "note": "3-2-1 intro, slow motion into the finish, a bass drop and confetti.",
+      "seed": 583,
+      "modifiers": [
+        "hype"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A camcorder tape at 3 a.m.: scanlines, hum, a PLAY stamp and glitches.",
+      "seed": 27,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

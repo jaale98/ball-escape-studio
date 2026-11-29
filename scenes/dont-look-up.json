@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "extends": "the-descent",
   "title": "2000 rings. Don't look up",
+  "description": "An eye climbs 2,000 rings in a mirrored, buzzing dark.",
   "seed": 113,
   "clock": {
     "seconds": 45,
@@ -43,7 +44,7 @@
       "radius": 6,
       "speed": 520,
       "color": "#ffffff",
-      "emoji": "\ud83d\udc41\ufe0f"
+      "emoji": "👁️"
     }
   ],
   "style": {

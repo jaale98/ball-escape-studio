@@ -1,0 +1,74 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Blizzard",
+      "emoji": "🌨️",
+      "kind": "twist",
+      "note": "Twice the snow, falling harder.",
+      "seed": 3,
+      "patch": {
+        "world": {
+          "gravity": 520
+        },
+        "overlay": {
+          "title": "Blizzard."
+        }
+      },
+      "set": {
+        "entities.4.rate": 70
+      }
+    },
+    {
+      "name": "Cherry blossoms",
+      "emoji": "🌸",
+      "kind": "look",
+      "note": "Pink petals settling instead of snow.",
+      "seed": 2,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "sakura"
+        }
+      ],
+      "patch": {
+        "style": {
+          "backdropColor": "#ffb7c5"
+        }
+      }
+    },
+    {
+      "name": "Midnight snow",
+      "emoji": "🌙",
+      "kind": "look",
+      "note": "Snow under a deep blue night.",
+      "seed": 4,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "midnight"
+        }
+      ]
+    },
+    {
+      "name": "ASMR",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft, close taps in a small room, no big hits, long silky trails.",
+      "seed": 5,
+      "modifiers": [
+        "asmr"
+      ]
+    },
+    {
+      "name": "Music box",
+      "emoji": "🎐",
+      "kind": "vibe",
+      "note": "A worn-out music box in a big, glassy room.",
+      "seed": 6,
+      "modifiers": [
+        "music-box"
+      ]
+    }
+  ]
+}

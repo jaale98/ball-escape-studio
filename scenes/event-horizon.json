@@ -1,0 +1,129 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Event horizon",
+  "category": "forces",
+  "description": "Seven ships orbit a black hole while the captions count the years passing back home. One ship makes it.",
+  "tags": [
+    "space",
+    "cinematic",
+    "sad"
+  ],
+  "seed": 27,
+  "modifiers": [
+    {
+      "use": "black-hole",
+      "strength": 950,
+      "swallow": 40,
+      "grow": 1.05
+    }
+  ],
+  "duration": {
+    "max": 60,
+    "endOn": "lastStanding",
+    "tail": 2.5
+  },
+  "clock": {
+    "seconds": 32,
+    "final": 6,
+    "rush": [
+      {
+        "do": "speedUp",
+        "factor": 1.06,
+        "max": 3200
+      }
+    ]
+  },
+  "world": {
+    "gravity": 0,
+    "speedScale": 1.006,
+    "spinScale": 0.976
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 470,
+      "thickness": 10,
+      "spin": 0,
+      "gaps": []
+    },
+    {
+      "type": "ball",
+      "count": 7,
+      "radius": 18,
+      "speed": 640,
+      "spread": 220,
+      "y": 960,
+      "arrange": "grid",
+      "labels": [
+        "Halcyon",
+        "Meridian",
+        "Vesper",
+        "Orison",
+        "Talisman",
+        "Cadence",
+        "Lumen"
+      ],
+      "colors": [
+        "#f1f5ff",
+        "#ffd9a0",
+        "#a0e7ff",
+        "#ffb3c1",
+        "#c8ffb0",
+        "#e0c3ff",
+        "#fff3a0"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#010104",
+    "backdrop": "stars",
+    "ringColor": "#3a3f5c",
+    "trail": 0.9,
+    "trailStyle": "comet",
+    "glow": true,
+    "bloom": true,
+    "vignette": true
+  },
+  "camera": {
+    "slowmo": 1.6
+  },
+  "audio": {
+    "instrument": "glass",
+    "pitchBy": "speed",
+    "volume": 0.42,
+    "reverb": 0.55,
+    "drone": "organ",
+    "droneVolume": 0.7,
+    "climax": "gong"
+  },
+  "overlay": {
+    "title": "Every second here is a year back home.",
+    "titleSize": 56,
+    "font": "serif",
+    "winner": true,
+    "timer": false,
+    "counter": "balls",
+    "counterY": 1515,
+    "resultPosition": "title",
+    "labelSize": 22,
+    "captions": [
+      {
+        "at": 3,
+        "text": "Year 3 back home."
+      },
+      {
+        "at": 10,
+        "text": "Year 10. The kids are grown."
+      },
+      {
+        "at": 18,
+        "text": "Year 18. They stopped waiting."
+      },
+      {
+        "at": 26,
+        "text": "Year 26. Come home."
+      }
+    ],
+    "endCard": "Welcome home."
+  }
+}

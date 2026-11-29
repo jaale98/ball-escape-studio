@@ -7,7 +7,7 @@ A browser studio for making ball-physics shorts. Scenes are JSON files in `scene
 When the user describes a video idea:
 
 1. **Start from the closest preset** (see the README's preset table). Prefer `"extends": "<preset>"` plus `"modifiers"` over copying. Only write a scene from scratch when nothing is close.
-2. Write `scenes/<kebab-name>.json` with `"$schema": "../scene.schema.json"`. Field reference: `src/engine/scene.ts` (primitives), `src/engine/source.ts` (extends, prefabs), `src/engine/modifiers.ts` (modifiers and their options).
+2. Write `scenes/<kebab-name>.json` with `"$schema": "../scene.schema.json"`, a `category`, a one-line `description` (what happens, for the scene browser; not inherited by scenes that extend it) and a few vibe `tags`. Field reference: `src/engine/scene.ts` (primitives), `src/engine/source.ts` (extends, prefabs), `src/engine/modifiers.ts` (modifiers and their options).
 3. Check it: `npm run sim -- <name>`. Parse errors list every bad field by path; unknown keys are errors. `npm run sim -- <name> --resolved` shows what the engine actually runs.
 4. Tune the seed with the Director: `npm run sim -- <name> --director <story> --target <seconds> [--vary 0.1]`, where story is slow-burn, last-second, beat-the-clock (scenes with a `clock`; `--target` defaults to just before zero), chaos, comeback, music-sync, underdog (teams), photo-finish (races) or destruction (breakables). It prints the best seeds with their facts and a ready-to-paste `seed` (and `world.speedScale` / `spinScale` when `--vary` is on). For a plain timing search, `--seeds 1-300 --target <s>` also works. Aim for 20–45 s unless asked otherwise.
 5. To look at a frame, run in the browser page: `await studio.capture('name', 12.5)`. It saves the exact export frame at 12.5 s to `captures/name.png`; read the image to check it.
@@ -62,7 +62,7 @@ Reaching for code is the last resort. If a format truly needs a new engine capab
 
 ## V2 building blocks
 
-- Formats by family (`category` on the scene: escape, destruction, battle, teams, forces, surreal, chaos, satisfying, music). The README's preset table lists all 69.
+- Formats by family (`category` on the scene: escape, destruction, battle, teams, forces, surreal, horror, chaos, satisfying, music). The README's preset tables list all 126.
 - Destruction: ring `hp` or `segments`/`segmentHp`, breakable `wall`/`peg` `hp`, `brick` (or the `brickwall` prefab), `endOn: cleared`.
 - Teams: declare `teams` (name, color, emoji, `beats`), give balls `team`/`teams`. Conversion is the `convert` action (`chance` slows it); `endOn: oneTeam`; counter `teams`. A `territory` board repaints cells (Pong wars); team balls need a contrasting `color` because they take their team color otherwise.
 - Forces and fields: `force` (attract, repel, vortex, wind; `swallow` makes a black hole, `growForce` makes it hungrier), `portal`, `spinner` (paddles; `deadly` blades), bumpers (`boost`), `zone` `kill` (drains) and `finish` (`endOn: finish`), `emitter` (pours balls; `loop` keeps a count alive).
@@ -75,6 +75,17 @@ Reaching for code is the last resort. If a format truly needs a new engine capab
 - Sound: 10 instruments (meow included), `pitchBy`, `climax` (drop, swell, gong), `eventSounds`.
 - Director stories for these: `underdog` (teams), `photo-finish` (races), `destruction` (breakables). Tune with `npm run sim -- <name> --director <story> --target <s>`.
 - New V2 randomness uses the `act` stream in `world.ts`, separate from V1's streams, so V1 scenes keep their exact runs. Keep it that way: new state goes into `hash()` only when present.
+
+## Atmosphere, story and media vibes
+
+- The 57 media-inspired scenes (README: "Inspired by movies, games, music and the internet") borrow a feeling people already have (a space film's awe, a boss fight, a buzzer beater, a nature documentary, a doomscroll) and express it with the parts below. Start a new one from the closest of them.
+- `style.backdrop`: `rain`, `snow` (pink `backdropColor` makes petals), `embers`, `sun` (a striped synthwave sun), `matrix`, `bokeh`, plus the older stars, grid, gradient, ripples. Drawn from the renderer clock and its own seeded motes, so the export matches.
+- `audio.drone`: `organ` (slow minor progression), `rain`, `wind`, `vinyl` (crackle), plus shepard, hum, choir, heartbeat. The `lofi` modifier now keeps a scene's rain/snow/bokeh and adds vinyl crackle.
+- `overlay.captions`: `[{ at, text, for? }]`, typed out on world time above the counter (`captionY`, `captionSize`). To sync a caption with an event (a reset, a break), tune the seed first, then read the time from `npm run sim -- <name> --events`; quick settings with their own seeds should drop event-timed captions.
+- Palettes added for vibes: matrix, bubblegum, cyberpunk, western, meadow, blood, abyss, autumn, festive, aurora (some set a backdrop).
+- Stalker `listen: <s>`: a chase stalker that moves only for that long after any wall bounce (it hunts by sound). `style.catchFlash: false` turns a catch's red flash and shriek into a splash and a gulp (animals, games).
+- Scripts: `ctx.world.kill(ball)` eliminates a ball (counts for `lastStanding`); `ctx.world.setVelocity(ball, vx, vy)` sets and keeps any ball's velocity, which timeline scripts need (only the event's own balls are re-based automatically).
+- Lethal obstacles in a bouncing format kill most runs: check the spread with seeds before tuning (`--seeds 1-300`), and prefer non-lethal obstacles plus a clock when deaths dominate.
 
 ## Thousands of rings and weird sound
 
@@ -127,7 +138,7 @@ Reaching for code is the last resort. If a format truly needs a new engine capab
 - `src/export/`: `mp4.ts` (WebCodecs + mp4-muxer frame-by-frame export), `still.ts` (deterministic single frames).
 - `src/director/score.ts`: Director scoring and story templates (shared by the studio and the CLI). `pool.ts` / `worker.ts`: Web Worker search. `critic.ts`, `remix.ts`, `tournament.ts`, `caption.ts`, `check.ts` / `preflight.ts` (script preflight).
 - `src/engine/script.ts`: custom rule scripts (compile + the `ctx` API). `src/render/gl.ts`: WebGL crowd layer.
-- `src/ui/`: `sliders.ts`, `music.ts` (song picker, rhythm lock, parts, MIDI drop), `director.ts` (variant grid), `review.ts` (swipe review), `queue.ts` (export queue, persisted), `player.ts` (mini previews), `gallery.ts` (scene browser and file operations), `timeline.ts` (scrubber and markers), `exports.ts` (past exports), `modal.ts` (dialogs).
+- `src/ui/`: `gallery.ts` (the scene browser and the sidebar's current-scene card: search, favorites, recent, new, family and tag filters, live previews, file operations), `catalog.ts` (titles, descriptions, derived tags, search scoring, favorites/recents in localStorage, thumbnails in IndexedDB), `sliders.ts`, `music.ts` (song picker, rhythm lock, parts, MIDI drop), `director.ts` (variant grid), `review.ts` (swipe review), `queue.ts` (export queue, persisted), `player.ts` (mini previews), `timeline.ts` (scrubber and markers), `exports.ts` (past exports), `modal.ts` (dialogs).
 - Studio state: everything the user changes is an "override" (unsaved change) in `main.ts` until Save writes it to the scene file. `src/main.ts`: studio UI; `window.studio` exposes `world`, `scene`, `exportMp4()`, `capture()`.
 - `scripts/`: `sim.ts` (headless runner and seed search), `determinism.ts` (`npm test`), `schema.ts`, `make-midi.ts`.
 - `server/studio.ts`: dev-only endpoints (captures, Save to file, the AI prompt box, version history, ratings). `server/claude.ts`: runs `claude -p` on the user's plan and turns its stream into studio events.

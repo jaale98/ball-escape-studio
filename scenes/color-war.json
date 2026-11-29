@@ -2,6 +2,7 @@
   "$schema": "../scene.schema.json",
   "title": "Color war",
   "category": "teams",
+  "description": "Four colors have 28 seconds to take the board.",
   "seed": 27,
   "duration": {
     "max": 30,

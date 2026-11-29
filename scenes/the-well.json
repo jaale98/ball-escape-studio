@@ -2,7 +2,8 @@
   "$schema": "../scene.schema.json",
   "extends": "the-descent",
   "title": "The well",
-  "category": "surreal",
+  "category": "horror",
+  "description": "800 rings down while something climbs after you, 30 px behind at the end.",
   "seed": 479,
   "clock": {
     "seconds": 34,

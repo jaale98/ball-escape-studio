@@ -1,0 +1,73 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Two stones",
+      "emoji": "🪨",
+      "kind": "twist",
+      "note": "Two balls draw together.",
+      "seed": 198,
+      "patch": {
+        "overlay": {
+          "title": "breathe. together."
+        }
+      },
+      "set": {
+        "entities.2": {
+          "type": "ball",
+          "radius": 12,
+          "speed": 520,
+          "color": "#8a1c1c"
+        }
+      }
+    },
+    {
+      "name": "Sakura",
+      "emoji": "🌸",
+      "kind": "look",
+      "note": "Pink paper and red ink.",
+      "seed": 218,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "sakura"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "📻",
+      "kind": "vibe",
+      "note": "Soft flat piano, record crackle, dusky colors and grain.",
+      "seed": 19,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Glass",
+      "emoji": "🔔",
+      "kind": "sound",
+      "note": "Glass chimes instead of kalimba.",
+      "seed": 26,
+      "patch": {
+        "audio": {
+          "instrument": "glass"
+        }
+      }
+    },
+    {
+      "name": "Double time",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "A little quicker, for a shorter cut.",
+      "seed": 31,
+      "patch": {
+        "world": {
+          "speedScale": 1.2,
+          "spinScale": 1.2
+        }
+      }
+    }
+  ]
+}

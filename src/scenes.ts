@@ -22,6 +22,7 @@ export const FAMILIES: [string, string][] = [
   ['teams', 'Teams'],
   ['forces', 'Forces'],
   ['surreal', 'Surreal'],
+  ['horror', 'Horror'],
   ['chaos', 'Chaos & maths'],
   ['satisfying', 'Satisfying'],
   ['music', 'Music'],
