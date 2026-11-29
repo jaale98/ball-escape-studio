@@ -9,6 +9,27 @@ export const STEPS_PER_FRAME = PHYSICS_HZ / FPS;
 
 // Every object is strict: an unknown key (usually a typo) is an error, not silently ignored.
 
+/**
+ * Kinematic motion for walls, pegs, bricks, spinners, zones and forces: a fixed path that is a
+ * pure function of the step count (deterministic), with its velocity used in collisions so a
+ * moving wall pushes balls.
+ */
+export const MoveSchema = z
+  .object({
+    dx: z.number().default(0).describe('Full travel in x (px).'),
+    dy: z.number().default(0).describe('Full travel in y (px).'),
+    period: z.number().positive().default(4).describe('Seconds for one cycle (once / ease: seconds to travel the whole way).'),
+    phase: z.number().default(0).describe('0–1: where in the cycle it starts.'),
+    shape: z
+      .enum(['sine', 'pingpong', 'saw', 'once', 'ease', 'stops'])
+      .default('sine')
+      .describe('sine: smoothly there and back. pingpong: there and back at constant speed. saw: there at constant speed, then snaps back (pistons; it teleports, so keep balls clear of the snap). once: there once at constant speed, then stays (a rising flood, a closing wall). ease: once, eased (doors). stops: an elevator, stopping at `stops` evenly spaced floors on the way there and back.'),
+    start: z.number().nonnegative().default(0).describe('Seconds before it starts moving.'),
+    stops: z.number().int().min(2).max(20).default(3).describe('stops: how many floors (including both ends).'),
+  })
+  .strict()
+  .describe('Move along a path: dx/dy is the whole travel. Keep speeds under about 1500 px/s so balls never tunnel through.');
+
 /** A gap in a ring. Angles in degrees: 0 = right, 90 = down. */
 const GapSchema = z
   .object({
@@ -69,9 +90,10 @@ export const WallSchema = z
     deadly: z.boolean().default(false).describe('Touching it eliminates the ball (spikes, lava).'),
     boost: z.number().min(0).max(3).default(1).describe('Bumper: ball speed is multiplied by this on each bounce (1 = normal).'),
     hp: z.number().int().positive().optional().describe('Breakable: disappears after this many bounces.'),
+    move: MoveSchema.optional().describe('Slide along a path (doors, elevators, pistons, crushers). Pushes the balls it meets.'),
   })
   .strict()
-  .describe('A static straight wall (two-sided).');
+  .describe('A straight wall (two-sided). Static unless it has a `move`.');
 
 export const PegSchema = z
   .object({
@@ -83,9 +105,10 @@ export const PegSchema = z
     deadly: z.boolean().default(false),
     boost: z.number().min(0).max(3).default(1).describe('Bumper: ball speed is multiplied by this on each bounce (pinball bumpers use ~1.3).'),
     hp: z.number().int().positive().optional().describe('Breakable: disappears after this many bounces.'),
+    move: MoveSchema.optional().describe('Slide along a path (a moving bumper, a goalkeeper).'),
   })
   .strict()
-  .describe('A static round peg.');
+  .describe('A round peg. Static unless it has a `move`.');
 
 export const ZoneSchema = z
   .object({
@@ -97,9 +120,19 @@ export const ZoneSchema = z
     label: z.string().optional(),
     kill: z.boolean().default(false).describe('A drain: balls entering it are removed.'),
     finish: z.boolean().default(false).describe('A finish line: the first ball in wins (use with endOn: finish).'),
+    points: z.number().default(0).describe('Score a ball gets on entering (see overlay.counter: score, duration.endOn: score). Team balls score for their team too.'),
+    perSecond: z.number().default(0).describe('Score per second a ball gets while inside (king of the hill).'),
+    once: z.boolean().default(true).describe('Count (and score, drain) each ball once. Off: a ball that leaves and comes back counts again.'),
+    shape: z.enum(['rect', 'circle']).default('rect').describe('circle: the ellipse inside the rectangle (targets, chairs, cups).'),
+    look: z
+      .enum(['auto', 'hidden', 'fill', 'outline', 'liquid', 'target'])
+      .default('auto')
+      .describe('How it is drawn. auto: drains as holes, finish lines checkered, other zones as counting bins. fill: a tinted area with its label. outline: a dashed outline (chairs, pads). liquid: a flood with a wavy surface (lava, water: pair with kill). target: rings like a dartboard.'),
+    color: z.string().optional().describe('Color for fill, outline, liquid and target looks.'),
+    move: MoveSchema.optional().describe('Move along a path: a rising flood (a kill zone with shape once), a sliding goal, a wandering hill.'),
   })
   .strict()
-  .describe('An invisible region that counts each ball entering it (once per ball).');
+  .describe('A region that counts each ball entering it (once per ball unless once is off). Drains, finish lines, scoring areas.');
 
 export const BrickSchema = z
   .object({
@@ -111,6 +144,7 @@ export const BrickSchema = z
     angle: z.number().default(0).describe('Rotation in degrees.'),
     hp: z.number().int().positive().default(3).describe('Bounces it takes before breaking. Shown on the brick.'),
     color: z.string().optional(),
+    move: MoveSchema.optional().describe('Slide along a path (a pusher, a moving block).'),
   })
   .strict()
   .describe('A breakable rectangle with a hit counter (brick breaker).');
@@ -127,6 +161,7 @@ export const SpinnerSchema = z
     pivot: z.enum(['center', 'end']).default('center').describe('Turn about the bar’s middle (a propeller) or one end (a paddle / sweeper).'),
     deadly: z.boolean().default(false).describe('A blade: touching it eliminates the ball.'),
     color: z.string().optional(),
+    move: MoveSchema.optional().describe('The pivot slides along a path.'),
   })
   .strict()
   .describe('A rotating bar: paddles, propellers, sweepers, saw blades.');
@@ -155,6 +190,7 @@ export const ForceSchema = z
     inward: z.number().default(0.25).describe('vortex: how much of the pull is inward (0 = pure swirl, 1 = mostly inward).'),
     visible: z.boolean().default(true),
     color: z.string().optional(),
+    move: MoveSchema.optional().describe('The center drifts along a path (a wandering black hole, a passing planet).'),
   })
   .strict()
   .describe('A force field: a black hole / sun (attract), repeller, whirlpool (vortex), wind, or radial (gravity that points away from a center: balls "fall" outward through rings).');
@@ -235,6 +271,7 @@ export const BallSchema = z
     emojis: z.array(z.string()).optional().describe('Per-ball emoji, cycled.'),
     hp: z.number().positive().optional().describe('Hit points. Balls without hp cannot be damaged.'),
     frozen: z.boolean().optional().describe('Starts still and weightless; wakes up when another ball hits it (chain reactions).'),
+    lives: z.number().int().min(1).max(9).optional().describe('Lives: when it is knocked out (hp, a deadly wall, a drain, a stalker, off-screen) with lives left, it loses one and comes back at its spawn point. Shown as hearts.'),
     arrange: z.enum(['random', 'grid']).default('random').describe('With count > 1: scatter randomly within spread, or lay out in a tidy grid that never overlaps.'),
     shape: z.enum(['circle', 'square', 'triangle', 'hexagon', 'star']).optional().describe('How the ball is drawn (it spins as it moves). Collisions still use its circle.'),
     team: z.string().optional().describe('Team name (from the scene’s teams). Sets the color and emoji unless given.'),
@@ -275,6 +312,9 @@ export const BallSchema = z
   .strict();
 
 const Vec = z.tuple([z.number(), z.number()]);
+
+/** Events a caption can follow (overlay.captions[].on). */
+export const CAPTION_EVENTS = ['escape', 'bounce', 'hit', 'eliminate', 'strike', 'wake', 'break', 'teleport', 'swallow', 'capture', 'merge', 'convert', 'corner', 'finish', 'caught', 'zone', 'score', 'respawn', 'spawn', 'exit', 'timeUp', 'clock'] as const;
 
 export const ActionSchema = z.discriminatedUnion('do', [
   z.object({ do: z.literal('grow'), amount: z.number().default(1.5).describe('px of radius (negative shrinks).'), max: z.number().positive().default(380), min: z.number().positive().default(3) }).strict(),
@@ -338,14 +378,18 @@ export const ActionSchema = z.discriminatedUnion('do', [
     .describe('Every force field gets stronger (a black hole that grows).'),
   z.object({ do: z.literal('end') }).strict().describe('End the run now (the climax); the tail plays on.'),
   z.object({ do: z.literal('freezeAll') }).strict().describe('Lock every ball where it is (a settled pile holds its picture).'),
+  z
+    .object({ do: z.literal('score'), amount: z.number().default(1), to: z.enum(['ball', 'other']).default('ball').describe('Who scores: the event’s ball, or the other ball in a hit / strike.') })
+    .strict()
+    .describe('Add to a ball’s score (and its team’s). See overlay.counter: score.'),
 ]);
 
 export const RuleSchema = z
   .object({
     on: z
-      .enum(['bounce', 'escape', 'hit', 'eliminate', 'strike', 'wake', 'break', 'teleport', 'swallow', 'capture', 'merge', 'convert', 'corner', 'finish'])
+      .enum(['bounce', 'escape', 'hit', 'eliminate', 'strike', 'wake', 'break', 'teleport', 'swallow', 'capture', 'merge', 'convert', 'corner', 'finish', 'zone', 'respawn'])
       .describe(
-        'bounce = ball hits a wall; hit = two balls collide; eliminate = a ball runs out of hp; strike = a weapon hits a ball; wake = a frozen ball is woken; break = a ball breaks a brick, ring segment or ring; teleport = through a portal; swallow = eaten by a black hole, drain or bigger ball; capture = repaints a territory cell; merge = two balls fused; convert = a ball switched team; corner = a polygon bounce right in a corner; finish = a ball crossed a finish zone.',
+        'bounce = ball hits a wall; hit = two balls collide; eliminate = a ball runs out of hp; strike = a weapon hits a ball; wake = a frozen ball is woken; break = a ball breaks a brick, ring segment or ring; teleport = through a portal; swallow = eaten by a black hole, drain or bigger ball; capture = repaints a territory cell; merge = two balls fused; convert = a ball switched team; corner = a polygon bounce right in a corner; finish = a ball crossed a finish zone; zone = a ball entered any zone (ctx.zone is its index); respawn = a ball lost a life and came back.',
       ),
     do: z.array(ActionSchema).min(1).optional(),
     script: z
@@ -459,9 +503,10 @@ export const SceneSchema = z
       .object({
         max: z.number().positive().default(60).describe('Hard cap in seconds.'),
         endOn: z
-          .enum(['firstEscape', 'allEscaped', 'firstOut', 'lastStanding', 'never', 'oneTeam', 'finish', 'cleared', 'mostTerritory'])
+          .enum(['firstEscape', 'allEscaped', 'firstOut', 'lastStanding', 'never', 'oneTeam', 'finish', 'cleared', 'mostTerritory', 'score'])
           .default('firstEscape')
-          .describe('firstOut = the first ball out of every container wins (a race through nested rings); oneTeam = every ball left is on one team; finish = a ball reaches a finish zone; cleared = every brick and breakable ring is gone; mostTerritory = lock the board at max minus tail and show who owns the most cells.'),
+          .describe('firstOut = the first ball out of every container wins (a race through nested rings); oneTeam = every ball left is on one team; finish = a ball reaches a finish zone; cleared = every brick and breakable ring is gone; mostTerritory = lock the board at max minus tail and show who owns the most cells; score = the first ball (or team) to duration.target points wins, or (no target) the highest score at clock zero / max minus tail.'),
+        target: z.number().positive().optional().describe('endOn score: points to win.'),
         tail: z.number().nonnegative().default(2).describe('Seconds to keep rolling after the ending event.'),
         trimStart: z.number().nonnegative().default(0).describe('Export skips this many seconds (the simulation still runs from 0). Perfect loops use it.'),
       })
@@ -612,9 +657,9 @@ export const SceneSchema = z
         clockY: z.number().min(100).max(1900).optional().describe('Where the countdown digits sit. Default: just under the title.'),
         clockSize: z.number().min(30).max(240).default(96),
         counter: z
-          .enum(['none', 'bounces', 'balls', 'escaped', 'teams', 'rings', 'ringsLeft', 'bricks', 'hp', 'sides', 'gap', 'gravity', 'diameter', 'level', 'swallowed'])
+          .enum(['none', 'bounces', 'balls', 'escaped', 'teams', 'rings', 'ringsLeft', 'bricks', 'hp', 'sides', 'gap', 'gravity', 'diameter', 'level', 'swallowed', 'score'])
           .default('bounces')
-          .describe('ringsLeft: rings the lead ball still has to escape, counting down.'),
+          .describe('ringsLeft: rings the lead ball still has to escape, counting down. score: the top three scores (or every team’s total).'),
         streak: z.boolean().default(false).describe('Pop a running count (−47) next to the ball while it escapes ring after ring in one go.'),
         vhs: z.boolean().default(false).describe('A camcorder stamp: PLAY ▶ and a running tape timestamp in the corners (analog horror).'),
         clockLies: z.boolean().default(false).describe('The countdown sometimes shows the wrong number for a split second (it skips back, or flashes 0:00).'),
@@ -623,9 +668,17 @@ export const SceneSchema = z
           .array(
             z
               .object({
-                at: z.number().nonnegative().describe('Run time (seconds) it appears.'),
+                at: z.number().nonnegative().optional().describe('Run time (seconds) it appears. Give either at or on.'),
+                on: z
+                  .enum(CAPTION_EVENTS)
+                  .optional()
+                  .describe('Show it when this event happens instead of at a time (it follows the run, so it survives seed changes). {n} in the text becomes the running count of these events, {label} the ball’s name, {team} its team, {left} the balls still in play.'),
+                nth: z.number().int().positive().optional().describe('With on: only the nth such event (1 = the first).'),
+                every: z.number().int().positive().optional().describe('With on: every nth such event (every: 3 = the 3rd, 6th, 9th…).'),
+                after: z.number().nonnegative().optional().describe('With on: ignore events before this time (seconds).'),
+                zone: z.number().int().min(0).optional().describe('With on: zone, finish or score: only events at this zone index.'),
                 text: z.string().max(90),
-                for: z.number().positive().optional().describe('Seconds on screen. Default: until the next caption, at most 4 s.'),
+                for: z.number().positive().optional().describe('Seconds on screen. Default: until the next caption, at most 4 s (event captions: 2 s).'),
               })
               .strict(),
           )
@@ -654,6 +707,7 @@ export type BallSpec = z.output<typeof BallSchema>;
 export type Action = z.output<typeof ActionSchema>;
 export type TimelineEntry = z.output<typeof TimelineSchema>;
 export type TeamSpec = Scene['teams'][number];
+export type MoveSpec = z.output<typeof MoveSchema>;
 
 /** Parse and fill defaults. Throws an Error listing every problem by path. */
 export function parseScene(input: unknown): Scene {
@@ -676,6 +730,9 @@ export function parseScene(input: unknown): Scene {
   }
   for (const [i, r] of result.data.rules.entries()) {
     if (!r.do && !r.script) throw new Error(`Invalid scene:\nrules.${i}: needs "do" or "script"`);
+  }
+  for (const [i, c] of (result.data.overlay.captions ?? []).entries()) {
+    if ((c.at === undefined) === (c.on === undefined)) throw new Error(`Invalid scene:\noverlay.captions.${i}: set exactly one of "at" or "on"`);
   }
   const { clock, duration } = result.data;
   if (clock) {
@@ -704,6 +761,8 @@ export function songLoopLength(noteTimes: number[]): number {
  */
 export function racesClock(scene: Scene): boolean {
   if (!scene.clock || scene.duration.endOn === 'mostTerritory') return false;
+  // Highest score at the buzzer: the clock is the ending, not something to beat.
+  if (scene.duration.endOn === 'score' && scene.duration.target === undefined) return false;
   if (scene.duration.endOn !== 'never') return true;
   return /world\.end\(|"do":"end"/.test(JSON.stringify(scene.rules) + JSON.stringify(scene.timeline));
 }

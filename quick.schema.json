@@ -403,10 +403,16 @@
                           "oneTeam",
                           "finish",
                           "cleared",
-                          "mostTerritory"
+                          "mostTerritory",
+                          "score"
                         ],
                         "default": "firstEscape",
-                        "description": "firstOut = the first ball out of every container wins (a race through nested rings); oneTeam = every ball left is on one team; finish = a ball reaches a finish zone; cleared = every brick and breakable ring is gone; mostTerritory = lock the board at max minus tail and show who owns the most cells."
+                        "description": "firstOut = the first ball out of every container wins (a race through nested rings); oneTeam = every ball left is on one team; finish = a ball reaches a finish zone; cleared = every brick and breakable ring is gone; mostTerritory = lock the board at max minus tail and show who owns the most cells; score = the first ball (or team) to duration.target points wins, or (no target) the highest score at clock zero / max minus tail."
+                      },
+                      "target": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "description": "endOn score: points to win."
                       },
                       "tail": {
                         "type": "number",
@@ -954,6 +960,33 @@
                               ],
                               "additionalProperties": false,
                               "description": "Lock every ball where it is (a settled pile holds its picture)."
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "do": {
+                                  "type": "string",
+                                  "const": "score"
+                                },
+                                "amount": {
+                                  "type": "number",
+                                  "default": 1
+                                },
+                                "to": {
+                                  "type": "string",
+                                  "enum": [
+                                    "ball",
+                                    "other"
+                                  ],
+                                  "default": "ball",
+                                  "description": "Who scores: the event’s ball, or the other ball in a hit / strike."
+                                }
+                              },
+                              "required": [
+                                "do"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Add to a ball’s score (and its team’s). See overlay.counter: score."
                             }
                           ]
                         },
@@ -1073,9 +1106,11 @@
                             "merge",
                             "convert",
                             "corner",
-                            "finish"
+                            "finish",
+                            "zone",
+                            "respawn"
                           ],
-                          "description": "bounce = ball hits a wall; hit = two balls collide; eliminate = a ball runs out of hp; strike = a weapon hits a ball; wake = a frozen ball is woken; break = a ball breaks a brick, ring segment or ring; teleport = through a portal; swallow = eaten by a black hole, drain or bigger ball; capture = repaints a territory cell; merge = two balls fused; convert = a ball switched team; corner = a polygon bounce right in a corner; finish = a ball crossed a finish zone."
+                          "description": "bounce = ball hits a wall; hit = two balls collide; eliminate = a ball runs out of hp; strike = a weapon hits a ball; wake = a frozen ball is woken; break = a ball breaks a brick, ring segment or ring; teleport = through a portal; swallow = eaten by a black hole, drain or bigger ball; capture = repaints a territory cell; merge = two balls fused; convert = a ball switched team; corner = a polygon bounce right in a corner; finish = a ball crossed a finish zone; zone = a ball entered any zone (ctx.zone is its index); respawn = a ball lost a life and came back."
                         },
                         "do": {
                           "type": "array",
@@ -1591,6 +1626,33 @@
                                 ],
                                 "additionalProperties": false,
                                 "description": "Lock every ball where it is (a settled pile holds its picture)."
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "do": {
+                                    "type": "string",
+                                    "const": "score"
+                                  },
+                                  "amount": {
+                                    "type": "number",
+                                    "default": 1
+                                  },
+                                  "to": {
+                                    "type": "string",
+                                    "enum": [
+                                      "ball",
+                                      "other"
+                                    ],
+                                    "default": "ball",
+                                    "description": "Who scores: the event’s ball, or the other ball in a hit / strike."
+                                  }
+                                },
+                                "required": [
+                                  "do"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Add to a ball’s score (and its team’s). See overlay.counter: score."
                               }
                             ]
                           },
@@ -2148,6 +2210,33 @@
                                 ],
                                 "additionalProperties": false,
                                 "description": "Lock every ball where it is (a settled pile holds its picture)."
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "do": {
+                                    "type": "string",
+                                    "const": "score"
+                                  },
+                                  "amount": {
+                                    "type": "number",
+                                    "default": 1
+                                  },
+                                  "to": {
+                                    "type": "string",
+                                    "enum": [
+                                      "ball",
+                                      "other"
+                                    ],
+                                    "default": "ball",
+                                    "description": "Who scores: the event’s ball, or the other ball in a hit / strike."
+                                  }
+                                },
+                                "required": [
+                                  "do"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Add to a ball’s score (and its team’s). See overlay.counter: score."
                               }
                             ]
                           },
@@ -2769,10 +2858,11 @@
                           "gravity",
                           "diameter",
                           "level",
-                          "swallowed"
+                          "swallowed",
+                          "score"
                         ],
                         "default": "bounces",
-                        "description": "ringsLeft: rings the lead ball still has to escape, counting down."
+                        "description": "ringsLeft: rings the lead ball still has to escape, counting down. score: the top three scores (or every team’s total)."
                       },
                       "streak": {
                         "type": "boolean",
@@ -2801,7 +2891,55 @@
                             "at": {
                               "type": "number",
                               "minimum": 0,
-                              "description": "Run time (seconds) it appears."
+                              "description": "Run time (seconds) it appears. Give either at or on."
+                            },
+                            "on": {
+                              "type": "string",
+                              "enum": [
+                                "escape",
+                                "bounce",
+                                "hit",
+                                "eliminate",
+                                "strike",
+                                "wake",
+                                "break",
+                                "teleport",
+                                "swallow",
+                                "capture",
+                                "merge",
+                                "convert",
+                                "corner",
+                                "finish",
+                                "caught",
+                                "zone",
+                                "score",
+                                "respawn",
+                                "spawn",
+                                "exit",
+                                "timeUp",
+                                "clock"
+                              ],
+                              "description": "Show it when this event happens instead of at a time (it follows the run, so it survives seed changes). {n} in the text becomes the running count of these events, {label} the ball’s name, {team} its team, {left} the balls still in play."
+                            },
+                            "nth": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "description": "With on: only the nth such event (1 = the first)."
+                            },
+                            "every": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "description": "With on: every nth such event (every: 3 = the 3rd, 6th, 9th…)."
+                            },
+                            "after": {
+                              "type": "number",
+                              "minimum": 0,
+                              "description": "With on: ignore events before this time (seconds)."
+                            },
+                            "zone": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "description": "With on: zone, finish or score: only events at this zone index."
                             },
                             "text": {
                               "type": "string",
@@ -2810,11 +2948,10 @@
                             "for": {
                               "type": "number",
                               "exclusiveMinimum": 0,
-                              "description": "Seconds on screen. Default: until the next caption, at most 4 s."
+                              "description": "Seconds on screen. Default: until the next caption, at most 4 s (event captions: 2 s)."
                             }
                           },
                           "required": [
-                            "at",
                             "text"
                           ],
                           "additionalProperties": false
@@ -3116,6 +3253,60 @@
                                   "type": "integer",
                                   "exclusiveMinimum": 0,
                                   "description": "Breakable: disappears after this many bounces."
+                                },
+                                "move": {
+                                  "type": "object",
+                                  "properties": {
+                                    "dx": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "Full travel in x (px)."
+                                    },
+                                    "dy": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "Full travel in y (px)."
+                                    },
+                                    "period": {
+                                      "type": "number",
+                                      "exclusiveMinimum": 0,
+                                      "default": 4,
+                                      "description": "Seconds for one cycle (once / ease: seconds to travel the whole way)."
+                                    },
+                                    "phase": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "0–1: where in the cycle it starts."
+                                    },
+                                    "shape": {
+                                      "type": "string",
+                                      "enum": [
+                                        "sine",
+                                        "pingpong",
+                                        "saw",
+                                        "once",
+                                        "ease",
+                                        "stops"
+                                      ],
+                                      "default": "sine",
+                                      "description": "sine: smoothly there and back. pingpong: there and back at constant speed. saw: there at constant speed, then snaps back (pistons; it teleports, so keep balls clear of the snap). once: there once at constant speed, then stays (a rising flood, a closing wall). ease: once, eased (doors). stops: an elevator, stopping at `stops` evenly spaced floors on the way there and back."
+                                    },
+                                    "start": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "default": 0,
+                                      "description": "Seconds before it starts moving."
+                                    },
+                                    "stops": {
+                                      "type": "integer",
+                                      "minimum": 2,
+                                      "maximum": 20,
+                                      "default": 3,
+                                      "description": "stops: how many floors (including both ends)."
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "description": "Slide along a path (doors, elevators, pistons, crushers). Pushes the balls it meets."
                                 }
                               },
                               "required": [
@@ -3126,7 +3317,7 @@
                                 "y2"
                               ],
                               "additionalProperties": false,
-                              "description": "A static straight wall (two-sided)."
+                              "description": "A straight wall (two-sided). Static unless it has a `move`."
                             },
                             {
                               "type": "object",
@@ -3164,6 +3355,60 @@
                                   "type": "integer",
                                   "exclusiveMinimum": 0,
                                   "description": "Breakable: disappears after this many bounces."
+                                },
+                                "move": {
+                                  "type": "object",
+                                  "properties": {
+                                    "dx": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "Full travel in x (px)."
+                                    },
+                                    "dy": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "Full travel in y (px)."
+                                    },
+                                    "period": {
+                                      "type": "number",
+                                      "exclusiveMinimum": 0,
+                                      "default": 4,
+                                      "description": "Seconds for one cycle (once / ease: seconds to travel the whole way)."
+                                    },
+                                    "phase": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "0–1: where in the cycle it starts."
+                                    },
+                                    "shape": {
+                                      "type": "string",
+                                      "enum": [
+                                        "sine",
+                                        "pingpong",
+                                        "saw",
+                                        "once",
+                                        "ease",
+                                        "stops"
+                                      ],
+                                      "default": "sine",
+                                      "description": "sine: smoothly there and back. pingpong: there and back at constant speed. saw: there at constant speed, then snaps back (pistons; it teleports, so keep balls clear of the snap). once: there once at constant speed, then stays (a rising flood, a closing wall). ease: once, eased (doors). stops: an elevator, stopping at `stops` evenly spaced floors on the way there and back."
+                                    },
+                                    "start": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "default": 0,
+                                      "description": "Seconds before it starts moving."
+                                    },
+                                    "stops": {
+                                      "type": "integer",
+                                      "minimum": 2,
+                                      "maximum": 20,
+                                      "default": 3,
+                                      "description": "stops: how many floors (including both ends)."
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "description": "Slide along a path (a moving bumper, a goalkeeper)."
                                 }
                               },
                               "required": [
@@ -3172,7 +3417,7 @@
                                 "y"
                               ],
                               "additionalProperties": false,
-                              "description": "A static round peg."
+                              "description": "A round peg. Static unless it has a `move`."
                             },
                             {
                               "type": "object",
@@ -3209,6 +3454,101 @@
                                   "type": "boolean",
                                   "default": false,
                                   "description": "A finish line: the first ball in wins (use with endOn: finish)."
+                                },
+                                "points": {
+                                  "type": "number",
+                                  "default": 0,
+                                  "description": "Score a ball gets on entering (see overlay.counter: score, duration.endOn: score). Team balls score for their team too."
+                                },
+                                "perSecond": {
+                                  "type": "number",
+                                  "default": 0,
+                                  "description": "Score per second a ball gets while inside (king of the hill)."
+                                },
+                                "once": {
+                                  "type": "boolean",
+                                  "default": true,
+                                  "description": "Count (and score, drain) each ball once. Off: a ball that leaves and comes back counts again."
+                                },
+                                "shape": {
+                                  "type": "string",
+                                  "enum": [
+                                    "rect",
+                                    "circle"
+                                  ],
+                                  "default": "rect",
+                                  "description": "circle: the ellipse inside the rectangle (targets, chairs, cups)."
+                                },
+                                "look": {
+                                  "type": "string",
+                                  "enum": [
+                                    "auto",
+                                    "hidden",
+                                    "fill",
+                                    "outline",
+                                    "liquid",
+                                    "target"
+                                  ],
+                                  "default": "auto",
+                                  "description": "How it is drawn. auto: drains as holes, finish lines checkered, other zones as counting bins. fill: a tinted area with its label. outline: a dashed outline (chairs, pads). liquid: a flood with a wavy surface (lava, water: pair with kill). target: rings like a dartboard."
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "description": "Color for fill, outline, liquid and target looks."
+                                },
+                                "move": {
+                                  "type": "object",
+                                  "properties": {
+                                    "dx": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "Full travel in x (px)."
+                                    },
+                                    "dy": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "Full travel in y (px)."
+                                    },
+                                    "period": {
+                                      "type": "number",
+                                      "exclusiveMinimum": 0,
+                                      "default": 4,
+                                      "description": "Seconds for one cycle (once / ease: seconds to travel the whole way)."
+                                    },
+                                    "phase": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "0–1: where in the cycle it starts."
+                                    },
+                                    "shape": {
+                                      "type": "string",
+                                      "enum": [
+                                        "sine",
+                                        "pingpong",
+                                        "saw",
+                                        "once",
+                                        "ease",
+                                        "stops"
+                                      ],
+                                      "default": "sine",
+                                      "description": "sine: smoothly there and back. pingpong: there and back at constant speed. saw: there at constant speed, then snaps back (pistons; it teleports, so keep balls clear of the snap). once: there once at constant speed, then stays (a rising flood, a closing wall). ease: once, eased (doors). stops: an elevator, stopping at `stops` evenly spaced floors on the way there and back."
+                                    },
+                                    "start": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "default": 0,
+                                      "description": "Seconds before it starts moving."
+                                    },
+                                    "stops": {
+                                      "type": "integer",
+                                      "minimum": 2,
+                                      "maximum": 20,
+                                      "default": 3,
+                                      "description": "stops: how many floors (including both ends)."
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "description": "Move along a path: a rising flood (a kill zone with shape once), a sliding goal, a wandering hill."
                                 }
                               },
                               "required": [
@@ -3219,7 +3559,7 @@
                                 "height"
                               ],
                               "additionalProperties": false,
-                              "description": "An invisible region that counts each ball entering it (once per ball)."
+                              "description": "A region that counts each ball entering it (once per ball unless once is off). Drains, finish lines, scoring areas."
                             },
                             {
                               "type": "object",
@@ -3308,6 +3648,12 @@
                                 "frozen": {
                                   "type": "boolean",
                                   "description": "Starts still and weightless; wakes up when another ball hits it (chain reactions)."
+                                },
+                                "lives": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 9,
+                                  "description": "Lives: when it is knocked out (hp, a deadly wall, a drain, a stalker, off-screen) with lives left, it loses one and comes back at its spawn point. Shown as hearts."
                                 },
                                 "arrange": {
                                   "type": "string",
@@ -3494,6 +3840,60 @@
                                 },
                                 "color": {
                                   "type": "string"
+                                },
+                                "move": {
+                                  "type": "object",
+                                  "properties": {
+                                    "dx": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "Full travel in x (px)."
+                                    },
+                                    "dy": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "Full travel in y (px)."
+                                    },
+                                    "period": {
+                                      "type": "number",
+                                      "exclusiveMinimum": 0,
+                                      "default": 4,
+                                      "description": "Seconds for one cycle (once / ease: seconds to travel the whole way)."
+                                    },
+                                    "phase": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "0–1: where in the cycle it starts."
+                                    },
+                                    "shape": {
+                                      "type": "string",
+                                      "enum": [
+                                        "sine",
+                                        "pingpong",
+                                        "saw",
+                                        "once",
+                                        "ease",
+                                        "stops"
+                                      ],
+                                      "default": "sine",
+                                      "description": "sine: smoothly there and back. pingpong: there and back at constant speed. saw: there at constant speed, then snaps back (pistons; it teleports, so keep balls clear of the snap). once: there once at constant speed, then stays (a rising flood, a closing wall). ease: once, eased (doors). stops: an elevator, stopping at `stops` evenly spaced floors on the way there and back."
+                                    },
+                                    "start": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "default": 0,
+                                      "description": "Seconds before it starts moving."
+                                    },
+                                    "stops": {
+                                      "type": "integer",
+                                      "minimum": 2,
+                                      "maximum": 20,
+                                      "default": 3,
+                                      "description": "stops: how many floors (including both ends)."
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "description": "Slide along a path (a pusher, a moving block)."
                                 }
                               },
                               "required": [
@@ -3557,6 +3957,60 @@
                                 },
                                 "color": {
                                   "type": "string"
+                                },
+                                "move": {
+                                  "type": "object",
+                                  "properties": {
+                                    "dx": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "Full travel in x (px)."
+                                    },
+                                    "dy": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "Full travel in y (px)."
+                                    },
+                                    "period": {
+                                      "type": "number",
+                                      "exclusiveMinimum": 0,
+                                      "default": 4,
+                                      "description": "Seconds for one cycle (once / ease: seconds to travel the whole way)."
+                                    },
+                                    "phase": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "0–1: where in the cycle it starts."
+                                    },
+                                    "shape": {
+                                      "type": "string",
+                                      "enum": [
+                                        "sine",
+                                        "pingpong",
+                                        "saw",
+                                        "once",
+                                        "ease",
+                                        "stops"
+                                      ],
+                                      "default": "sine",
+                                      "description": "sine: smoothly there and back. pingpong: there and back at constant speed. saw: there at constant speed, then snaps back (pistons; it teleports, so keep balls clear of the snap). once: there once at constant speed, then stays (a rising flood, a closing wall). ease: once, eased (doors). stops: an elevator, stopping at `stops` evenly spaced floors on the way there and back."
+                                    },
+                                    "start": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "default": 0,
+                                      "description": "Seconds before it starts moving."
+                                    },
+                                    "stops": {
+                                      "type": "integer",
+                                      "minimum": 2,
+                                      "maximum": 20,
+                                      "default": 3,
+                                      "description": "stops: how many floors (including both ends)."
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "description": "The pivot slides along a path."
                                 }
                               },
                               "required": [
@@ -3677,6 +4131,60 @@
                                 },
                                 "color": {
                                   "type": "string"
+                                },
+                                "move": {
+                                  "type": "object",
+                                  "properties": {
+                                    "dx": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "Full travel in x (px)."
+                                    },
+                                    "dy": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "Full travel in y (px)."
+                                    },
+                                    "period": {
+                                      "type": "number",
+                                      "exclusiveMinimum": 0,
+                                      "default": 4,
+                                      "description": "Seconds for one cycle (once / ease: seconds to travel the whole way)."
+                                    },
+                                    "phase": {
+                                      "type": "number",
+                                      "default": 0,
+                                      "description": "0–1: where in the cycle it starts."
+                                    },
+                                    "shape": {
+                                      "type": "string",
+                                      "enum": [
+                                        "sine",
+                                        "pingpong",
+                                        "saw",
+                                        "once",
+                                        "ease",
+                                        "stops"
+                                      ],
+                                      "default": "sine",
+                                      "description": "sine: smoothly there and back. pingpong: there and back at constant speed. saw: there at constant speed, then snaps back (pistons; it teleports, so keep balls clear of the snap). once: there once at constant speed, then stays (a rising flood, a closing wall). ease: once, eased (doors). stops: an elevator, stopping at `stops` evenly spaced floors on the way there and back."
+                                    },
+                                    "start": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "default": 0,
+                                      "description": "Seconds before it starts moving."
+                                    },
+                                    "stops": {
+                                      "type": "integer",
+                                      "minimum": 2,
+                                      "maximum": 20,
+                                      "default": 3,
+                                      "description": "stops: how many floors (including both ends)."
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "description": "The center drifts along a path (a wandering black hole, a passing planet)."
                                 }
                               },
                               "required": [

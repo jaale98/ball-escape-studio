@@ -201,6 +201,14 @@ export class SoundMapper {
         return this.allow('chime', time, 0.08, 3) ? one({ kind: 'chime', midi: [76 + 2 * (e.n ?? 0), 83 + 2 * (e.n ?? 0)], gain: 0.6, pan }) : [];
       case 'shoot':
         return this.allow('shoot', time, 0.1, 3) ? one({ kind: 'shoot', midi: [], gain: 0.6, pan }) : [];
+      case 'score': {
+        // A coin: two quick notes, climbing with the score.
+        if (!this.allow('score', time, 0.12, 2)) return [];
+        const n = 79 + Math.min(12, 2 * ((e.n ?? 0) % 7)) + audio.transpose;
+        return one({ kind: 'chime', midi: [n, n + 7], gain: 0.55, pan });
+      }
+      case 'respawn':
+        return this.allow('zap', time, 0.15, 2) ? one({ kind: 'zap', midi: [], gain: 0.7, pan }) : [];
       default:
         return [];
     }

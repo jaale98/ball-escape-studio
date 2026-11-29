@@ -1,7 +1,7 @@
 import * as M from './dmath';
 import { isDark } from './flicker';
 import { Rng } from './rng';
-import { type Action, ActionSchema, type BallSpec, gravityVec, HEIGHT, PHYSICS_HZ, type Scene, songLoopLength, type TeamSpec, WIDTH } from './scene';
+import { type Action, ActionSchema, type BallSpec, gravityVec, HEIGHT, type MoveSpec, PHYSICS_HZ, type Scene, songLoopLength, type TeamSpec, WIDTH } from './scene';
 import { compileScript, type ScriptContext, type ScriptFn } from './script';
 
 export const DT = 1 / PHYSICS_HZ;
@@ -84,6 +84,61 @@ export interface Ball {
   source?: number;
   /** Locked in place by freezeAll (drawn at full color, unlike a frozen ball). */
   locked?: boolean;
+  /** Points scored (zone points, score actions, scripts). */
+  score: number;
+  /** Lives left, counting this one (undefined = no lives: a knockout is final). */
+  lives?: number;
+  maxLives?: number;
+  /** Where it spawned and how it was launched (lives respawn it here). spawnDir is NaN when it was random. */
+  spawnX: number;
+  spawnY: number;
+  spawnSpeed: number;
+  spawnDir: number;
+}
+
+/** A kinematic path (entity `move`): the offset now and the velocity it moves at. */
+export interface Mover {
+  spec: MoveSpec;
+  /** Base position (before the offset). */
+  bx: number;
+  by: number;
+  ox: number;
+  oy: number;
+  vx: number;
+  vy: number;
+}
+
+/**
+ * Where along its path a mover is at time t (0 = the base position, 1 = the full travel dx, dy).
+ * A pure function of time, so moving walls are deterministic.
+ */
+export function movePath(m: MoveSpec, t: number): number {
+  const u = t < m.start ? m.phase : (t - m.start) / m.period + m.phase;
+  const frac = u - Math.floor(u);
+  switch (m.shape) {
+    case 'sine':
+      return (1 - M.cos(TAU * u)) / 2;
+    case 'pingpong':
+      return frac < 0.5 ? 2 * frac : 2 - 2 * frac;
+    case 'saw':
+      return frac;
+    case 'once':
+      return Math.max(0, Math.min(1, u));
+    case 'ease': {
+      const x = Math.max(0, Math.min(1, u));
+      return x * x * (3 - 2 * x);
+    }
+    case 'stops': {
+      // Up through every floor and back down; each leg moves for 40% of its time and waits for the rest.
+      const legs = 2 * (m.stops - 1);
+      const v = frac * legs;
+      const leg = Math.floor(v);
+      const p = Math.min(1, (v - leg) / 0.4);
+      const s = p * p * (3 - 2 * p);
+      const floor = leg < m.stops - 1 ? leg + s : legs - leg - s;
+      return floor / (m.stops - 1);
+    }
+  }
 }
 
 export interface Weapon {
@@ -178,6 +233,10 @@ export interface Solid {
   pivotEnd: boolean;
   hw: number;
   hh: number;
+  /** A moving solid: its path, and the velocity collisions use (0 when static). */
+  move?: Mover;
+  mvx: number;
+  mvy: number;
 }
 
 export interface Portal {
@@ -206,6 +265,7 @@ export interface Force {
   color: string;
   /** Balls eaten so far. */
   eaten: number;
+  move?: Mover;
 }
 
 interface Emitter {
@@ -255,6 +315,15 @@ export interface Zone {
   count: number;
   kill: boolean;
   finish: boolean;
+  points: number;
+  perSecond: number;
+  once: boolean;
+  shape: 'rect' | 'circle';
+  look: 'auto' | 'hidden' | 'fill' | 'outline' | 'liquid' | 'target';
+  color?: string;
+  move?: Mover;
+  /** Switched off by a script (a chair taken away): it neither counts nor draws. */
+  off?: boolean;
 }
 
 /** Something that follows the ball (stalker entity). */
@@ -328,7 +397,11 @@ export type SimEventType =
   /** A stalker reached a ball. */
   | 'caught'
   /** Four times a second in scenes with stalkers or a drone (keeps sound beds going; n = px from the nearest stalker to its prey, or -1). */
-  | 'pulse';
+  | 'pulse'
+  /** A ball scored (n = its new score, rounded down; zone = the zone, or -1). */
+  | 'score'
+  /** A ball lost a life and came back at its spawn point (x, y = where it went down). */
+  | 'respawn';
 
 export interface SimEvent {
   step: number;
@@ -358,8 +431,8 @@ interface TimelineState {
   where: string;
 }
 
-type RuleEvent = 'bounce' | 'escape' | 'hit' | 'eliminate' | 'strike' | 'wake' | 'break' | 'teleport' | 'swallow' | 'capture' | 'merge' | 'convert' | 'corner' | 'finish';
-const RULE_EVENTS: RuleEvent[] = ['bounce', 'escape', 'hit', 'eliminate', 'strike', 'wake', 'break', 'teleport', 'swallow', 'capture', 'merge', 'convert', 'corner', 'finish'];
+type RuleEvent = 'bounce' | 'escape' | 'hit' | 'eliminate' | 'strike' | 'wake' | 'break' | 'teleport' | 'swallow' | 'capture' | 'merge' | 'convert' | 'corner' | 'finish' | 'zone' | 'respawn';
+const RULE_EVENTS: RuleEvent[] = ['bounce', 'escape', 'hit', 'eliminate', 'strike', 'wake', 'break', 'teleport', 'swallow', 'capture', 'merge', 'convert', 'corner', 'finish', 'zone', 'respawn'];
 
 /** Default power-ups per weapon kind (weapon.grow overrides). */
 const WEAPON_GROW: Record<Weapon['kind'], Weapon['grow']> = {
@@ -449,6 +522,16 @@ export class World {
   gy: number;
   /** First error thrown by a custom rule script (that script is then disabled). */
   scriptError = '';
+  /** The scene scores points (zones with points, score actions, a score counter or ending). */
+  readonly scoring: boolean;
+  /** Points per team (scene.teams order). */
+  teamScores: number[] = [];
+  /** Moving solids, zones and forces. */
+  private readonly movers: Mover[] = [];
+  /** Some ball has lives. */
+  private readonly hasLives: boolean;
+  /** The zone a 'zone' rule is running for (ctx.zone). */
+  private ruleZone = -1;
 
   private endStep = Infinity;
   private filled = false;
@@ -573,7 +656,7 @@ export class World {
           broken: false,
         });
       } else if (e.type === 'wall' || e.type === 'peg' || e.type === 'brick' || e.type === 'spinner') {
-        const base = { id: this.solids.length, color: e.color ?? scene.style.ringColor, alive: true, cx: 0, cy: 0, angle: 0, spin: 0, length: 0, pivotEnd: false, hw: 0, hh: 0, deadly: false, boost: 1 };
+        const base = { id: this.solids.length, color: e.color ?? scene.style.ringColor, alive: true, cx: 0, cy: 0, angle: 0, spin: 0, length: 0, pivotEnd: false, hw: 0, hh: 0, deadly: false, boost: 1, mvx: 0, mvy: 0 };
         if (e.type === 'wall') this.solids.push({ ...base, kind: 'wall', x1: e.x1, y1: e.y1, x2: e.x2, y2: e.y2, half: e.thickness / 2, deadly: e.deadly, boost: e.boost, hp: e.hp, maxHp: e.hp });
         else if (e.type === 'peg') this.solids.push({ ...base, kind: 'peg', x1: e.x, y1: e.y, x2: e.x, y2: e.y, half: e.radius, deadly: e.deadly, boost: e.boost, hp: e.hp, maxHp: e.hp });
         else if (e.type === 'brick')
@@ -583,8 +666,36 @@ export class World {
           this.placeSpinner(s);
           this.solids.push(s);
         }
+        if (e.move) {
+          const s = this.solids[this.solids.length - 1];
+          const [bx, by] = s.kind === 'brick' || s.kind === 'spinner' ? [s.cx, s.cy] : [s.x1, s.y1];
+          s.move = { spec: e.move, bx, by, ox: 0, oy: 0, vx: 0, vy: 0 };
+          // A wall keeps its shape: x2, y2 follow x1, y1.
+          this.movers.push(s.move);
+        }
       } else if (e.type === 'zone') {
-        this.zones.push({ id: this.zones.length, x: e.x, y: e.y, width: e.width, height: e.height, label: e.label, count: 0, kill: e.kill, finish: e.finish });
+        this.zones.push({
+          id: this.zones.length,
+          x: e.x,
+          y: e.y,
+          width: e.width,
+          height: e.height,
+          label: e.label,
+          count: 0,
+          kill: e.kill,
+          finish: e.finish,
+          points: e.points,
+          perSecond: e.perSecond,
+          once: e.once,
+          shape: e.shape,
+          look: e.look,
+          color: e.color,
+        });
+        if (e.move) {
+          const z = this.zones[this.zones.length - 1];
+          z.move = { spec: e.move, bx: e.x, by: e.y, ox: 0, oy: 0, vx: 0, vy: 0 };
+          this.movers.push(z.move);
+        }
       } else if (e.type === 'portal') {
         this.portals.push({ id: this.portals.length, ax: e.a[0], ay: e.a[1], bx: e.b[0], by: e.b[1], r: e.radius, colorA: e.color ?? '#ff9f1c', colorB: e.color ?? '#4dd4ff' });
       } else if (e.type === 'force') {
@@ -603,6 +714,11 @@ export class World {
           color: e.color ?? (e.kind === 'attract' ? '#c77dff' : e.kind === 'vortex' ? '#4dd4ff' : '#ffffff'),
           eaten: 0,
         });
+        if (e.move) {
+          const f = this.forces[this.forces.length - 1];
+          f.move = { spec: e.move, bx: e.x, by: e.y, ox: 0, oy: 0, vx: 0, vy: 0 };
+          this.movers.push(f.move);
+        }
       } else if (e.type === 'emitter') {
         this.emitters.push({ spec: e, made: 0, acc: 0, startStep: Math.round(e.start * PHYSICS_HZ) });
       } else if (e.type === 'territory') {
@@ -761,6 +877,12 @@ export class World {
     this.mergeGrowth = merge && merge.do === 'merge' ? merge.growth : 1.25;
     this.mergeMax = merge && merge.do === 'merge' ? merge.maxLevel : 10;
     this.absorbMax = absorb && absorb.do === 'absorb' ? absorb.max : 400;
+    const code = JSON.stringify(scene.rules) + JSON.stringify(scene.timeline);
+    this.scoring =
+      scene.duration.endOn === 'score' || scene.overlay.counter === 'score' || this.zones.some((z) => z.points !== 0 || z.perSecond !== 0) || /"do":"score"|world\.score\(/.test(code);
+    this.teamScores = scene.teams.map(() => 0);
+    this.hasLives = this.balls.some((b) => b.lives !== undefined);
+    if (this.movers.length) this.moveThings();
 
     // Rhythm lock: pick a tempo so the ball keeps roughly its launch speed.
     const nt = scene.audio.noteTimes;
@@ -821,6 +943,7 @@ export class World {
     }
     this.runTimeline();
     for (const c of this.containers) c.angle = wrap(c.angle + c.spin * DT);
+    if (this.movers.length) this.moveThings();
     for (const s of this.solids) {
       if (s.kind !== 'spinner') continue;
       s.angle = wrap(s.angle + s.spin * DT);
@@ -875,6 +998,13 @@ export class World {
     for (const p of this.pendulums) values.push(p.t1, p.t2, p.w1, p.w2);
     for (const f of this.forces) values.push(f.eaten);
     for (const s of this.stalkers) values.push(s.x, s.y, s.caught);
+    for (const m of this.movers) values.push(m.ox, m.oy);
+    if (this.scoring) {
+      for (const b of this.balls) values.push(b.score);
+      values.push(...this.teamScores);
+    }
+    if (this.hasLives) for (const b of this.balls) values.push(b.lives ?? -1);
+    for (const z of this.zones) if (z.off) values.push(-3, z.id);
     const bytes = new Uint8Array(new Float64Array(values).buffer);
     let h = 2166136261;
     for (let i = 0; i < bytes.length; i++) {
@@ -1087,6 +1217,13 @@ export class World {
       everEscaped: [],
       inZone: this.zones.map(() => false),
       energy: 0,
+      score: 0,
+      lives: spec.lives,
+      maxLives: spec.lives,
+      spawnX: cx,
+      spawnY: cy,
+      spawnSpeed: v,
+      spawnDir: dirDeg !== undefined ? dir : NaN,
     };
     ball.everEscaped = [...ball.escaped];
     // A team ball takes its team's color and emoji unless the spec gives its own.
@@ -1182,9 +1319,9 @@ export class World {
       for (const s of this.solids) {
         if (!s.alive || !b.alive) continue;
         let hit: number;
-        if (s.kind === 'brick') hit = this.collideBox(b, s, e);
-        else if (s.kind === 'spinner') hit = this.collideCapsule(b, s.x1, s.y1, s.x2, s.y2, s.half, s.cx, s.cy, s.spin, e);
-        else hit = this.collideCapsule(b, s.x1, s.y1, s.x2, s.y2, s.half, 0, 0, 0, e);
+        if (s.kind === 'brick') hit = this.collideBox(b, s, e, s.mvx, s.mvy);
+        else if (s.kind === 'spinner') hit = this.collideCapsule(b, s.x1, s.y1, s.x2, s.y2, s.half, s.cx, s.cy, s.spin, e, s.mvx, s.mvy);
+        else hit = this.collideCapsule(b, s.x1, s.y1, s.x2, s.y2, s.half, 0, 0, 0, e, s.mvx, s.mvy);
         if (hit > 0) this.onBounce(b, null, s.id, hit);
       }
       if (this.portals.length && b.alive) this.checkPortals(b);
@@ -1195,8 +1332,11 @@ export class World {
       const m = b.r + 60;
       const huge = this.farX > WIDTH * 4;
       if (huge ? Math.abs(b.x - WIDTH / 2) > this.farX + 8000 || Math.abs(b.y - HEIGHT / 2) > this.farY + 8000 : b.y - m > HEIGHT || b.y + m < -HEIGHT || b.x + m < 0 || b.x - m > WIDTH) {
-        b.alive = false;
-        this.emit('exit', b);
+        // Off the playfield (no rings to escape): a ball with lives comes back.
+        if (!(this.containers.length === 0 && this.loseLife(b))) {
+          b.alive = false;
+          this.emit('exit', b);
+        }
       }
     } else if (b.alive && (Math.abs(b.x - WIDTH / 2) > this.farX || Math.abs(b.y - HEIGHT / 2) > this.farY)) {
       // Safety net: a ball this far off-screen has slipped out of everything; let it go.
@@ -1362,7 +1502,7 @@ export class World {
    * Ball vs. a capsule (segment with rounded ends) that may be spinning about
    * (cx, cy). Pushes the ball out and reflects it. Returns the impact speed, or 0.
    */
-  private collideCapsule(b: Ball, ax: number, ay: number, bx: number, by: number, half: number, cx: number, cy: number, spin: number, e: number): number {
+  private collideCapsule(b: Ball, ax: number, ay: number, bx: number, by: number, half: number, cx: number, cy: number, spin: number, e: number, lvx = 0, lvy = 0): number {
     const abx = bx - ax;
     const aby = by - ay;
     const len2 = abx * abx + aby * aby;
@@ -1380,8 +1520,9 @@ export class World {
     const ny = dy / d;
     b.x = px + nx * min;
     b.y = py + ny * min;
-    const wvx = -spin * (py - cy);
-    const wvy = spin * (px - cx);
+    // The wall's own velocity at the contact: its spin, plus its slide (moving walls).
+    const wvx = -spin * (py - cy) + lvx;
+    const wvy = spin * (px - cx) + lvy;
     const vn = (b.vx - wvx) * nx + (b.vy - wvy) * ny;
     if (vn >= 0) return 0;
     b.vx -= (1 + e) * vn * nx;
@@ -1616,13 +1757,30 @@ export class World {
     }
   }
 
+  /** Is (x, y) inside the zone (its rectangle, or the ellipse inside it)? */
+  insideZone(z: Zone, x: number, y: number): boolean {
+    if (x < z.x || x > z.x + z.width || y < z.y || y > z.y + z.height) return false;
+    if (z.shape === 'rect') return true;
+    const ux = (x - z.x - z.width / 2) / (z.width / 2);
+    const uy = (y - z.y - z.height / 2) / (z.height / 2);
+    return ux * ux + uy * uy <= 1;
+  }
+
   private countZones(): void {
     if (!this.zones.length) return;
     for (const b of this.balls) {
       if (!b.alive) continue;
       for (const z of this.zones) {
-        if (b.inZone[z.id]) continue;
-        if (b.x >= z.x && b.x <= z.x + z.width && b.y >= z.y && b.y <= z.y + z.height) {
+        if (z.off) continue;
+        if (b.inZone[z.id]) {
+          // Already counted. A repeat zone lets go once the ball leaves; a hill scores while it stays.
+          if (z.once && !z.perSecond) continue;
+          const inside = this.insideZone(z, b.x, b.y);
+          if (!inside && !z.once) b.inZone[z.id] = false;
+          else if (inside && z.perSecond && !b.projectile) this.addScore(b, z.perSecond * DT, z.id, false);
+          continue;
+        }
+        if (this.insideZone(z, b.x, b.y)) {
           b.inZone[z.id] = true;
           z.count++;
           this.emit('zone', b, -1, -1, z.id);
@@ -1631,13 +1789,143 @@ export class World {
             if (this.finishWinner < 0) this.finishWinner = b.id;
             this.runRules('finish', b, null, 0, null);
           }
+          if (z.points && !b.projectile) this.addScore(b, z.points, z.id, true);
+          if (this.rules.zone.length) {
+            this.ruleZone = z.id;
+            this.runRules('zone', b, null, 0, null);
+            this.ruleZone = -1;
+          }
           if (z.kill) {
             this.swallowBall(b, null);
             break;
           }
+          if (!b.alive) break;
         }
       }
     }
+  }
+
+  /** Move every moving solid, zone and force to where its path puts it one step from now. */
+  private moveThings(): void {
+    const t0 = this.stepCount * DT;
+    const t1 = t0 + DT;
+    for (const m of this.movers) {
+      const f1 = movePath(m.spec, t1);
+      const df = f1 - movePath(m.spec, t0);
+      m.ox = f1 * m.spec.dx;
+      m.oy = f1 * m.spec.dy;
+      // A saw's snap back is a teleport, not a hit at a thousand px/s.
+      const k = Math.abs(df) > 0.5 ? 0 : df / DT;
+      m.vx = k * m.spec.dx;
+      m.vy = k * m.spec.dy;
+    }
+    for (const s of this.solids) {
+      const m = s.move;
+      if (!m) continue;
+      s.mvx = m.vx;
+      s.mvy = m.vy;
+      if (s.kind === 'brick' || s.kind === 'spinner') {
+        s.cx = m.bx + m.ox;
+        s.cy = m.by + m.oy;
+        if (s.kind === 'brick') [s.x1, s.y1, s.x2, s.y2] = [s.cx, s.cy, s.cx, s.cy];
+      } else {
+        const dx = s.x2 - s.x1;
+        const dy = s.y2 - s.y1;
+        s.x1 = m.bx + m.ox;
+        s.y1 = m.by + m.oy;
+        s.x2 = s.x1 + dx;
+        s.y2 = s.y1 + dy;
+      }
+    }
+    for (const z of this.zones) {
+      if (!z.move) continue;
+      z.x = z.move.bx + z.move.ox;
+      z.y = z.move.by + z.move.oy;
+    }
+    for (const f of this.forces) {
+      if (!f.move) continue;
+      f.x = f.move.bx + f.move.ox;
+      f.y = f.move.by + f.move.oy;
+    }
+  }
+
+  /** Add points to a ball (and its team). `event`: emit a score event (discrete points); continuous scoring emits one per whole point. */
+  addScore(b: Ball, amount: number, zone = -1, event = true): void {
+    // Once the run is decided the scores are final: the tail is the aftermath.
+    if (!amount || b.projectile || this.endStep !== Infinity) return;
+    const before = Math.floor(b.score);
+    b.score += amount;
+    const t = this.teamOf(b.team);
+    if (t >= 0) this.teamScores[t] += amount;
+    if (event || Math.floor(b.score) !== before) {
+      this.emit('score', b, -1, -1, zone);
+      this.events[this.events.length - 1].n = Math.floor(b.score);
+    }
+  }
+
+  /** The leader by score: a team (when teams have points) or a ball. value = its points; tie = no single leader. */
+  scoreLeader(): { ball: number; team: string; value: number; tie: boolean } {
+    if (this.teams.length > 1 && this.teamScores.some((v) => v !== 0)) {
+      const best = Math.max(...this.teamScores);
+      const i = this.teamScores.indexOf(best);
+      return { ball: -1, team: this.teams[i]?.name ?? '', value: best, tie: this.teamScores.lastIndexOf(best) !== i };
+    }
+    let lead: Ball | null = null;
+    let tie = false;
+    for (const b of this.balls) {
+      if (b.projectile) continue;
+      if (!lead || b.score > lead.score) {
+        lead = b;
+        tie = false;
+      } else if (b.score === lead.score) tie = true;
+    }
+    return { ball: lead ? lead.id : -1, team: '', value: lead?.score ?? 0, tie };
+  }
+
+  /** endOn score: crown the leader (nobody on a tie). */
+  private crownLeader(): void {
+    const lead = this.scoreLeader();
+    if (lead.tie || lead.value <= 0) return;
+    if (lead.team) this.winnerTeam = lead.team;
+    else this.winner = lead.ball;
+  }
+
+  /**
+   * A ball with lives left goes down: it loses a life and comes back at its spawn point.
+   * Returns false when it has no lives to spare (the knockout stands).
+   */
+  private loseLife(b: Ball): boolean {
+    if (b.lives === undefined || b.lives <= 1 || b.projectile) return false;
+    b.lives--;
+    this.respawnBall(b);
+    return true;
+  }
+
+  /** Put a ball back at its spawn point, relaunched at its launch speed, with full hp. */
+  respawnBall(b: Ball): void {
+    this.emit('respawn', b);
+    this.events[this.events.length - 1].n = b.lives ?? 0;
+    b.alive = true;
+    b.x = b.spawnX;
+    b.y = b.spawnY;
+    const dir = Number.isNaN(b.spawnDir) ? this.rngAct.range(0, TAU) : b.spawnDir;
+    b.vx = M.cos(dir) * b.spawnSpeed;
+    b.vy = M.sin(dir) * b.spawnSpeed;
+    b.hp = b.maxHp;
+    b.lastDamageStep = this.stepCount;
+    b.frozen = false;
+    b.portal = -1;
+    b.escaped = this.containers.map((c) => c.broken || M.hypot(b.x - c.x, b.y - c.y) >= this.innerRadius(c));
+    b.inZone = this.zones.map(() => false);
+    b.energy = this.energyOf(b);
+    this.runRules('respawn', b, null, 0, null);
+  }
+
+  /** Balls inside zone i right now. */
+  ballsInZone(i: number): Ball[] {
+    const z = this.zones[i];
+    if (!z) return [];
+    return this.balls.filter((b) => b.alive && !b.projectile && this.insideZone(z, b.x, b.y));
   }
 
   private onBounce(b: Ball, c: Container | null, solid: number, strength: number): void {
@@ -1835,6 +2123,7 @@ export class World {
 
   private eliminate(b: Ball): void {
     if (!b.alive) return;
+    if (this.loseLife(b)) return;
     b.alive = false;
     this.eliminations++;
     this.emit('eliminate', b);
@@ -1869,6 +2158,7 @@ export class World {
     const world = this;
     const ctx: ScriptContext = {
       event,
+      zone: this.ruleZone,
       time: this.time,
       ball: b,
       other,
@@ -1901,6 +2191,23 @@ export class World {
           ball.vy = vy;
           ball.energy = world.energyOf(ball);
         },
+        score: (ball, n = 1) => {
+          if (ball && ball.alive && Number.isFinite(n)) world.addScore(ball, n, world.ruleZone, true);
+        },
+        teamScore: (name) => world.teamScores[world.teamOf(name)] ?? 0,
+        respawn: (ball) => {
+          if (ball && !ball.projectile) world.respawnBall(ball);
+        },
+        freeze: (ball) => {
+          if (!ball || !ball.alive) return;
+          ball.frozen = true;
+          ball.vx = 0;
+          ball.vy = 0;
+          ball.energy = 0;
+        },
+        zone: (i) => world.ballsInZone(i),
+        zones: () => world.zones,
+        solids: () => world.solids,
         get time() {
           return world.time;
         },
@@ -2052,6 +2359,11 @@ export class World {
             x.energy = 0;
           }
           break;
+        case 'score': {
+          const who = act.to === 'other' ? other : b;
+          if (who && who.alive) this.addScore(who, act.amount, this.ruleZone, true);
+          break;
+        }
         case 'growForce':
           for (const f of this.forces) {
             f.strength *= act.factor;
@@ -2093,7 +2405,11 @@ export class World {
     }
     if (left <= 0) {
       this.events.push({ step: this.stepCount, type: 'timeUp', ball: -1, ring: -1, solid: -1, zone: -1, x: WIDTH / 2, y: 0, speed: 0 });
-      this.endNow('timeUp');
+      if (this.scene.duration.endOn === 'score') {
+        // Highest score at the buzzer wins (with no target, that is the ending, not a miss).
+        this.crownLeader();
+        this.endNow(this.scene.duration.target === undefined ? 'score' : 'timeUp');
+      } else this.endNow('timeUp');
     }
   }
 
@@ -2142,7 +2458,7 @@ export class World {
   }
 
   /** Ball vs. a (possibly rotated) rectangle. Returns the impact speed, or 0. */
-  private collideBox(b: Ball, s: Solid, e: number): number {
+  private collideBox(b: Ball, s: Solid, e: number, lvx = 0, lvy = 0): number {
     const ca = M.cos(s.angle);
     const sa = M.sin(s.angle);
     const dx = b.x - s.cx;
@@ -2180,7 +2496,7 @@ export class World {
     const wny = nx * sa + ny * ca;
     b.x += wnx * pen;
     b.y += wny * pen;
-    const vn = b.vx * wnx + b.vy * wny;
+    const vn = (b.vx - lvx) * wnx + (b.vy - lvy) * wny;
     if (vn >= 0) return 0;
     b.vx -= (1 + e) * vn * wnx;
     b.vy -= (1 + e) * vn * wny;
@@ -2239,6 +2555,7 @@ export class World {
   /** A ball eaten by a black hole, drain or bigger ball. */
   private swallowBall(b: Ball, f: Force | null): void {
     if (!b.alive) return;
+    if (this.loseLife(b)) return;
     b.alive = false;
     this.swallowed++;
     if (f) f.eaten++;
@@ -2616,6 +2933,9 @@ export class World {
       inZone: [...src.inZone],
       projectile: undefined,
       energy: 0,
+      score: 0,
+      spawnX: x,
+      spawnY: y,
     };
     b.energy = this.energyOf(b);
     this.maxR = Math.max(this.maxR, r);
@@ -2749,6 +3069,13 @@ export class World {
         reason = 'finish';
         this.winner = this.finishWinner;
       } else if (duration.endOn === 'cleared' && this.hadBreakables && this.breakablesLeft === 0) reason = 'cleared';
+      else if (duration.endOn === 'score') {
+        const lead = this.scoreLeader();
+        if (duration.target !== undefined ? lead.value >= duration.target && !lead.tie : !this.scene.clock && this.time >= duration.max - duration.tail) {
+          reason = 'score';
+          this.crownLeader();
+        }
+      }
       if (reason) {
         this.endReason = reason;
         this.climaxStep = reason === 'escaped' && this.firstEscapeStep >= 0 ? this.firstEscapeStep : this.stepCount;

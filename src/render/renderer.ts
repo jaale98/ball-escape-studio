@@ -3,6 +3,7 @@ import { lightLevel } from '../engine/flicker';
 import { HEIGHT, PHYSICS_HZ, racesClock, type Scene, WIDTH } from '../engine/scene';
 import type { Ball, Container, Pendulum, Solid, World } from '../engine/world';
 import { getImage } from '../images';
+import { CaptionTrack } from './captions';
 import { GlBallLayer } from './gl';
 import { type RenderOptions, SAFE_RECT, type SafeLook, TEXT_BAND, TIKTOK_ZONES, TRAIL_ALPHA } from './look';
 
@@ -32,7 +33,7 @@ interface Confetti {
 
 /** A ball the WebGL layer can draw alone (no shape, weapon, label, hp or special style). */
 function isPlain(b: Ball, flat: boolean): boolean {
-  return flat && b.shape === 'circle' && !b.weapon && !b.label && b.hp === undefined && !b.image && !b.emoji && !b.projectile;
+  return flat && b.shape === 'circle' && !b.weapon && !b.label && b.hp === undefined && !b.image && !b.emoji && !b.projectile && b.maxLives === undefined;
 }
 
 const FONTS: Record<string, string> = {
@@ -195,6 +196,12 @@ export class Renderer {
   /** Seconds a forced subliminal flash (big moments) keeps showing, and which word. */
   private subForced = 0;
   private subIndex = 0;
+  /** Timed and event captions. */
+  private readonly captions: CaptionTrack;
+  /** Floating "+10" score pops (world space). */
+  private pops: { x: number; y: number; text: string; life: number; color: string }[] = [];
+  /** Last score seen per ball (to show what a score event added). */
+  private lastScore = new Map<number, number>();
 
   /**
    * @param opts  scale, glow, fps and the tiktok-safe style (see render/look.ts)
@@ -215,6 +222,7 @@ export class Renderer {
     this.ctx.imageSmoothingEnabled = true;
     this.ctx.imageSmoothingQuality = 'high';
     if (this.safe) capShadowBlur(this.ctx, this.safe.maxGlow);
+    this.captions = new CaptionTrack(scene);
     this.rng = new Rng(scene.seed, 'fx');
     this.rngFx2 = new Rng(scene.seed, 'fx2');
     this.rngGlitch = new Rng(scene.seed, 'glitch');
@@ -338,6 +346,7 @@ export class Renderer {
     this.drawBalls(world, glow, !!this.gl);
     if (world.stalkers.length) this.drawStalkers(world, dt, false);
     this.drawParticles(dt);
+    if (this.pops.length) this.drawPops(dt);
     this.drawConfetti(dt);
     if (aperture) ctx.restore();
     if (this.fxBuf && style.droste > 0) {
@@ -1278,6 +1287,11 @@ export class Renderer {
     if (!world.zones.length) return;
     const { ctx } = this;
     for (const z of world.zones) {
+      if (z.off || z.look === 'hidden') continue;
+      if (z.look !== 'auto') {
+        this.drawZoneLook(z);
+        continue;
+      }
       if (z.finish) {
         // A checkered finish strip.
         const sq = Math.max(10, Math.min(24, z.height / 2));
@@ -1316,7 +1330,7 @@ export class Renderer {
       }
     }
     if (!this.scene.overlay.zones) return;
-    const counting = world.zones.filter((z) => !z.kill && !z.finish);
+    const counting = world.zones.filter((z) => !z.kill && !z.finish && z.look === 'auto' && !z.off);
     if (!counting.length) return;
     const max = Math.max(1, ...counting.map((z) => z.count));
     ctx.textAlign = 'center';
@@ -1333,6 +1347,79 @@ export class Renderer {
         ctx.fillStyle = 'rgba(255,255,255,0.7)';
         ctx.fillText(z.label, z.x + z.width / 2, z.y + z.height + 88);
       }
+    }
+  }
+
+  /** A zone with a look: tinted area, dashed outline, a flood with a wavy top, or a target. */
+  private drawZoneLook(z: World['zones'][number]): void {
+    const { ctx } = this;
+    const color = z.color ?? (z.kill ? '#ff5a1f' : z.finish ? '#7cff6b' : '#ffd23f');
+    const cx = z.x + z.width / 2;
+    const cy = z.y + z.height / 2;
+    const shapePath = () => {
+      ctx.beginPath();
+      if (z.shape === 'circle') ctx.ellipse(cx, cy, z.width / 2, z.height / 2, 0, 0, TAU);
+      else ctx.roundRect(z.x, z.y, z.width, z.height, Math.min(18, z.width / 6, z.height / 6));
+    };
+    ctx.save();
+    if (z.look === 'fill') {
+      shapePath();
+      ctx.globalAlpha = 0.22;
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.globalAlpha = 0.85;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = this.lw(3);
+      ctx.stroke();
+    } else if (z.look === 'outline') {
+      shapePath();
+      ctx.setLineDash([14, 10]);
+      ctx.lineDashOffset = -this.clock * 20;
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = 0.9;
+      ctx.lineWidth = this.lw(4);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    } else if (z.look === 'liquid') {
+      // A flood: a glowing body with a slow double wave on top.
+      const top = z.y;
+      const g = ctx.createLinearGradient(0, top, 0, z.y + z.height);
+      g.addColorStop(0, color);
+      g.addColorStop(1, 'rgba(0,0,0,0.85)');
+      ctx.beginPath();
+      ctx.moveTo(z.x, z.y + z.height);
+      for (let x = 0; x <= z.width; x += 12) {
+        const w = Math.sin((x / 90) + this.clock * 2.2) * 7 + Math.sin((x / 37) - this.clock * 3.1) * 3;
+        ctx.lineTo(z.x + x, top + w);
+      }
+      ctx.lineTo(z.x + z.width, z.y + z.height);
+      ctx.closePath();
+      ctx.globalAlpha = 0.88;
+      ctx.fillStyle = g;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 24;
+      ctx.fill();
+    } else if (z.look === 'target') {
+      const rings = 4;
+      for (let k = rings; k >= 1; k--) {
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, (z.width / 2) * (k / rings), (z.height / 2) * (k / rings), 0, 0, TAU);
+        ctx.fillStyle = k % 2 ? color : 'rgba(255,255,255,0.85)';
+        ctx.globalAlpha = 0.75;
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+    const label = z.label ?? (z.points ? `${z.points > 0 ? '+' : ''}${z.points}` : '');
+    if (label && z.look !== 'liquid') {
+      ctx.save();
+      ctx.font = `900 ${Math.round(Math.max(18, Math.min(40, Math.min(z.width, z.height) * 0.3)))}px ${FONT}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = z.look === 'target' ? '#111111' : '#ffffff';
+      ctx.globalAlpha = 0.92;
+      ctx.fillText(label, cx, cy, z.width - 8);
+      ctx.restore();
     }
   }
 
@@ -1934,6 +2021,22 @@ export class Renderer {
         ctx.fillText(stat ? `${b.label} · ${stat}` : b.label, b.x, b.y + b.r + (hasHp ? 22 : 6) + ov.labelSize);
         ctx.shadowBlur = 0;
       }
+      if (b.maxLives !== undefined && b.maxLives > 1) {
+        // Lives as hearts above the ball: full for the ones left, faint for the ones lost.
+        const size = Math.max(16, Math.min(30, b.r * 0.85));
+        const n = b.maxLives;
+        const step = size * 1.05;
+        const y0 = b.y - b.r - (hasHp ? 20 : 8) - size * 0.45;
+        ctx.font = `${Math.round(size)}px ${EMOJI_FONT}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (let k = 0; k < n; k++) {
+          ctx.globalAlpha = k < (b.lives ?? 0) ? 1 : 0.22;
+          ctx.fillText(k < (b.lives ?? 0) ? '❤️' : '🖤', b.x + (k - (n - 1) / 2) * step, y0);
+        }
+        ctx.globalAlpha = 1;
+        ctx.textBaseline = 'alphabetic';
+      }
     }
   }
 
@@ -2362,6 +2465,7 @@ export class Renderer {
     };
     for (; this.cursor < world.events.length; this.cursor++) {
       const e = world.events[this.cursor];
+      this.captions.feed(e, world);
       if (e.type === 'finish' && this.finishers.length < 2 && !this.finishers.some((f) => f.ball === e.ball)) {
         this.finishers.push({ ball: e.ball, step: e.step });
       }
@@ -2436,6 +2540,26 @@ export class Renderer {
         case 'spawn':
           if (e.step > 0) this.burst(e.x, e.y, ballColor(e.ball), 6, 160);
           break;
+        case 'respawn': {
+          // Down where it fell, back where it started.
+          this.burst(e.x, e.y, ballColor(e.ball), 34, 620);
+          const b = world.balls[e.ball];
+          if (b) this.burst(b.spawnX, b.spawnY, '#ffffff', 18, 320);
+          kick(0.4);
+          break;
+        }
+        case 'score': {
+          const prev = this.lastScore.get(e.ball) ?? 0;
+          const now = e.n ?? 0;
+          this.lastScore.set(e.ball, now);
+          const z = e.zone >= 0 ? world.zones[e.zone] : undefined;
+          // Points dripping in (a hill) are shown by the counter; a real score pops.
+          if (now > prev && !(z && z.perSecond && !z.points) && this.pops.length < 24) {
+            this.pops.push({ x: e.x, y: e.y - 30, text: `+${now - prev}`, life: 1, color: ballColor(e.ball) });
+            this.burst(e.x, e.y, ballColor(e.ball), 10, 260);
+          }
+          break;
+        }
         case 'break': {
           tear(0.25);
           const c = e.ring >= 0 ? world.containers[e.ring] : null;
@@ -2541,16 +2665,11 @@ export class Renderer {
   private drawCaptions(world: World, counterY: number, font: string): void {
     const { ctx } = this;
     const { overlay } = this.scene;
-    const list = overlay.captions!;
     const t = world.stepCount / PHYSICS_HZ;
-    let i = -1;
-    for (let k = 0; k < list.length; k++) if (list[k].at <= t) i = k;
-    if (i < 0) return;
-    const c = list[i];
-    const next = list[i + 1]?.at ?? Infinity;
-    const end = Math.min(next, c.at + (c.for ?? 4));
-    if (t >= end) return;
-    const age = t - c.at;
+    const c = this.captions.at(t);
+    if (!c) return;
+    const end = c.end;
+    const age = t - c.start;
     const a = Math.min(1, age / 0.25, (end - t) / 0.3);
     const shown = c.text.slice(0, Math.max(1, Math.ceil(age * 38)));
     const size = overlay.captionSize;
@@ -2569,6 +2688,27 @@ export class Renderer {
     ctx.textAlign = 'left';
     ctx.fillText(shown, WIDTH / 2 - w / 2 + size * 0.6, y, w - size * 1.2);
     ctx.restore();
+  }
+
+  /** "+10" pops that float up and fade. */
+  private drawPops(dt: number): void {
+    const { ctx } = this;
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.font = `900 46px ${FONTS[this.scene.overlay.font]}`;
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = 'rgba(0,0,0,0.7)';
+    for (const p of this.pops) {
+      p.life -= dt / 1.1;
+      p.y -= dt * 90;
+      if (p.life <= 0) continue;
+      ctx.globalAlpha = Math.min(1, p.life * 2.5);
+      ctx.strokeText(p.text, p.x, p.y);
+      ctx.fillStyle = p.color;
+      ctx.fillText(p.text, p.x, p.y);
+    }
+    ctx.restore();
+    this.pops = this.pops.filter((p) => p.life > 0);
   }
 
   private burst(x: number, y: number, color: string, n: number, speed: number): void {
@@ -2671,6 +2811,7 @@ export class Renderer {
     if (overlay.counter === 'diameter' && world.balls[0]) parts.push(`${Math.round(world.balls[0].r * 2)} px across`);
     if (overlay.counter === 'level') parts.push(`Top level ${world.balls.reduce((best, b) => Math.max(best, b.level), 0)}`);
     if (overlay.counter === 'swallowed') parts.push(`${world.swallowed} drained`);
+    if (overlay.counter === 'score') parts.push(this.scoreLine(world));
     const clock = this.scene.clock;
     const left = world.clockLeft();
     if (overlay.timer && !clock) parts.push(clockText(secs));
@@ -2776,6 +2917,19 @@ export class Renderer {
       ctx.textBaseline = 'alphabetic';
       ctx.shadowBlur = 0;
     }
+  }
+
+  /** The score counter: every team's total, or the top three balls. */
+  private scoreLine(world: World): string {
+    const fmt = (v: number) => String(Math.floor(v));
+    if (world.teams.length > 1) return world.teams.map((t, i) => `${t.emoji ? `${t.emoji} ` : ''}${t.name[0].toUpperCase() + t.name.slice(1)} ${fmt(world.teamScores[i] ?? 0)}`).join('  ·  ');
+    const ranked = world.balls.filter((b) => !b.projectile).sort((a, b) => b.score - a.score || a.id - b.id);
+    if (ranked.length === 1) return `${fmt(ranked[0].score)} points`;
+    const medals = ['🥇', '🥈', '🥉'];
+    return ranked
+      .slice(0, 3)
+      .map((b, i) => `${medals[i]} ${b.label ?? b.emoji ?? `#${b.id + 1}`} ${fmt(b.score)}`)
+      .join('   ');
   }
 
   /** overlay.streak: −47 by the ball while it escapes ring after ring, popping on each one, fading after. */

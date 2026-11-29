@@ -31,6 +31,7 @@ export function defaultTemplate(scene: Scene): Template {
   if (scene.audio.rhythmLock || (scene.audio.noteTimes && scene.audio.melody.startsWith('midi:'))) return 'music-sync';
   if (racesClock(scene)) return 'beat-the-clock';
   if (scene.duration.endOn === 'lastStanding') return 'comeback';
+  if (scene.duration.endOn === 'score') return scene.teams.length > 1 ? 'underdog' : 'comeback';
   if (scene.duration.endOn === 'oneTeam' || scene.teams.length > 1) return 'underdog';
   if (scene.duration.endOn === 'finish') return 'photo-finish';
   if (scene.duration.endOn === 'cleared') return 'destruction';
@@ -182,7 +183,13 @@ export function scoreRun(base: Scene, v: Variation, opts: DirectorOptions): RunS
   let teamsAtHalf: number[] | null = null;
   const finishTimes: number[] = [];
   const breakTimes: number[] = [];
+  // Score formats: who leads on points, how often that changes, and when it last did.
+  let scoreLeader = '';
+  let scoreLeadChanges = 0;
+  let lastScoreChange = -1;
+  let scoresAtHalf: Map<number, number> | null = null;
   const teamCounts = (): number[] => {
+    if (w.scoring && scene.teams.length > 1) return [...w.teamScores];
     if (w.territory) return [...w.territory.counts];
     const c = scene.teams.map(() => 0);
     for (const b of w.balls) if (b.alive && !b.projectile && b.team !== undefined) c[w.teamOf(b.team)]++;
@@ -260,6 +267,18 @@ export function scoreRun(base: Scene, v: Variation, opts: DirectorOptions): RunS
         teamLeader = top;
         if (!teamsAtHalf && t >= T / 2) teamsAtHalf = c;
       }
+      if (w.scoring) {
+        const lead = w.scoreLeader();
+        const id = lead.team ? `t:${lead.team}` : `b:${lead.ball}`;
+        if (lead.value > 0 && !lead.tie) {
+          if (scoreLeader && id !== scoreLeader) {
+            scoreLeadChanges++;
+            lastScoreChange = t;
+          }
+          scoreLeader = id;
+        }
+        if (!scoresAtHalf && t >= T / 2) scoresAtHalf = new Map(w.balls.filter((b) => !b.projectile).map((b) => [b.id, b.score]));
+      }
       if (!halfSampled && t >= T / 2) {
         halfSampled = true;
         for (const b of w.balls) if (b.alive && b.hp !== undefined) hpAtHalf.set(b.id, b.hp);
@@ -297,7 +316,13 @@ export function scoreRun(base: Scene, v: Variation, opts: DirectorOptions): RunS
     const ranked = [...hpAtHalf.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
     comeback = clamp01(ranked.indexOf(winnerBall.id) / Math.max(1, ranked.length - 1));
   }
-  const lead = clamp01((leadChanges + teamLeadChanges) / 5);
+  if (winnerBall && scoresAtHalf && scoresAtHalf.size > 1 && hpAtHalf.size === 0) {
+    const ranked = [...scoresAtHalf.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([id]) => id);
+    comeback = clamp01(ranked.indexOf(winnerBall.id) / Math.max(1, ranked.length - 1));
+  }
+  const lead = clamp01((leadChanges + teamLeadChanges + scoreLeadChanges) / 5);
+  // A lead that changes hands late is the drama of a score format.
+  const lateLead = lastScoreChange > 0 ? gauss((climax > 0 ? climax : w.time) - lastScoreChange, 0.2 * Math.max(4, climax > 0 ? climax : w.time)) : 0;
   // Team formats: the eventual winner was behind at halfway.
   let underdog = 0;
   const winTeam = w.winnerTeam ? w.teamOf(w.winnerTeam) : -1;
@@ -338,10 +363,18 @@ export function scoreRun(base: Scene, v: Variation, opts: DirectorOptions): RunS
     case 'comeback':
       Object.assign(signals, { comeback, lead, misses });
       weights = { comeback: 3, lead: 2, timing: 1, misses: 1 };
+      if (w.scoring) {
+        signals.lateLead = lateLead;
+        weights.lateLead = 2;
+      }
       break;
     case 'underdog':
       Object.assign(signals, { underdog, lead });
       weights = { underdog: 3, lead: 2, timing: 2, pacing: 1 };
+      if (w.scoring) {
+        signals.lateLead = lateLead;
+        weights.lateLead = 2;
+      }
       break;
     case 'photo-finish':
       Object.assign(signals, { photo, comeback });
@@ -384,6 +417,7 @@ export function scoreRun(base: Scene, v: Variation, opts: DirectorOptions): RunS
   if (winnerBall) facts.push(`${winnerBall.label ?? `ball ${winnerBall.id}`} wins`);
   if (w.winnerTeam) facts.push(`${w.winnerTeam} wins`);
   if (teamLeadChanges) facts.push(`${teamLeadChanges} takeovers`);
+  if (scoreLeadChanges) facts.push(`${scoreLeadChanges} lead changes on points, last at ${lastScoreChange.toFixed(1)}s`);
   if (w.breaks) facts.push(`${w.breaks} breaks`);
   if (w.captures) facts.push(`${w.captures} cells painted`);
   if (w.conversions) facts.push(`${w.conversions} converted`);

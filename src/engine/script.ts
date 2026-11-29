@@ -7,14 +7,20 @@
  *
  * What a script gets (`ctx`):
  *   ctx.event      'bounce' | 'escape' | 'hit' | 'eliminate' | 'strike' | 'wake' | 'break' | 'teleport'
- *                  | 'swallow' | 'capture' | 'merge' | 'convert' | 'corner' | 'finish' | 'timeline'
+ *                  | 'swallow' | 'capture' | 'merge' | 'convert' | 'corner' | 'finish' | 'zone' | 'respawn' | 'timeline'
+ *   ctx.zone       the zone index for a 'zone' event (and a score action or world.score() inside it), else -1
  *   ctx.time       seconds since the start
  *   ctx.ball       the ball the event happened to (mutable: x, y, vx, vy, r, color, hp, label…), or null
  *   ctx.other      the other ball in a hit / strike / wake, or null
  *   ctx.container  the ring or polygon involved (mutable: spin, radius, gaps…), or null
  *   ctx.world      balls(), spawn({x,y,speed,direction,radius,color}), do(action), gravity(x, y), end(), time, bounces,
- *                  kill(ball) (eliminate it: counts for lastStanding), setVelocity(ball, vx, vy) (set and keep it,
- *                  for any ball, e.g. from a timeline script)
+ *                  kill(ball) (eliminate it: counts for lastStanding; a ball with lives respawns instead),
+ *                  setVelocity(ball, vx, vy) (set and keep it, for any ball, e.g. from a timeline script),
+ *                  score(ball, n) (add points to it and its team), teamScore(name),
+ *                  respawn(ball) (back to its spawn point, full hp; works on a dead ball too),
+ *                  freeze(ball) (stop it dead: it wakes when another ball hits it hard enough),
+ *                  zone(i) (the balls inside zone i right now), zones() (every zone: set .off = true to take one away,
+ *                  or change .label, .points), solids() (walls, pegs, bricks, spinners: .alive, .color…)
  *                  (do() takes any action, V2 ones included: split, clone, moveGap, addSide, growForce, freezeAll…)
  *   ctx.rng        seeded randomness: next(), range(min, max), int(n)
  *   ctx.state      an object that persists between calls (counters, flags)
@@ -25,7 +31,7 @@
  * first, so a script that loops forever is caught instead of freezing the page.
  */
 import * as D from './dmath';
-import type { Ball, Container } from './world';
+import type { Ball, Container, Solid, Zone } from './world';
 
 export interface ScriptWorld {
   balls(): Ball[];
@@ -37,12 +43,27 @@ export interface ScriptWorld {
   kill(ball: Ball): void;
   /** Set a ball's velocity and keep it (re-bases its energy budget). */
   setVelocity(ball: Ball, vx: number, vy: number): void;
+  /** Add points to a ball (and its team). */
+  score(ball: Ball, n?: number): void;
+  /** A team's points. */
+  teamScore(name: string): number;
+  /** Send a ball back to its spawn point at its launch speed, with full hp (a dead one comes back to life). */
+  respawn(ball: Ball): void;
+  /** Stop a ball dead (frozen): another ball hitting it hard enough wakes it (a 'wake' rule). */
+  freeze(ball: Ball): void;
+  /** The balls inside zone i right now. */
+  zone(i: number): Ball[];
+  /** Every zone (mutable: off, label, points, perSecond). */
+  zones(): Zone[];
+  /** Every wall, peg, brick and spinner (mutable: alive, color, deadly, boost). */
+  solids(): Solid[];
   readonly time: number;
   readonly bounces: number;
 }
 
 export interface ScriptContext {
   event: string;
+  zone: number;
   time: number;
   ball: Ball | null;
   other: Ball | null;
