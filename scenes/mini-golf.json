@@ -1,0 +1,179 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Mini golf",
+  "category": "escape",
+  "description": "One ball, a windmill, a sliding gate and a cup. It takes as many strokes as it needs, but the course closes in 30 seconds.",
+  "tags": [
+    "sports",
+    "golf",
+    "clock",
+    "moving wall"
+  ],
+  "seed": 95,
+  "clock": {
+    "seconds": 30,
+    "final": 6
+  },
+  "duration": {
+    "endOn": "finish",
+    "tail": 2.5
+  },
+  "world": {
+    "gravity": 0,
+    "keepEnergy": false,
+    "restitution": 0.82,
+    "friction": 0.08,
+    "damping": 1.1
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 120,
+      "y1": 520,
+      "x2": 120,
+      "y2": 1420,
+      "thickness": 16,
+      "color": "#f1faee"
+    },
+    {
+      "type": "wall",
+      "x1": 960,
+      "y1": 520,
+      "x2": 960,
+      "y2": 1420,
+      "thickness": 16,
+      "color": "#f1faee"
+    },
+    {
+      "type": "wall",
+      "x1": 120,
+      "y1": 520,
+      "x2": 960,
+      "y2": 520,
+      "thickness": 16,
+      "color": "#f1faee"
+    },
+    {
+      "type": "wall",
+      "x1": 120,
+      "y1": 1420,
+      "x2": 960,
+      "y2": 1420,
+      "thickness": 16,
+      "color": "#f1faee"
+    },
+    {
+      "type": "zone",
+      "x": 774,
+      "y": 604,
+      "width": 52,
+      "height": 52,
+      "shape": "circle",
+      "finish": true,
+      "look": "target",
+      "color": "#111111"
+    },
+    {
+      "type": "wall",
+      "x1": 560,
+      "y1": 760,
+      "x2": 880,
+      "y2": 760,
+      "thickness": 14,
+      "color": "#f1faee"
+    },
+    {
+      "type": "wall",
+      "x1": 560,
+      "y1": 600,
+      "x2": 560,
+      "y2": 760,
+      "thickness": 14,
+      "color": "#f1faee"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 900,
+      "length": 300,
+      "width": 16,
+      "spin": 1.4,
+      "color": "#e63946"
+    },
+    {
+      "type": "wall",
+      "x1": 130,
+      "y1": 1100,
+      "x2": 400,
+      "y2": 1100,
+      "thickness": 14,
+      "color": "#f1faee",
+      "move": {
+        "dx": 180,
+        "period": 3.2,
+        "shape": "sine"
+      }
+    },
+    {
+      "type": "wall",
+      "x1": 950,
+      "y1": 1100,
+      "x2": 680,
+      "y2": 1100,
+      "thickness": 14,
+      "color": "#f1faee",
+      "move": {
+        "dx": -180,
+        "period": 3.2,
+        "shape": "sine"
+      }
+    },
+    {
+      "type": "peg",
+      "x": 300,
+      "y": 720,
+      "radius": 34,
+      "color": "#f1faee"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "x": 540,
+      "y": 1330,
+      "color": "#ffffff"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.05,
+      "script": "const S = ctx.state; const W = ctx.world; const t = ctx.time; const b = W.balls()[0]; if (!b) return; if (S.last === undefined) S.last = -1; if (Math.hypot(b.vx, b.vy) > 30 || t - S.last < 0.7) return; const d = Math.hypot(800 - b.x, 630 - b.y); const a = Math.atan2(630 - b.y, 800 - b.x) + ctx.rng.range(-0.45, 0.45); const v = Math.min(1600, d * 1.1 * ctx.rng.range(0.85, 1.35) + 120); W.setVelocity(b, Math.cos(a) * v, Math.sin(a) * v); W.score(b, 1); S.last = t;"
+    }
+  ],
+  "style": {
+    "background": "#2a9d8f",
+    "ringColor": "#f1faee",
+    "trail": 0.6,
+    "trailStyle": "comet",
+    "glow": false,
+    "ballStyle": "3d"
+  },
+  "audio": {
+    "instrument": "kalimba",
+    "volume": 0.55,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Par 3",
+    "font": "rounded",
+    "counter": "none",
+    "captions": [
+      {
+        "on": "score",
+        "text": "Stroke {score}",
+        "for": 1.2
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Lightning round",
+      "emoji": "⚡",
+      "kind": "pace",
+      "note": "Twenty seconds on the clock.",
+      "seed": 60,
+      "patch": {
+        "clock": {
+          "seconds": 20
+        }
+      }
+    },
+    {
+      "name": "Eight a side",
+      "emoji": "💪",
+      "kind": "twist",
+      "note": "Eight shovers on each team.",
+      "seed": 20,
+      "patch": {
+        "overlay": {
+          "title": "Eight a side"
+        }
+      },
+      "set": {
+        "entities.7.count": 8,
+        "entities.8.count": 8
+      }
+    },
+    {
+      "name": "Cyberpunk",
+      "emoji": "🌆",
+      "kind": "look",
+      "note": "Hot pink and electric cyan.",
+      "seed": 368,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "cyberpunk"
+        }
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🔥",
+      "kind": "vibe",
+      "note": "A 3-2-1, slow motion at the climax, a bass drop and confetti.",
+      "seed": 376,
+      "modifiers": [
+        "hype"
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 592,
+      "modifiers": [
+        "arcade"
+      ]
+    }
+  ]
+}

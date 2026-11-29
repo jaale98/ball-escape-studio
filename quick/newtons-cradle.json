@@ -1,0 +1,63 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Hard strike",
+      "emoji": "💥",
+      "kind": "pace",
+      "note": "The striker comes in much faster.",
+      "seed": 2,
+      "set": {
+        "timeline.0.script": "const b = ctx.world.balls()[5]; const a = ctx.rng.range(-0.012, 0.012); ctx.world.setVelocity(b, 1500 * Math.cos(a), 1500 * Math.sin(a));"
+      }
+    },
+    {
+      "name": "A little gravity",
+      "emoji": "🍎",
+      "kind": "twist",
+      "note": "A touch of gravity: the balls start bouncing off the floor and the order falls apart sooner.",
+      "seed": 3,
+      "patch": {
+        "overlay": {
+          "title": "Gravity ruins everything"
+        },
+        "world": {
+          "gravity": 120
+        }
+      }
+    },
+    {
+      "name": "Gold",
+      "emoji": "🥇",
+      "kind": "look",
+      "note": "Gold on black.",
+      "seed": 4,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "gold"
+        }
+      ]
+    },
+    {
+      "name": "ASMR",
+      "emoji": "🫧",
+      "kind": "vibe",
+      "note": "Soft close taps, no big hits, long silky trails.",
+      "seed": 5,
+      "modifiers": [
+        "asmr"
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 6,
+      "modifiers": [
+        "lofi"
+      ]
+    }
+  ]
+}

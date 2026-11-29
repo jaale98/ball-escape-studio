@@ -1,0 +1,73 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Lightning round",
+      "emoji": "⚡",
+      "kind": "pace",
+      "note": "Twenty seconds, everyone a little faster.",
+      "seed": 57,
+      "patch": {
+        "clock": {
+          "seconds": 20
+        },
+        "world": {
+          "speedScale": 1.2
+        }
+      }
+    },
+    {
+      "name": "Moving hill",
+      "emoji": "🏔️",
+      "kind": "twist",
+      "note": "The hill slides back and forth, so whoever holds it has to chase it.",
+      "seed": 125,
+      "patch": {
+        "overlay": {
+          "title": "The hill won’t sit still"
+        }
+      },
+      "set": {
+        "entities.2.x": 270,
+        "entities.2.move": {
+          "dx": 300,
+          "period": 5,
+          "shape": "sine"
+        }
+      }
+    },
+    {
+      "name": "Gold",
+      "emoji": "🥇",
+      "kind": "look",
+      "note": "Gold on black.",
+      "seed": 268,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "gold"
+        }
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🔥",
+      "kind": "vibe",
+      "note": "A 3-2-1, slow motion at the climax, a bass drop and confetti.",
+      "seed": 226,
+      "modifiers": [
+        "hype"
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 359,
+      "modifiers": [
+        "arcade"
+      ]
+    }
+  ]
+}

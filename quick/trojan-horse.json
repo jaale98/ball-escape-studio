@@ -1,0 +1,71 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Fast forward",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everything moves a third faster.",
+      "seed": 17,
+      "patch": {
+        "world": {
+          "speedScale": 1.25
+        }
+      },
+      "target": 20
+    },
+    {
+      "name": "A bigger army",
+      "emoji": "⚔️",
+      "kind": "twist",
+      "note": "Twelve soldiers hide in the horse.",
+      "seed": 153,
+      "patch": {
+        "overlay": {
+          "title": "Twelve in the horse"
+        }
+      },
+      "set": {
+        "entities.2.count": 12
+      }
+    },
+    {
+      "name": "Weak horse",
+      "emoji": "🐴",
+      "kind": "twist",
+      "note": "The horse cracks open much sooner.",
+      "seed": 347,
+      "patch": {
+        "overlay": {
+          "title": "Cheap wood"
+        }
+      },
+      "set": {
+        "entities.1.hp": 180
+      }
+    },
+    {
+      "name": "Sunset",
+      "emoji": "🌅",
+      "kind": "look",
+      "note": "Warm sunset colors.",
+      "seed": 91,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "sunset"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 235,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Faster flood",
+      "emoji": "🌊",
+      "kind": "pace",
+      "note": "The water rises in twenty seconds.",
+      "seed": 2,
+      "patch": {
+        "clock": {
+          "seconds": 20
+        }
+      },
+      "set": {
+        "entities.5.move.period": 20
+      }
+    },
+    {
+      "name": "A small door",
+      "emoji": "🚪",
+      "kind": "twist",
+      "note": "The ark’s door is half as wide.",
+      "seed": 3,
+      "patch": {
+        "overlay": {
+          "title": "A very small door"
+        }
+      },
+      "set": {
+        "entities.4.width": 150,
+        "entities.4.x": 465
+      }
+    },
+    {
+      "name": "Deep blue",
+      "emoji": "🌊",
+      "kind": "look",
+      "note": "Ocean blues.",
+      "seed": 4,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "ocean"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 5,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Greensleeves",
+      "emoji": "🎵",
+      "kind": "sound",
+      "note": "Bounces play Greensleeves.",
+      "seed": 6,
+      "patch": {
+        "audio": {
+          "melody": "midi:greensleeves"
+        }
+      }
+    }
+  ]
+}

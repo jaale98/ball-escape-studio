@@ -1,0 +1,79 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 43,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "Six a side",
+      "emoji": "🚩",
+      "kind": "twist",
+      "note": "Six players a side: more raiders, more defenders.",
+      "seed": 3,
+      "patch": {
+        "overlay": {
+          "title": "Six a side"
+        }
+      },
+      "set": {
+        "entities.15.count": 6,
+        "entities.16.count": 6,
+        "entities.15.labels": [
+          "Ruby",
+          "Rex",
+          "Rio",
+          "Rae",
+          "Roo",
+          "Ray"
+        ],
+        "entities.16.labels": [
+          "Blu",
+          "Bea",
+          "Bo",
+          "Bay",
+          "Bix",
+          "Bram"
+        ]
+      }
+    },
+    {
+      "name": "Meadow",
+      "emoji": "🌼",
+      "kind": "look",
+      "note": "Spring greens and flowers.",
+      "seed": 7,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "meadow"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 122,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 231,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

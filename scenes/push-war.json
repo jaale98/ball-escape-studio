@@ -1,0 +1,164 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Push war",
+  "category": "teams",
+  "description": "Six red and six blue shove one giant boulder toward the other goal. Every goal resets it; most goals at the buzzer wins.",
+  "tags": [
+    "sports",
+    "teams",
+    "giant ball",
+    "clock"
+  ],
+  "seed": 152,
+  "teams": [
+    {
+      "name": "red",
+      "color": "#ef233c"
+    },
+    {
+      "name": "blue",
+      "color": "#3a86ff"
+    }
+  ],
+  "clock": {
+    "seconds": 30,
+    "final": 6
+  },
+  "duration": {
+    "endOn": "score",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0,
+    "keepEnergy": false,
+    "restitution": 0.95,
+    "damping": 0.25
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 690,
+      "x2": 80,
+      "y2": 1230,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 690,
+      "x2": 1000,
+      "y2": 1230,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 690,
+      "x2": 1000,
+      "y2": 690,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 1230,
+      "x2": 1000,
+      "y2": 1230,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "zone",
+      "x": 86,
+      "y": 696,
+      "width": 160,
+      "height": 528,
+      "look": "fill",
+      "color": "#ef233c",
+      "label": "RED"
+    },
+    {
+      "type": "zone",
+      "x": 834,
+      "y": 696,
+      "width": 160,
+      "height": 528,
+      "look": "fill",
+      "color": "#3a86ff",
+      "label": "BLUE"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 80,
+      "speed": 0,
+      "x": 540,
+      "y": 960,
+      "color": "#f1faee",
+      "emoji": "🪨"
+    },
+    {
+      "type": "ball",
+      "count": 6,
+      "radius": 20,
+      "speed": 300,
+      "team": "red",
+      "x": 300,
+      "y": 960,
+      "spread": 150
+    },
+    {
+      "type": "ball",
+      "count": 6,
+      "radius": 20,
+      "speed": 300,
+      "team": "blue",
+      "x": 780,
+      "y": 960,
+      "spread": 150
+    }
+  ],
+  "rules": [
+    {
+      "on": "zone",
+      "script": "if (ctx.ball.r < 60) return; const team = ctx.zone === 0 ? 'blue' : 'red'; const s = ctx.world.balls().find(b => b.team === team); if (s) ctx.world.score(s, 1); ctx.world.respawn(ctx.ball);"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.02,
+      "script": "const all = ctx.world.balls(); const g = all.find(b => b.r > 60); if (!g) return; for (const b of all) { if (!b.team) continue; const dir = b.team === 'red' ? 1 : -1; let ax, ay; if (dir * (g.x - b.x) > g.r * 0.4) { ax = dir * 1500; ay = (g.y - b.y) * 4; } else { ax = -dir * 900; ay = (b.y >= g.y ? 1 : -1) * 1600; } let vx = b.vx + ax * 0.02, vy = b.vy + ay * 0.02; const s = Math.hypot(vx, vy); if (s > 900) { vx *= 900 / s; vy *= 900 / s; } ctx.world.setVelocity(b, vx, vy); }"
+    }
+  ],
+  "style": {
+    "background": "#1f2937",
+    "ringColor": "#ffffff",
+    "trail": 0.35,
+    "ballStyle": "3d"
+  },
+  "audio": {
+    "melody": "midi:william-tell",
+    "instrument": "synth",
+    "volume": 0.45,
+    "climax": "drop"
+  },
+  "camera": {
+    "shake": 0.6
+  },
+  "overlay": {
+    "title": "Push it into their goal",
+    "font": "condensed",
+    "counter": "score",
+    "captions": [
+      {
+        "on": "score",
+        "text": "GOAL! {team}",
+        "for": 1.5
+      }
+    ]
+  }
+}

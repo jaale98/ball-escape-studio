@@ -1,0 +1,255 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Osmosis",
+  "category": "satisfying",
+  "description": "A wall of pegs with gaps only the small ones fit through. The little red ones spread out evenly; the big blue ones never can.",
+  "tags": [
+    "science",
+    "diffusion",
+    "calm",
+    "satisfying"
+  ],
+  "seed": 1,
+  "duration": {
+    "max": 30,
+    "endOn": "never",
+    "tail": 0
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 560,
+      "x2": 90,
+      "y2": 1360,
+      "thickness": 14,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 560,
+      "x2": 990,
+      "y2": 1360,
+      "thickness": 14,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 560,
+      "x2": 990,
+      "y2": 560,
+      "thickness": 14,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1360,
+      "x2": 990,
+      "y2": 1360,
+      "thickness": 14,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 578,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 616,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 654,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 692,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 730,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 768,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 806,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 844,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 882,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 920,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 958,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 996,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 1034,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 1072,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 1110,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 1148,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 1186,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 1224,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 1262,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 1300,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 1338,
+      "radius": 9,
+      "color": "#ffafcc"
+    },
+    {
+      "type": "ball",
+      "count": 70,
+      "radius": 7,
+      "speed": 520,
+      "x": 315,
+      "y": 960,
+      "spread": 200,
+      "color": "#ff4d6d"
+    },
+    {
+      "type": "ball",
+      "count": 16,
+      "radius": 18,
+      "speed": 300,
+      "x": 315,
+      "y": 960,
+      "spread": 180,
+      "color": "#4dd4ff"
+    }
+  ],
+  "style": {
+    "background": "#1a1423",
+    "ringColor": "#ffafcc",
+    "trail": 0.4,
+    "ballStyle": "glossy"
+  },
+  "audio": {
+    "instrument": "glass",
+    "volume": 0.35,
+    "bounceSpacing": 0.06
+  },
+  "overlay": {
+    "title": "Only the small ones fit",
+    "font": "serif",
+    "counter": "none",
+    "timer": false,
+    "captions": [
+      {
+        "at": 0.5,
+        "text": "Left: crowded. Right: empty.",
+        "for": 3
+      },
+      {
+        "at": 20,
+        "text": "Equilibrium.",
+        "for": 4
+      }
+    ]
+  }
+}

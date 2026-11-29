@@ -1,0 +1,69 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Fast break",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Quicker players, quicker game.",
+      "seed": 61,
+      "patch": {
+        "world": {
+          "speedScale": 1.25
+        }
+      },
+      "target": 25
+    },
+    {
+      "name": "3 vs 3",
+      "emoji": "🤾",
+      "kind": "twist",
+      "note": "Three a side with more hit points each.",
+      "seed": 262,
+      "patch": {
+        "overlay": {
+          "title": "3 vs 3"
+        }
+      },
+      "set": {
+        "entities.5.count": 3,
+        "entities.6.count": 3,
+        "entities.5.hp": 6,
+        "entities.6.hp": 6
+      }
+    },
+    {
+      "name": "Retro",
+      "emoji": "📺",
+      "kind": "look",
+      "note": "Faded retro colors.",
+      "seed": 29,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "retro"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 150,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🔥",
+      "kind": "vibe",
+      "note": "A 3-2-1, slow motion at the climax, a bass drop and confetti.",
+      "seed": 7,
+      "modifiers": [
+        "hype"
+      ]
+    }
+  ]
+}

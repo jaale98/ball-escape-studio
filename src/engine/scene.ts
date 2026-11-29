@@ -764,7 +764,7 @@ export function racesClock(scene: Scene): boolean {
   // Highest score at the buzzer: the clock is the ending, not something to beat.
   if (scene.duration.endOn === 'score' && scene.duration.target === undefined) return false;
   if (scene.duration.endOn !== 'never') return true;
-  return /world\.end\(|"do":"end"/.test(JSON.stringify(scene.rules) + JSON.stringify(scene.timeline));
+  return /\.end\(\)|"do":"end"/.test(JSON.stringify(scene.rules) + JSON.stringify(scene.timeline));
 }
 
 /** Gravity as a vector. */

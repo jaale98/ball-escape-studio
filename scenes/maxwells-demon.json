@@ -1,0 +1,151 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Maxwell’s demon",
+  "category": "surreal",
+  "description": "A little demon minds the door between two rooms: fast balls may only go right, slow ones only left. Watch the heat sort itself.",
+  "tags": [
+    "science",
+    "physics",
+    "sorting",
+    "clock"
+  ],
+  "seed": 14,
+  "clock": {
+    "seconds": 45,
+    "final": 6
+  },
+  "duration": {
+    "endOn": "never",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 560,
+      "x2": 90,
+      "y2": 1360,
+      "thickness": 14,
+      "color": "#adb5bd"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 560,
+      "x2": 990,
+      "y2": 1360,
+      "thickness": 14,
+      "color": "#adb5bd"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 560,
+      "x2": 990,
+      "y2": 560,
+      "thickness": 14,
+      "color": "#adb5bd"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1360,
+      "x2": 990,
+      "y2": 1360,
+      "thickness": 14,
+      "color": "#adb5bd"
+    },
+    {
+      "type": "wall",
+      "x1": 540,
+      "y1": 560,
+      "x2": 540,
+      "y2": 850,
+      "thickness": 14,
+      "color": "#adb5bd"
+    },
+    {
+      "type": "wall",
+      "x1": 540,
+      "y1": 1070,
+      "x2": 540,
+      "y2": 1360,
+      "thickness": 14,
+      "color": "#adb5bd"
+    },
+    {
+      "type": "zone",
+      "x": 470,
+      "y": 890,
+      "width": 140,
+      "height": 140,
+      "shape": "circle",
+      "look": "outline",
+      "color": "#ff4d6d",
+      "label": "😈"
+    },
+    {
+      "type": "ball",
+      "count": 18,
+      "radius": 14,
+      "speed": 800,
+      "x": 540,
+      "y": 960,
+      "spread": 360,
+      "color": "#ff6b35"
+    },
+    {
+      "type": "ball",
+      "count": 18,
+      "radius": 14,
+      "speed": 330,
+      "x": 540,
+      "y": 960,
+      "spread": 360,
+      "color": "#4cc9f0"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.005,
+      "script": "const S = ctx.state; S.side = S.side || {}; for (const b of ctx.world.balls()) { const side = b.x < 540 ? -1 : 1; const prev = S.side[b.id]; if (prev !== undefined && prev !== side) { const fast = Math.hypot(b.vx, b.vy) > 450; if ((prev === -1) !== fast) { b.x = prev === -1 ? 540 - b.r - 2 : 540 + b.r + 2; ctx.world.setVelocity(b, -b.vx, b.vy); continue; } } S.side[b.id] = side; }"
+    },
+    {
+      "every": 0.25,
+      "script": "if (ctx.world.balls().every(b => (Math.hypot(b.vx, b.vy) > 450) === (b.x > 540))) ctx.world.end();"
+    }
+  ],
+  "style": {
+    "background": "#0d1b2a",
+    "ringColor": "#adb5bd",
+    "trail": 0.5,
+    "ballStyle": "glossy"
+  },
+  "audio": {
+    "instrument": "glass",
+    "volume": 0.45,
+    "bounceSpacing": 0.04,
+    "drone": "hum",
+    "droneVolume": 0.25
+  },
+  "overlay": {
+    "title": "Maxwell’s demon",
+    "font": "serif",
+    "counter": "none",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Fast ones may go right. Slow ones, left.",
+        "for": 3.5
+      },
+      {
+        "at": 18,
+        "text": "Entropy, running backwards.",
+        "for": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Coin pusher",
+  "category": "satisfying",
+  "description": "Gold coins rain onto a ledge where a pusher shoves the pile toward the edge. The trophy is right on the brink.",
+  "tags": [
+    "arcade",
+    "satisfying",
+    "moving wall",
+    "clock"
+  ],
+  "seed": 14,
+  "teams": [
+    {
+      "name": "you",
+      "color": "#ffd166"
+    }
+  ],
+  "clock": {
+    "seconds": 30,
+    "final": 6
+  },
+  "duration": {
+    "endOn": "score",
+    "target": 1000,
+    "tail": 3
+  },
+  "world": {
+    "gravity": 1300,
+    "keepEnergy": false,
+    "restitution": 0.25,
+    "friction": 0.35,
+    "damping": 0.4,
+    "maxBalls": 220
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 200,
+      "y1": 1100,
+      "x2": 860,
+      "y2": 1100,
+      "thickness": 16,
+      "color": "#c9a227"
+    },
+    {
+      "type": "wall",
+      "x1": 200,
+      "y1": 880,
+      "x2": 200,
+      "y2": 1100,
+      "thickness": 14,
+      "color": "#c9a227"
+    },
+    {
+      "type": "wall",
+      "x1": 210,
+      "y1": 960,
+      "x2": 210,
+      "y2": 1092,
+      "thickness": 18,
+      "color": "#e85d04",
+      "move": {
+        "dx": 170,
+        "period": 2.4,
+        "shape": "sine"
+      }
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 80,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#6c757d"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#6c757d"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 1440,
+      "x2": 1000,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#6c757d"
+    },
+    {
+      "type": "zone",
+      "x": 870,
+      "y": 1160,
+      "width": 124,
+      "height": 274,
+      "kill": true,
+      "points": 10,
+      "look": "fill",
+      "color": "#ffd166",
+      "label": "WIN"
+    },
+    {
+      "type": "zone",
+      "x": 86,
+      "y": 1160,
+      "width": 780,
+      "height": 274,
+      "kill": true,
+      "look": "hidden"
+    },
+    {
+      "type": "ball",
+      "count": 0,
+      "radius": 17,
+      "team": "you"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 40,
+      "speed": 0,
+      "x": 560,
+      "y": 1050,
+      "team": "you",
+      "color": "#ffd700",
+      "emoji": "🏆"
+    },
+    {
+      "type": "emitter",
+      "x": 600,
+      "y": 520,
+      "rate": 3.2,
+      "count": 400,
+      "speed": 120,
+      "direction": 90,
+      "cone": 30,
+      "jitter": 170,
+      "radius": 17,
+      "team": "you",
+      "colors": [
+        "#ffd166",
+        "#f4c430",
+        "#ffcf40"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "on": "zone",
+      "script": "if (ctx.zone === 0 && ctx.ball.r > 30) ctx.world.score(ctx.ball, 990);"
+    }
+  ],
+  "style": {
+    "background": "#240046",
+    "ringColor": "#c9a227",
+    "trail": 0.15,
+    "ballStyle": "3d",
+    "glow": false,
+    "backdrop": "bokeh",
+    "backdropColor": "#ff9e00"
+  },
+  "audio": {
+    "instrument": "chip",
+    "volume": 0.45,
+    "bounceSpacing": 0.06,
+    "climax": "drop"
+  },
+  "overlay": {
+    "title": "Push the trophy off",
+    "font": "condensed",
+    "counter": "score",
+    "zones": false
+  }
+}

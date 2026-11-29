@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 19,
+      "story": "last-second",
+      "target": 39.75
+    },
+    {
+      "name": "Smaller grain",
+      "emoji": "🌱",
+      "kind": "twist",
+      "note": "A smaller grain of pollen gets knocked around harder.",
+      "seed": 3,
+      "patch": {
+        "overlay": {
+          "title": "A smaller grain"
+        }
+      },
+      "set": {
+        "entities.1.radius": 34
+      }
+    },
+    {
+      "name": "Toxic",
+      "emoji": "☣️",
+      "kind": "look",
+      "note": "Radioactive greens.",
+      "seed": 13,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "toxic"
+        }
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 19,
+      "modifiers": [
+        "dreamcore"
+      ]
+    },
+    {
+      "name": "ASMR",
+      "emoji": "🫧",
+      "kind": "vibe",
+      "note": "Soft close taps, no big hits, long silky trails.",
+      "seed": 19,
+      "modifiers": [
+        "asmr"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Brownian motion",
+  "category": "surreal",
+  "description": "One golden grain of pollen, kicked around by three hundred invisible molecules. Can a random walk find the one way out?",
+  "tags": [
+    "science",
+    "random walk",
+    "crowd",
+    "clock"
+  ],
+  "seed": 28,
+  "clock": {
+    "seconds": 40,
+    "final": 6
+  },
+  "duration": {
+    "endOn": "never",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0,
+    "maxBalls": 400
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 420,
+      "spin": 0.25,
+      "gaps": [
+        {
+          "at": 0,
+          "width": 23
+        }
+      ],
+      "color": "#ced4da",
+      "thickness": 12
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 44,
+      "speed": 0,
+      "x": 540,
+      "y": 960,
+      "color": "#ffd23f",
+      "emoji": "🌼"
+    },
+    {
+      "type": "emitter",
+      "x": 540,
+      "y": 960,
+      "rate": 300,
+      "count": 300,
+      "loop": true,
+      "speed": 650,
+      "direction": 0,
+      "cone": 360,
+      "jitter": 250,
+      "radius": 5,
+      "colors": [
+        "#5c677d",
+        "#7d8597",
+        "#979dac"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "on": "escape",
+      "script": "if (ctx.ball.r > 30) ctx.world.end();"
+    }
+  ],
+  "style": {
+    "background": "#0b090a",
+    "ringColor": "#ced4da",
+    "trail": 0.45,
+    "glow": false
+  },
+  "audio": {
+    "instrument": "pluck",
+    "volume": 0.3,
+    "bounceSpacing": 0.09,
+    "climax": "swell",
+    "escapeSound": false
+  },
+  "overlay": {
+    "title": "Can a random walk get out?",
+    "font": "serif",
+    "counter": "none",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Nothing is steering it.",
+        "for": 3
+      }
+    ]
+  }
+}

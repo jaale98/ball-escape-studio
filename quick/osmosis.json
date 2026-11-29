@@ -1,0 +1,65 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Hot water",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Faster molecules: it evens out sooner.",
+      "seed": 2,
+      "patch": {
+        "world": {
+          "speedScale": 1.5
+        }
+      }
+    },
+    {
+      "name": "Sinking",
+      "emoji": "⬇️",
+      "kind": "twist",
+      "note": "A little gravity: the big ones sink while the small ones spread.",
+      "seed": 3,
+      "patch": {
+        "overlay": {
+          "title": "Sinking"
+        },
+        "world": {
+          "gravity": 250
+        }
+      }
+    },
+    {
+      "name": "Deep blue",
+      "emoji": "🌊",
+      "kind": "look",
+      "note": "Ocean blues.",
+      "seed": 4,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "ocean"
+        }
+      ]
+    },
+    {
+      "name": "ASMR",
+      "emoji": "🫧",
+      "kind": "vibe",
+      "note": "Soft close taps, no big hits, long silky trails.",
+      "seed": 5,
+      "modifiers": [
+        "asmr"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 6,
+      "modifiers": [
+        "dreamcore"
+      ]
+    }
+  ]
+}

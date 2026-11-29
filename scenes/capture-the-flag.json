@@ -1,0 +1,254 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Capture the flag",
+  "category": "teams",
+  "description": "Grab the other team’s flag and carry it home. Get tagged on the wrong side of the field and you drop it and go back to base.",
+  "tags": [
+    "playground",
+    "teams",
+    "race",
+    "clock"
+  ],
+  "seed": 1,
+  "teams": [
+    {
+      "name": "red",
+      "color": "#e63946"
+    },
+    {
+      "name": "blue",
+      "color": "#1d72b8"
+    }
+  ],
+  "clock": {
+    "seconds": 30,
+    "final": 6
+  },
+  "duration": {
+    "endOn": "score",
+    "target": 1,
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 500,
+      "x2": 90,
+      "y2": 1440,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 500,
+      "x2": 990,
+      "y2": 1440,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 500,
+      "x2": 990,
+      "y2": 500,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1440,
+      "x2": 990,
+      "y2": 1440,
+      "thickness": 14,
+      "color": "#ffffff"
+    },
+    {
+      "type": "zone",
+      "x": 500,
+      "y": 540,
+      "width": 80,
+      "height": 80,
+      "shape": "circle",
+      "look": "outline",
+      "color": "#1d72b8",
+      "label": "🚩",
+      "once": false
+    },
+    {
+      "type": "zone",
+      "x": 500,
+      "y": 1320,
+      "width": 80,
+      "height": 80,
+      "shape": "circle",
+      "look": "outline",
+      "color": "#e63946",
+      "label": "🚩",
+      "once": false
+    },
+    {
+      "type": "zone",
+      "x": 96,
+      "y": 966,
+      "width": 888,
+      "height": 8,
+      "look": "fill",
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 400,
+      "y1": 670,
+      "x2": 680,
+      "y2": 670,
+      "thickness": 14,
+      "color": "#1d72b8"
+    },
+    {
+      "type": "wall",
+      "x1": 400,
+      "y1": 1270,
+      "x2": 680,
+      "y2": 1270,
+      "thickness": 14,
+      "color": "#e63946"
+    },
+    {
+      "type": "peg",
+      "x": 260,
+      "y": 860,
+      "radius": 30,
+      "color": "#ffffff"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 760,
+      "radius": 22,
+      "color": "#ffffff"
+    },
+    {
+      "type": "peg",
+      "x": 820,
+      "y": 860,
+      "radius": 30,
+      "color": "#ffffff"
+    },
+    {
+      "type": "peg",
+      "x": 260,
+      "y": 1080,
+      "radius": 30,
+      "color": "#ffffff"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 1180,
+      "radius": 22,
+      "color": "#ffffff"
+    },
+    {
+      "type": "peg",
+      "x": 820,
+      "y": 1080,
+      "radius": 30,
+      "color": "#ffffff"
+    },
+    {
+      "type": "ball",
+      "count": 4,
+      "radius": 22,
+      "speed": 480,
+      "team": "red",
+      "x": 540,
+      "y": 1180,
+      "spread": 70,
+      "arrange": "grid",
+      "labels": [
+        "Ruby",
+        "Rex",
+        "Rio",
+        "Rae"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 4,
+      "radius": 22,
+      "speed": 480,
+      "team": "blue",
+      "x": 540,
+      "y": 760,
+      "spread": 70,
+      "arrange": "grid",
+      "labels": [
+        "Blu",
+        "Bea",
+        "Bo",
+        "Bay"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "on": "zone",
+      "script": "const b = ctx.ball, S = ctx.state; S.carry = S.carry || {}; const enemy = b.team === 'red' ? 0 : 1, home = b.team === 'red' ? 1 : 0; if (ctx.zone === enemy && S.carry[b.team] === undefined) { S.carry[b.team] = b.id; b.emoji = '🚩'; } else if (ctx.zone === home && S.carry[b.team] === b.id) ctx.world.score(b, 1);"
+    },
+    {
+      "on": "hit",
+      "script": "const a = ctx.ball, o = ctx.other, S = ctx.state; if (!o || a.team === o.team) return; const home = a.team === 'red' ? a.y > 970 : a.y < 970; const away = o.team === 'red' ? o.y < 970 : o.y > 970; if (home && away) { S.carry = S.carry || {}; if (S.carry[o.team] === o.id) { S.carry[o.team] = undefined; o.emoji = undefined; } ctx.world.respawn(o); }"
+    }
+  ],
+  "style": {
+    "background": "#2d6a4f",
+    "ringColor": "#ffffff",
+    "trail": 0.45,
+    "ballStyle": "glossy",
+    "glow": false
+  },
+  "audio": {
+    "melody": "midi:yankee-doodle",
+    "instrument": "chip",
+    "volume": 0.45
+  },
+  "overlay": {
+    "title": "Capture the flag",
+    "font": "condensed",
+    "counter": "none",
+    "labelSize": 20,
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Grab their flag. Bring it home.",
+        "for": 3
+      },
+      {
+        "on": "zone",
+        "zone": 0,
+        "nth": 1,
+        "text": "Red has the flag!",
+        "for": 2
+      },
+      {
+        "on": "zone",
+        "zone": 1,
+        "nth": 1,
+        "text": "Blue has the flag!",
+        "for": 2
+      },
+      {
+        "on": "respawn",
+        "text": "{label} got tagged!",
+        "for": 1.5
+      }
+    ]
+  }
+}

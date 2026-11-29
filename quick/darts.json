@@ -1,0 +1,65 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Last call",
+      "emoji": "🍺",
+      "kind": "twist",
+      "note": "Less drag on the throw: darts slide further and miss more.",
+      "seed": 14,
+      "patch": {
+        "overlay": {
+          "title": "Last call"
+        },
+        "world": {
+          "damping": 2.1
+        }
+      }
+    },
+    {
+      "name": "Bar piano",
+      "emoji": "🎹",
+      "kind": "sound",
+      "note": "A bar-room piano under the throws.",
+      "seed": 88,
+      "patch": {
+        "audio": {
+          "instrument": "piano"
+        }
+      }
+    },
+    {
+      "name": "Western",
+      "emoji": "🤠",
+      "kind": "look",
+      "note": "Dusty saloon browns.",
+      "seed": 90,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "western"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 359,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 468,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

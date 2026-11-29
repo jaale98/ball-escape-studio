@@ -1,0 +1,72 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Bells",
+      "emoji": "🔔",
+      "kind": "sound",
+      "note": "Every knock rings a bell.",
+      "seed": 2,
+      "patch": {
+        "audio": {
+          "instrument": "bell"
+        }
+      }
+    },
+    {
+      "name": "Heavy stones",
+      "emoji": "🪨",
+      "kind": "twist",
+      "note": "Bigger, heavier stones that crowd the house.",
+      "seed": 4,
+      "patch": {
+        "overlay": {
+          "title": "Heavy stones"
+        }
+      },
+      "set": {
+        "entities.6.radius": 36,
+        "entities.7.radius": 36,
+        "entities.8.radius": 36,
+        "entities.9.radius": 36,
+        "entities.10.radius": 36,
+        "entities.11.radius": 36,
+        "entities.12.radius": 36,
+        "entities.13.radius": 36
+      }
+    },
+    {
+      "name": "Ice",
+      "emoji": "🧊",
+      "kind": "look",
+      "note": "Frosted blues.",
+      "seed": 3,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "ice"
+        }
+      ]
+    },
+    {
+      "name": "ASMR",
+      "emoji": "🫧",
+      "kind": "vibe",
+      "note": "Soft close taps, no big hits, long silky trails.",
+      "seed": 6,
+      "modifiers": [
+        "asmr"
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 11,
+      "modifiers": [
+        "lofi"
+      ]
+    }
+  ]
+}

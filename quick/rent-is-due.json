@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 161,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "Rent went up",
+      "emoji": "📈",
+      "kind": "twist",
+      "note": "Rent is now $1,500.",
+      "seed": 28,
+      "patch": {
+        "overlay": {
+          "title": "$1,500 by the 1st"
+        },
+        "duration": {
+          "target": 1500
+        }
+      }
+    },
+    {
+      "name": "Gold",
+      "emoji": "🥇",
+      "kind": "look",
+      "note": "Gold on black.",
+      "seed": 84,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "gold"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 100,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🔥",
+      "kind": "vibe",
+      "note": "A 3-2-1, slow motion at the climax, a bass drop and confetti.",
+      "seed": 119,
+      "modifiers": [
+        "hype"
+      ]
+    }
+  ]
+}

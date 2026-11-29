@@ -9,6 +9,9 @@
  *   ctx.event      'bounce' | 'escape' | 'hit' | 'eliminate' | 'strike' | 'wake' | 'break' | 'teleport'
  *                  | 'swallow' | 'capture' | 'merge' | 'convert' | 'corner' | 'finish' | 'zone' | 'respawn' | 'timeline'
  *   ctx.zone       the zone index for a 'zone' event (and a score action or world.score() inside it), else -1
+ *   ctx.solid      the wall / peg / brick / spinner index a 'bounce' hit (world.solids()[i]), else -1
+ *   A script may move a solid itself: set its x1, y1, x2, y2 (cx, cy for bricks and spinners) and also
+ *   mvx, mvy (its velocity, px/s) so balls it meets are pushed, not just shoved aside.
  *   ctx.time       seconds since the start
  *   ctx.ball       the ball the event happened to (mutable: x, y, vx, vy, r, color, hp, label…), or null
  *   ctx.other      the other ball in a hit / strike / wake, or null
@@ -64,6 +67,7 @@ export interface ScriptWorld {
 export interface ScriptContext {
   event: string;
   zone: number;
+  solid: number;
   time: number;
   ball: Ball | null;
   other: Ball | null;

@@ -1,0 +1,309 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Pachinko jackpot",
+  "category": "satisfying",
+  "description": "Silver balls rain through the pins into scoring pockets, with a gate sliding over the 200-point jackpot. Three thousand points in 27 seconds?",
+  "tags": [
+    "casino",
+    "arcade",
+    "score",
+    "clock"
+  ],
+  "seed": 3,
+  "teams": [
+    {
+      "name": "you",
+      "color": "#dfe7ef"
+    }
+  ],
+  "clock": {
+    "seconds": 27,
+    "final": 6
+  },
+  "duration": {
+    "endOn": "score",
+    "target": 3000,
+    "tail": 2.5
+  },
+  "world": {
+    "gravity": 900,
+    "keepEnergy": false,
+    "restitution": 0.55,
+    "maxBalls": 400
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 80,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 470,
+      "thickness": 12,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 1440,
+      "x2": 1000,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#ffffff"
+    },
+    {
+      "type": "pegboard",
+      "y": 640,
+      "rows": 9,
+      "cols": 8,
+      "spacing": 100,
+      "radius": 9,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 420,
+      "y1": 1300,
+      "x2": 540,
+      "y2": 1300,
+      "thickness": 12,
+      "color": "#ff4d6d",
+      "move": {
+        "dx": 120,
+        "period": 1.8,
+        "shape": "pingpong"
+      }
+    },
+    {
+      "type": "wall",
+      "x1": 187,
+      "y1": 1350,
+      "x2": 187,
+      "y2": 1440,
+      "thickness": 8,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 289,
+      "y1": 1350,
+      "x2": 289,
+      "y2": 1440,
+      "thickness": 8,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 390,
+      "y1": 1350,
+      "x2": 390,
+      "y2": 1440,
+      "thickness": 8,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 491,
+      "y1": 1350,
+      "x2": 491,
+      "y2": 1440,
+      "thickness": 8,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 593,
+      "y1": 1350,
+      "x2": 593,
+      "y2": 1440,
+      "thickness": 8,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 694,
+      "y1": 1350,
+      "x2": 694,
+      "y2": 1440,
+      "thickness": 8,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 795,
+      "y1": 1350,
+      "x2": 795,
+      "y2": 1440,
+      "thickness": 8,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 897,
+      "y1": 1350,
+      "x2": 897,
+      "y2": 1440,
+      "thickness": 8,
+      "color": "#ffffff"
+    },
+    {
+      "type": "zone",
+      "x": 90,
+      "y": 1360,
+      "width": 93,
+      "height": 74,
+      "kill": true,
+      "points": 5,
+      "look": "fill",
+      "color": "#4dd4ff"
+    },
+    {
+      "type": "zone",
+      "x": 191,
+      "y": 1360,
+      "width": 93,
+      "height": 74,
+      "kill": true,
+      "points": 10,
+      "look": "fill",
+      "color": "#4dd4ff"
+    },
+    {
+      "type": "zone",
+      "x": 293,
+      "y": 1360,
+      "width": 93,
+      "height": 74,
+      "kill": true,
+      "points": 20,
+      "look": "fill",
+      "color": "#4dd4ff"
+    },
+    {
+      "type": "zone",
+      "x": 394,
+      "y": 1360,
+      "width": 93,
+      "height": 74,
+      "kill": true,
+      "points": 50,
+      "look": "fill",
+      "color": "#4dd4ff"
+    },
+    {
+      "type": "zone",
+      "x": 495,
+      "y": 1360,
+      "width": 93,
+      "height": 74,
+      "kill": true,
+      "points": 200,
+      "look": "fill",
+      "color": "#ffd23f"
+    },
+    {
+      "type": "zone",
+      "x": 597,
+      "y": 1360,
+      "width": 93,
+      "height": 74,
+      "kill": true,
+      "points": 50,
+      "look": "fill",
+      "color": "#4dd4ff"
+    },
+    {
+      "type": "zone",
+      "x": 698,
+      "y": 1360,
+      "width": 93,
+      "height": 74,
+      "kill": true,
+      "points": 20,
+      "look": "fill",
+      "color": "#4dd4ff"
+    },
+    {
+      "type": "zone",
+      "x": 799,
+      "y": 1360,
+      "width": 93,
+      "height": 74,
+      "kill": true,
+      "points": 10,
+      "look": "fill",
+      "color": "#4dd4ff"
+    },
+    {
+      "type": "zone",
+      "x": 901,
+      "y": 1360,
+      "width": 93,
+      "height": 74,
+      "kill": true,
+      "points": 5,
+      "look": "fill",
+      "color": "#4dd4ff"
+    },
+    {
+      "type": "emitter",
+      "x": 540,
+      "y": 530,
+      "rate": 6,
+      "count": 400,
+      "speed": 260,
+      "direction": 90,
+      "cone": 70,
+      "jitter": 35,
+      "radius": 9,
+      "team": "you",
+      "colors": [
+        "#dfe7ef",
+        "#c0ccd8",
+        "#f2f6f9"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 0,
+      "radius": 9,
+      "team": "you"
+    }
+  ],
+  "style": {
+    "background": "#1d1b4b",
+    "ringColor": "#ffffff",
+    "trail": 0.3,
+    "ballStyle": "3d",
+    "bloom": true
+  },
+  "audio": {
+    "instrument": "chip",
+    "volume": 0.45,
+    "bounceSpacing": 0.06,
+    "climax": "drop"
+  },
+  "overlay": {
+    "title": "3,000 points. 27 seconds.",
+    "font": "condensed",
+    "counter": "score",
+    "zones": false
+  }
+}

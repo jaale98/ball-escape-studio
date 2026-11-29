@@ -1,0 +1,101 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Foxes and rabbits",
+  "category": "teams",
+  "description": "Rabbits breed off the walls, foxes eat rabbits and starve without them. Boom, bust, boom: who goes extinct first?",
+  "tags": [
+    "nature",
+    "science",
+    "teams",
+    "population"
+  ],
+  "seed": 266,
+  "teams": [
+    {
+      "name": "rabbits",
+      "color": "#f1faee",
+      "emoji": "🐰"
+    },
+    {
+      "name": "foxes",
+      "color": "#e76f51",
+      "emoji": "🦊",
+      "beats": [
+        "rabbits"
+      ]
+    }
+  ],
+  "duration": {
+    "max": 50,
+    "endOn": "oneTeam",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0,
+    "maxBalls": 220
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 440,
+      "spin": 0,
+      "gaps": [],
+      "color": "#95d5b2",
+      "thickness": 12
+    },
+    {
+      "type": "ball",
+      "count": 30,
+      "radius": 15,
+      "speed": 420,
+      "team": "rabbits",
+      "spread": 260
+    },
+    {
+      "type": "ball",
+      "count": 4,
+      "radius": 17,
+      "speed": 520,
+      "team": "foxes",
+      "spread": 200
+    }
+  ],
+  "rules": [
+    {
+      "on": "hit",
+      "do": [
+        {
+          "do": "convert",
+          "chance": 0.22
+        }
+      ]
+    },
+    {
+      "on": "bounce",
+      "script": "const b = ctx.ball; if (b.team === 'rabbits' && ctx.container && ctx.rng.next() < 0.12) ctx.world.spawn({ x: b.x * 0.97 + 540 * 0.03, y: b.y * 0.97 + 960 * 0.03, speed: 420, radius: 15 });"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.5,
+      "script": "for (const b of ctx.world.balls()) if (b.team === 'foxes' && ctx.rng.next() < 0.1) ctx.world.kill(b);"
+    }
+  ],
+  "style": {
+    "background": "#1b4332",
+    "ringColor": "#95d5b2",
+    "trail": 0.35,
+    "ballStyle": "flat",
+    "glow": false
+  },
+  "audio": {
+    "instrument": "kalimba",
+    "volume": 0.4,
+    "bounceSpacing": 0.06
+  },
+  "overlay": {
+    "title": "Foxes vs rabbits",
+    "font": "rounded",
+    "counter": "teams"
+  }
+}

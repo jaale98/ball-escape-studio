@@ -1,0 +1,212 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Whack-a-mole",
+  "category": "battle",
+  "description": "Moles pop up from nine holes and four hammers bounce around the board. Twenty whacks before the bell?",
+  "tags": [
+    "arcade",
+    "score",
+    "clock",
+    "script"
+  ],
+  "seed": 13,
+  "teams": [
+    {
+      "name": "whacks",
+      "color": "#ffd23f"
+    }
+  ],
+  "clock": {
+    "seconds": 30,
+    "final": 6
+  },
+  "duration": {
+    "endOn": "score",
+    "target": 20,
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 110,
+      "y1": 540,
+      "x2": 110,
+      "y2": 1380,
+      "thickness": 16,
+      "color": "#8d6e63"
+    },
+    {
+      "type": "wall",
+      "x1": 970,
+      "y1": 540,
+      "x2": 970,
+      "y2": 1380,
+      "thickness": 16,
+      "color": "#8d6e63"
+    },
+    {
+      "type": "wall",
+      "x1": 110,
+      "y1": 540,
+      "x2": 970,
+      "y2": 540,
+      "thickness": 16,
+      "color": "#8d6e63"
+    },
+    {
+      "type": "wall",
+      "x1": 110,
+      "y1": 1380,
+      "x2": 970,
+      "y2": 1380,
+      "thickness": 16,
+      "color": "#8d6e63"
+    },
+    {
+      "type": "zone",
+      "x": 248,
+      "y": 668,
+      "width": 104,
+      "height": 104,
+      "shape": "circle",
+      "look": "fill",
+      "color": "#3e2723"
+    },
+    {
+      "type": "zone",
+      "x": 488,
+      "y": 668,
+      "width": 104,
+      "height": 104,
+      "shape": "circle",
+      "look": "fill",
+      "color": "#3e2723"
+    },
+    {
+      "type": "zone",
+      "x": 728,
+      "y": 668,
+      "width": 104,
+      "height": 104,
+      "shape": "circle",
+      "look": "fill",
+      "color": "#3e2723"
+    },
+    {
+      "type": "zone",
+      "x": 248,
+      "y": 908,
+      "width": 104,
+      "height": 104,
+      "shape": "circle",
+      "look": "fill",
+      "color": "#3e2723"
+    },
+    {
+      "type": "zone",
+      "x": 488,
+      "y": 908,
+      "width": 104,
+      "height": 104,
+      "shape": "circle",
+      "look": "fill",
+      "color": "#3e2723"
+    },
+    {
+      "type": "zone",
+      "x": 728,
+      "y": 908,
+      "width": 104,
+      "height": 104,
+      "shape": "circle",
+      "look": "fill",
+      "color": "#3e2723"
+    },
+    {
+      "type": "zone",
+      "x": 248,
+      "y": 1148,
+      "width": 104,
+      "height": 104,
+      "shape": "circle",
+      "look": "fill",
+      "color": "#3e2723"
+    },
+    {
+      "type": "zone",
+      "x": 488,
+      "y": 1148,
+      "width": 104,
+      "height": 104,
+      "shape": "circle",
+      "look": "fill",
+      "color": "#3e2723"
+    },
+    {
+      "type": "zone",
+      "x": 728,
+      "y": 1148,
+      "width": 104,
+      "height": 104,
+      "shape": "circle",
+      "look": "fill",
+      "color": "#3e2723"
+    },
+    {
+      "type": "ball",
+      "count": 4,
+      "radius": 20,
+      "speed": 760,
+      "x": 540,
+      "y": 1260,
+      "spread": 90,
+      "team": "whacks",
+      "color": "#ffd23f",
+      "emoji": "🔨"
+    },
+    {
+      "type": "ball",
+      "count": 3,
+      "radius": 36,
+      "speed": 0,
+      "frozen": true,
+      "x": -300,
+      "y": 300,
+      "color": "#a1887f",
+      "emoji": "🐹"
+    }
+  ],
+  "rules": [
+    {
+      "on": "bounce",
+      "script": "const b = ctx.ball; if (ctx.container || ctx.solid >= 0 || b.team !== 'whacks') return; for (const m of ctx.world.balls()) { if (!m.anchored || Math.hypot(m.x - b.x, m.y - b.y) > m.r + b.r + 4) continue; ctx.world.score(b, 1); m.x = -300; m.y = 300; break; }"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.05,
+      "script": "const S = ctx.state; const t = ctx.time; const H = [[300, 720], [540, 720], [780, 720], [300, 960], [540, 960], [780, 960], [300, 1200], [540, 1200], [780, 1200]]; const moles = ctx.world.balls().filter(b => b.team !== 'whacks'); S.up = S.up || {}; for (const m of moles) { if (!m.anchored) { m.anchored = true; m.frozen = true; m.locked = true; } if (m.x > 0 && t >= S.up[m.id]) { m.x = -300; m.y = 300; } if (m.x < 0 && ctx.rng.next() < 0.04) { const free = H.filter(h => !moles.some(o => o.x === h[0] && o.y === h[1]) && !ctx.world.balls().some(o => o.team === 'whacks' && Math.hypot(o.x - h[0], o.y - h[1]) < 60)); if (free.length) { const h = free[ctx.rng.int(free.length)]; m.x = h[0]; m.y = h[1]; S.up[m.id] = t + ctx.rng.range(1.3, 2.4); } } }"
+    }
+  ],
+  "style": {
+    "background": "#33691e",
+    "ringColor": "#8d6e63",
+    "trail": 0.4,
+    "ballStyle": "glossy",
+    "glow": false
+  },
+  "audio": {
+    "instrument": "pop",
+    "volume": 0.5,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "20 whacks. 30 seconds.",
+    "font": "rounded",
+    "counter": "score",
+    "zones": false
+  }
+}

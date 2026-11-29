@@ -1,0 +1,82 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Fast forward",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everything moves a third faster.",
+      "seed": 40,
+      "patch": {
+        "world": {
+          "speedScale": 1.25
+        }
+      },
+      "target": 22
+    },
+    {
+      "name": "Twelve guests",
+      "emoji": "🕺",
+      "kind": "twist",
+      "note": "Twelve guests under the bar instead of eight.",
+      "seed": 10,
+      "patch": {
+        "overlay": {
+          "title": "12 guests. One bar."
+        }
+      },
+      "set": {
+        "entities.5.count": 12,
+        "entities.5.labels": [
+          "Lou",
+          "Mo",
+          "Ned",
+          "Oz",
+          "Pia",
+          "Quin",
+          "Rae",
+          "Sol",
+          "Tad",
+          "Uma",
+          "Vi",
+          "Wes"
+        ]
+      }
+    },
+    {
+      "name": "Sunset",
+      "emoji": "🌅",
+      "kind": "look",
+      "note": "Warm sunset colors.",
+      "seed": 2,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "sunset"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 42,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Can-can",
+      "emoji": "🎵",
+      "kind": "sound",
+      "note": "Bounces play Can-can.",
+      "seed": 76,
+      "patch": {
+        "audio": {
+          "melody": "midi:can-can"
+        }
+      }
+    }
+  ]
+}

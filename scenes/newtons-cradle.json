@@ -1,0 +1,152 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Newton’s cradle",
+  "category": "chaos",
+  "description": "Five steel balls in a row and one striker, with no strings. Click, clack, click… for a while. Then a hair of error takes over.",
+  "tags": [
+    "physics",
+    "asmr",
+    "chaos",
+    "satisfying"
+  ],
+  "seed": 1,
+  "duration": {
+    "max": 30,
+    "endOn": "never",
+    "tail": 0
+  },
+  "world": {
+    "gravity": 0,
+    "keepEnergy": false,
+    "restitution": 1
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 880,
+      "x2": 90,
+      "y2": 1040,
+      "thickness": 14,
+      "color": "#adb5bd"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 880,
+      "x2": 990,
+      "y2": 1040,
+      "thickness": 14,
+      "color": "#adb5bd"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 880,
+      "x2": 990,
+      "y2": 880,
+      "thickness": 14,
+      "color": "#adb5bd"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1040,
+      "x2": 990,
+      "y2": 1040,
+      "thickness": 14,
+      "color": "#adb5bd"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 40,
+      "speed": 0,
+      "x": 380,
+      "y": 960,
+      "color": "#ced4da"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 40,
+      "speed": 0,
+      "x": 460,
+      "y": 960,
+      "color": "#ced4da"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 40,
+      "speed": 0,
+      "x": 540,
+      "y": 960,
+      "color": "#ced4da"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 40,
+      "speed": 0,
+      "x": 620,
+      "y": 960,
+      "color": "#ced4da"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 40,
+      "speed": 0,
+      "x": 700,
+      "y": 960,
+      "color": "#ced4da"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 40,
+      "speed": 900,
+      "direction": 0,
+      "x": 170,
+      "y": 960,
+      "color": "#e9ecef"
+    }
+  ],
+  "timeline": [
+    {
+      "at": 0,
+      "script": "const b = ctx.world.balls()[5]; const a = ctx.rng.range(-0.012, 0.012); ctx.world.setVelocity(b, 900 * Math.cos(a), 900 * Math.sin(a));"
+    }
+  ],
+  "style": {
+    "background": "#101010",
+    "ringColor": "#adb5bd",
+    "trail": 0.2,
+    "ballStyle": "3d",
+    "glow": false,
+    "vignette": true
+  },
+  "audio": {
+    "instrument": "glass",
+    "volume": 0.6
+  },
+  "overlay": {
+    "title": "Click. Clack.",
+    "font": "serif",
+    "counter": "bounces",
+    "timer": false,
+    "captions": [
+      {
+        "at": 8,
+        "text": "Order…",
+        "for": 3
+      },
+      {
+        "at": 20,
+        "text": "…does not last.",
+        "for": 4
+      }
+    ]
+  }
+}

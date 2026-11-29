@@ -1,0 +1,323 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Clear the table",
+  "category": "satisfying",
+  "description": "Fifteen balls racked on green felt and a cue that never misses a shot it likes. Pot all of them before the clock runs out.",
+  "tags": [
+    "sports",
+    "pool",
+    "satisfying",
+    "clock"
+  ],
+  "seed": 5,
+  "clock": {
+    "seconds": 40,
+    "final": 6
+  },
+  "duration": {
+    "endOn": "never",
+    "tail": 2.5
+  },
+  "world": {
+    "gravity": 0,
+    "keepEnergy": false,
+    "restitution": 0.92,
+    "damping": 1.5
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 160,
+      "y1": 500,
+      "x2": 160,
+      "y2": 1420,
+      "thickness": 18,
+      "color": "#6b3e26"
+    },
+    {
+      "type": "wall",
+      "x1": 920,
+      "y1": 500,
+      "x2": 920,
+      "y2": 1420,
+      "thickness": 18,
+      "color": "#6b3e26"
+    },
+    {
+      "type": "wall",
+      "x1": 160,
+      "y1": 500,
+      "x2": 920,
+      "y2": 500,
+      "thickness": 18,
+      "color": "#6b3e26"
+    },
+    {
+      "type": "wall",
+      "x1": 160,
+      "y1": 1420,
+      "x2": 920,
+      "y2": 1420,
+      "thickness": 18,
+      "color": "#6b3e26"
+    },
+    {
+      "type": "zone",
+      "x": 138,
+      "y": 478,
+      "width": 100,
+      "height": 100,
+      "shape": "circle",
+      "kill": true
+    },
+    {
+      "type": "zone",
+      "x": 842,
+      "y": 478,
+      "width": 100,
+      "height": 100,
+      "shape": "circle",
+      "kill": true
+    },
+    {
+      "type": "zone",
+      "x": 138,
+      "y": 1342,
+      "width": 100,
+      "height": 100,
+      "shape": "circle",
+      "kill": true
+    },
+    {
+      "type": "zone",
+      "x": 842,
+      "y": 1342,
+      "width": 100,
+      "height": 100,
+      "shape": "circle",
+      "kill": true
+    },
+    {
+      "type": "zone",
+      "x": 130,
+      "y": 910,
+      "width": 100,
+      "height": 100,
+      "shape": "circle",
+      "kill": true
+    },
+    {
+      "type": "zone",
+      "x": 850,
+      "y": 910,
+      "width": 100,
+      "height": 100,
+      "shape": "circle",
+      "kill": true
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "x": 540,
+      "y": 1240,
+      "color": "#fffdf5",
+      "labels": [
+        "cue"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "frozen": true,
+      "x": 540.0,
+      "y": 820,
+      "color": "#ffd60a"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "frozen": true,
+      "x": 525.5,
+      "y": 794,
+      "color": "#0353a4"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "frozen": true,
+      "x": 554.5,
+      "y": 794,
+      "color": "#d00000"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "frozen": true,
+      "x": 511.0,
+      "y": 768,
+      "color": "#6a4c93"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "frozen": true,
+      "x": 540.0,
+      "y": 768,
+      "color": "#ff7b00"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "frozen": true,
+      "x": 569.0,
+      "y": 768,
+      "color": "#2d6a4f"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "frozen": true,
+      "x": 496.5,
+      "y": 742,
+      "color": "#7f1d1d"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "frozen": true,
+      "x": 525.5,
+      "y": 742,
+      "color": "#111111"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "frozen": true,
+      "x": 554.5,
+      "y": 742,
+      "color": "#ffd60a"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "frozen": true,
+      "x": 583.5,
+      "y": 742,
+      "color": "#0353a4"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "frozen": true,
+      "x": 482.0,
+      "y": 716,
+      "color": "#d00000"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "frozen": true,
+      "x": 511.0,
+      "y": 716,
+      "color": "#6a4c93"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "frozen": true,
+      "x": 540.0,
+      "y": 716,
+      "color": "#ff7b00"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "frozen": true,
+      "x": 569.0,
+      "y": 716,
+      "color": "#2d6a4f"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 14,
+      "speed": 0,
+      "frozen": true,
+      "x": 598.0,
+      "y": 716,
+      "color": "#7f1d1d"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.1,
+      "script": "const S = ctx.state; const W = ctx.world; const t = ctx.time; const all = W.balls(); const cue = all.find(b => b.label === 'cue'); const obj = all.filter(b => b.label !== 'cue'); if (!obj.length) { W.end(); return; } if (S.next === undefined) S.next = 0.6; const still = all.every(b => b.frozen || Math.hypot(b.vx, b.vy) < 70); if (!cue || t < S.next || (!still && t < S.next + 0.9)) return; const P = [[188, 528], [892, 528], [188, 1392], [892, 1392], [180, 960], [900, 960]]; let best = null, bc = 1e9; for (const o of obj) for (const p of P) { const ux = p[0] - o.x, uy = p[1] - o.y, ud = Math.hypot(ux, uy); const gx = o.x - ux / ud * 28, gy = o.y - uy / ud * 28; const cx = gx - cue.x, cy = gy - cue.y, cd = Math.hypot(cx, cy) || 1; const cut = (cx * ux + cy * uy) / (cd * ud); if (cut < 0.3) continue; const cost = ud + cd * 0.4 + (1 - cut) * 700; if (cost < bc) { bc = cost; best = [gx, gy]; } } if (!best) best = [obj[0].x, obj[0].y]; const a = Math.atan2(best[1] - cue.y, best[0] - cue.x) + ctx.rng.range(-0.045, 0.045); const v = S.broke ? 1250 * ctx.rng.range(0.85, 1.15) : 1900; S.broke = true; W.setVelocity(cue, Math.cos(a) * v, Math.sin(a) * v); S.next = t + 0.7;"
+    }
+  ],
+  "rules": [
+    {
+      "on": "swallow",
+      "script": "if (ctx.ball.label === 'cue') ctx.world.respawn(ctx.ball);"
+    }
+  ],
+  "style": {
+    "background": "#0b6e4f",
+    "ringColor": "#6b3e26",
+    "trail": 0.2,
+    "glow": false,
+    "ballStyle": "3d",
+    "vignette": true
+  },
+  "audio": {
+    "instrument": "pop",
+    "volume": 0.5,
+    "hitSound": true
+  },
+  "overlay": {
+    "title": "15 balls. 40 seconds.",
+    "font": "condensed",
+    "counter": "balls",
+    "captions": [
+      {
+        "on": "swallow",
+        "text": "Potted. {left} on the table.",
+        "for": 1.2
+      },
+      {
+        "on": "respawn",
+        "text": "Scratch.",
+        "for": 1.2
+      }
+    ]
+  }
+}

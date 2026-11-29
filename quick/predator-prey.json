@@ -1,0 +1,66 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Fast forward",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everything moves a third faster.",
+      "seed": 498,
+      "patch": {
+        "world": {
+          "speedScale": 1.3
+        }
+      },
+      "target": 25
+    },
+    {
+      "name": "Wolves",
+      "emoji": "🐺",
+      "kind": "twist",
+      "note": "Wolves instead of foxes.",
+      "seed": 85,
+      "patch": {
+        "overlay": {
+          "title": "Wolves vs rabbits"
+        }
+      },
+      "set": {
+        "teams.1.emoji": "🐺"
+      }
+    },
+    {
+      "name": "Autumn",
+      "emoji": "🍂",
+      "kind": "look",
+      "note": "Fall leaves.",
+      "seed": 232,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "autumn"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 430,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Music box",
+      "emoji": "🎠",
+      "kind": "vibe",
+      "note": "A worn music box plays every bounce.",
+      "seed": 528,
+      "modifiers": [
+        "music-box"
+      ]
+    }
+  ]
+}

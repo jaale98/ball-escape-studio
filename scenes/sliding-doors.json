@@ -1,0 +1,359 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Sliding doors",
+  "category": "escape",
+  "description": "Eight marbles drop through seven floors, each with one trapdoor that slides open on its own rhythm. Timing is everything.",
+  "tags": [
+    "race",
+    "moving wall",
+    "timing",
+    "satisfying"
+  ],
+  "seed": 285,
+  "duration": {
+    "max": 45,
+    "endOn": "finish",
+    "tail": 2.5
+  },
+  "world": {
+    "gravity": 900,
+    "keepEnergy": false,
+    "restitution": 0.35
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 80,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 470,
+      "thickness": 12,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 1440,
+      "x2": 1000,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 86,
+      "y1": 575,
+      "x2": 245,
+      "y2": 620,
+      "thickness": 14,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 355,
+      "y1": 620,
+      "x2": 994,
+      "y2": 530,
+      "thickness": 14,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 238,
+      "y1": 619,
+      "x2": 362,
+      "y2": 619,
+      "thickness": 16,
+      "color": "#ffb703",
+      "move": {
+        "dx": 140,
+        "period": 3.4,
+        "phase": 0.0,
+        "shape": "stops",
+        "stops": 2
+      }
+    },
+    {
+      "type": "wall",
+      "x1": 86,
+      "y1": 650,
+      "x2": 725,
+      "y2": 740,
+      "thickness": 14,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 835,
+      "y1": 740,
+      "x2": 994,
+      "y2": 695,
+      "thickness": 14,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 718,
+      "y1": 739,
+      "x2": 842,
+      "y2": 739,
+      "thickness": 16,
+      "color": "#ffb703",
+      "move": {
+        "dx": -140,
+        "period": 3.85,
+        "phase": 0.29,
+        "shape": "stops",
+        "stops": 2
+      }
+    },
+    {
+      "type": "wall",
+      "x1": 86,
+      "y1": 815,
+      "x2": 245,
+      "y2": 860,
+      "thickness": 14,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 355,
+      "y1": 860,
+      "x2": 994,
+      "y2": 770,
+      "thickness": 14,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 238,
+      "y1": 859,
+      "x2": 362,
+      "y2": 859,
+      "thickness": 16,
+      "color": "#ffb703",
+      "move": {
+        "dx": 140,
+        "period": 4.3,
+        "phase": 0.58,
+        "shape": "stops",
+        "stops": 2
+      }
+    },
+    {
+      "type": "wall",
+      "x1": 86,
+      "y1": 890,
+      "x2": 725,
+      "y2": 980,
+      "thickness": 14,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 835,
+      "y1": 980,
+      "x2": 994,
+      "y2": 935,
+      "thickness": 14,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 718,
+      "y1": 979,
+      "x2": 842,
+      "y2": 979,
+      "thickness": 16,
+      "color": "#ffb703",
+      "move": {
+        "dx": -140,
+        "period": 4.75,
+        "phase": 0.8699999999999999,
+        "shape": "stops",
+        "stops": 2
+      }
+    },
+    {
+      "type": "wall",
+      "x1": 86,
+      "y1": 1055,
+      "x2": 245,
+      "y2": 1100,
+      "thickness": 14,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 355,
+      "y1": 1100,
+      "x2": 994,
+      "y2": 1010,
+      "thickness": 14,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 238,
+      "y1": 1099,
+      "x2": 362,
+      "y2": 1099,
+      "thickness": 16,
+      "color": "#ffb703",
+      "move": {
+        "dx": 140,
+        "period": 5.2,
+        "phase": 0.15999999999999992,
+        "shape": "stops",
+        "stops": 2
+      }
+    },
+    {
+      "type": "wall",
+      "x1": 86,
+      "y1": 1130,
+      "x2": 725,
+      "y2": 1220,
+      "thickness": 14,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 835,
+      "y1": 1220,
+      "x2": 994,
+      "y2": 1175,
+      "thickness": 14,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 718,
+      "y1": 1219,
+      "x2": 842,
+      "y2": 1219,
+      "thickness": 16,
+      "color": "#ffb703",
+      "move": {
+        "dx": -140,
+        "period": 5.65,
+        "phase": 0.44999999999999996,
+        "shape": "stops",
+        "stops": 2
+      }
+    },
+    {
+      "type": "wall",
+      "x1": 86,
+      "y1": 1295,
+      "x2": 245,
+      "y2": 1340,
+      "thickness": 14,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 355,
+      "y1": 1340,
+      "x2": 994,
+      "y2": 1250,
+      "thickness": 14,
+      "color": "#caf0f8"
+    },
+    {
+      "type": "wall",
+      "x1": 238,
+      "y1": 1339,
+      "x2": 362,
+      "y2": 1339,
+      "thickness": 16,
+      "color": "#ffb703",
+      "move": {
+        "dx": 140,
+        "period": 6.1,
+        "phase": 0.7399999999999998,
+        "shape": "stops",
+        "stops": 2
+      }
+    },
+    {
+      "type": "zone",
+      "x": 86,
+      "y": 1380,
+      "width": 908,
+      "height": 54,
+      "finish": true,
+      "label": "FINISH"
+    },
+    {
+      "type": "ball",
+      "count": 8,
+      "x": 540,
+      "y": 545,
+      "spread": 50,
+      "radius": 17,
+      "speed": 60,
+      "arrange": "grid",
+      "labels": [
+        "Ruby",
+        "Sky",
+        "Sun",
+        "Lime",
+        "Plum",
+        "Tang",
+        "Rose",
+        "Mint"
+      ],
+      "colors": [
+        "#e63946",
+        "#4dd4ff",
+        "#ffd23f",
+        "#7cff6b",
+        "#9b5de5",
+        "#ff9f1c",
+        "#f15bb5",
+        "#00f5d4"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#03045e",
+    "ringColor": "#caf0f8",
+    "trail": 0.4,
+    "ballStyle": "glossy"
+  },
+  "audio": {
+    "melody": "midi:eine-kleine-nachtmusik",
+    "instrument": "marimba",
+    "volume": 0.5
+  },
+  "camera": {
+    "slowmo": 1.2
+  },
+  "overlay": {
+    "title": "Mind the doors",
+    "font": "rounded",
+    "counter": "none",
+    "resultPosition": "title",
+    "labelSize": 20
+  }
+}

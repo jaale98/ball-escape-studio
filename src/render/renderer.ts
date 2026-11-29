@@ -31,6 +31,15 @@ interface Confetti {
   color: string;
 }
 
+/** Dark or light text, whichever reads on this color (#rgb / #rrggbb; anything else gets dark). */
+function readableOn(color: string): string {
+  const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(color);
+  if (!m) return '#111111';
+  const h = m[1].length === 3 ? m[1].split('').map((c) => c + c).join('') : m[1];
+  const [r, g, b] = [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16));
+  return 0.299 * r + 0.587 * g + 0.114 * b > 140 ? '#111111' : '#ffffff';
+}
+
 /** A ball the WebGL layer can draw alone (no shape, weapon, label, hp or special style). */
 function isPlain(b: Ball, flat: boolean): boolean {
   return flat && b.shape === 'circle' && !b.weapon && !b.label && b.hp === undefined && !b.image && !b.emoji && !b.projectile && b.maxLives === undefined;
@@ -1966,10 +1975,17 @@ export class Renderer {
         ctx.save();
         ctx.translate(b.x, b.y);
         ctx.rotate(b.rot);
-        ctx.font = `${Math.round(b.r * 1.55)}px ${EMOJI_FONT}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(b.emoji, 0, b.r * 0.08);
+        if (/^[\x20-\x7e]{1,3}$/.test(b.emoji)) {
+          // Plain text (lottery numbers, letters): bold, in a color that reads on the ball.
+          ctx.font = `800 ${Math.round(b.r * (b.emoji.length > 1 ? 1.0 : 1.25))}px ${FONT}`;
+          ctx.fillStyle = readableOn(this.colorOf(b, world));
+          ctx.fillText(b.emoji, 0, b.r * 0.06);
+        } else {
+          ctx.font = `${Math.round(b.r * 1.55)}px ${EMOJI_FONT}`;
+          ctx.fillText(b.emoji, 0, b.r * 0.08);
+        }
         ctx.restore();
       }
       ctx.beginPath();
@@ -2922,7 +2938,7 @@ export class Renderer {
   /** The score counter: every team's total, or the top three balls. */
   private scoreLine(world: World): string {
     const fmt = (v: number) => String(Math.floor(v));
-    if (world.teams.length > 1) return world.teams.map((t, i) => `${t.emoji ? `${t.emoji} ` : ''}${t.name[0].toUpperCase() + t.name.slice(1)} ${fmt(world.teamScores[i] ?? 0)}`).join('  ·  ');
+    if (world.teams.length > 0) return world.teams.map((t, i) => `${t.emoji ? `${t.emoji} ` : ''}${t.name[0].toUpperCase() + t.name.slice(1)} ${fmt(world.teamScores[i] ?? 0)}`).join('  ·  ');
     const ranked = world.balls.filter((b) => !b.projectile).sort((a, b) => b.score - a.score || a.id - b.id);
     if (ranked.length === 1) return `${fmt(ranked[0].score)} points`;
     const medals = ['🥇', '🥈', '🥉'];

@@ -1,0 +1,210 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Curling",
+  "category": "teams",
+  "description": "Eight stones slide up the ice one at a time, knocking each other around the house. Closest to the button scores.",
+  "tags": [
+    "sports",
+    "winter",
+    "satisfying",
+    "score"
+  ],
+  "seed": 1,
+  "teams": [
+    {
+      "name": "red",
+      "color": "#e63946"
+    },
+    {
+      "name": "yellow",
+      "color": "#ffc300"
+    }
+  ],
+  "duration": {
+    "max": 45,
+    "endOn": "score",
+    "target": 1,
+    "tail": 3.5
+  },
+  "world": {
+    "gravity": 0,
+    "keepEnergy": false,
+    "restitution": 0.85,
+    "damping": 1.05
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 200,
+      "y1": 480,
+      "x2": 200,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#a8dadc"
+    },
+    {
+      "type": "wall",
+      "x1": 880,
+      "y1": 480,
+      "x2": 880,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#a8dadc"
+    },
+    {
+      "type": "wall",
+      "x1": 200,
+      "y1": 480,
+      "x2": 880,
+      "y2": 480,
+      "thickness": 12,
+      "color": "#a8dadc"
+    },
+    {
+      "type": "wall",
+      "x1": 200,
+      "y1": 1440,
+      "x2": 880,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#a8dadc"
+    },
+    {
+      "type": "zone",
+      "x": 370,
+      "y": 530,
+      "width": 340,
+      "height": 340,
+      "shape": "circle",
+      "look": "target",
+      "color": "#457b9d"
+    },
+    {
+      "type": "zone",
+      "x": 516,
+      "y": 676,
+      "width": 48,
+      "height": 48,
+      "shape": "circle",
+      "look": "fill",
+      "color": "#ffffff"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "red",
+      "x": 118,
+      "y": 760
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "red",
+      "x": 118,
+      "y": 870
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "red",
+      "x": 118,
+      "y": 980
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "red",
+      "x": 118,
+      "y": 1090
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "yellow",
+      "x": 962,
+      "y": 760
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "yellow",
+      "x": 962,
+      "y": 870
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "yellow",
+      "x": 962,
+      "y": 980
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 30,
+      "speed": 0,
+      "frozen": true,
+      "team": "yellow",
+      "x": 962,
+      "y": 1090
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.05,
+      "script": "const S = ctx.state; const W = ctx.world; const t = ctx.time; if (S.k === undefined) { S.k = 0; S.next = 0.8; } const stones = W.balls(); if (S.k < 8 && t >= S.next) { const team = S.k % 2 ? 'yellow' : 'red'; const s = stones.find(b => b.team === team && (b.x < 200 || b.x > 880)); if (s) { s.x = 540 + ctx.rng.range(-60, 60); s.y = 1370; s.frozen = false; const a = (-90 + ctx.rng.range(-4, 4)) * Math.PI / 180; const v = 700 * ctx.rng.range(0.86, 1.14); W.setVelocity(s, Math.cos(a) * v, Math.sin(a) * v); } S.k++; S.next = t + 3.1; } if (S.k >= 8 && !S.done && t >= S.next + 1.8) { S.done = true; const live = stones.filter(b => b.x > 200 && b.x < 880).map(b => ({ b, d: Math.hypot(b.x - 540, b.y - 700) })).filter(o => o.d < 200).sort((p, q) => p.d - q.d); if (!live.length) { W.end(); return; } const win = live[0].b.team; const other = live.find(o => o.b.team !== win); for (const o of live) { if (o.b.team !== win || (other && o.d >= other.d)) break; W.score(o.b, 1); } }"
+    }
+  ],
+  "style": {
+    "background": "#e9f5f9",
+    "ringColor": "#a8dadc",
+    "trail": 0.25,
+    "glow": false,
+    "ballStyle": "3d"
+  },
+  "audio": {
+    "instrument": "glass",
+    "volume": 0.55,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Closest to the button",
+    "font": "condensed",
+    "textColor": "#1d3557",
+    "counter": "score",
+    "captions": [
+      {
+        "at": 0.2,
+        "text": "Four stones each. Closest scores.",
+        "for": 2.6
+      },
+      {
+        "on": "score",
+        "nth": 1,
+        "text": "{team} takes the end!",
+        "for": 3
+      }
+    ]
+  }
+}

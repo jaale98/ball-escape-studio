@@ -1,0 +1,78 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Photo finish",
+      "emoji": "📸",
+      "kind": "pace",
+      "note": "Tuned for the closest finish.",
+      "seed": 27,
+      "story": "photo-finish"
+    },
+    {
+      "name": "Twelve marbles",
+      "emoji": "🎲",
+      "kind": "twist",
+      "note": "Twelve marbles on the board.",
+      "seed": 84,
+      "patch": {
+        "overlay": {
+          "title": "12 marbles. 3 snakes."
+        }
+      },
+      "set": {
+        "entities.6.count": 12,
+        "entities.6.labels": [
+          "Ruby",
+          "Sky",
+          "Sun",
+          "Lime",
+          "Plum",
+          "Tang",
+          "Rose",
+          "Mint",
+          "Ink",
+          "Ash",
+          "Bee",
+          "Fig"
+        ],
+        "entities.6.spread": 200
+      }
+    },
+    {
+      "name": "Meadow",
+      "emoji": "🌼",
+      "kind": "look",
+      "note": "Spring greens and flowers.",
+      "seed": 159,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "meadow"
+        }
+      ]
+    },
+    {
+      "name": "Music box",
+      "emoji": "🎠",
+      "kind": "vibe",
+      "note": "A worn music box plays every bounce.",
+      "seed": 456,
+      "modifiers": [
+        "music-box"
+      ]
+    },
+    {
+      "name": "Oh! Susanna",
+      "emoji": "🎵",
+      "kind": "sound",
+      "note": "Bounces play Oh! Susanna.",
+      "seed": 429,
+      "patch": {
+        "audio": {
+          "melody": "midi:oh-susanna"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Fast drum",
+      "emoji": "🌀",
+      "kind": "pace",
+      "note": "The drum spins much faster.",
+      "seed": 12,
+      "set": {
+        "entities.0.spin": 2.2
+      }
+    },
+    {
+      "name": "Bonus ball",
+      "emoji": "⭐",
+      "kind": "twist",
+      "note": "Six numbers and a bonus ball.",
+      "seed": 33,
+      "patch": {
+        "overlay": {
+          "title": "Six numbers and a bonus ball"
+        }
+      },
+      "set": {
+        "rules.0.script": "const S = ctx.state; S.n = (S.n || 0) + 1; const b = ctx.ball; b.x = 540 + (S.n - 3.5) * 120; b.y = 1360; ctx.world.setVelocity(b, 0, 0); b.anchored = true; b.frozen = true; b.locked = true; if (S.n >= 7) ctx.world.end();"
+      }
+    },
+    {
+      "name": "Gold",
+      "emoji": "🥇",
+      "kind": "look",
+      "note": "Gold on black.",
+      "seed": 20,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "gold"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 109,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 128,
+      "modifiers": [
+        "lofi"
+      ]
+    }
+  ]
+}

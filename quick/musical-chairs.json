@@ -1,0 +1,72 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Speed round",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everyone moves a third faster, so the scramble is wilder.",
+      "seed": 4,
+      "patch": {
+        "world": {
+          "speedScale": 1.3
+        }
+      },
+      "target": 26
+    },
+    {
+      "name": "It speeds up",
+      "emoji": "🎶",
+      "kind": "twist",
+      "note": "Every bounce speeds the players up, so each round is faster than the last.",
+      "seed": 29,
+      "patch": {
+        "overlay": {
+          "title": "The music keeps speeding up"
+        }
+      },
+      "modifiers": [
+        {
+          "use": "speed-up",
+          "factor": 1.01,
+          "max": 1100
+        }
+      ]
+    },
+    {
+      "name": "Candy",
+      "emoji": "🍬",
+      "kind": "look",
+      "note": "Candy colors.",
+      "seed": 9,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "candy"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 16,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Can-can",
+      "emoji": "🎵",
+      "kind": "sound",
+      "note": "Bounces play Can-can.",
+      "seed": 18,
+      "patch": {
+        "audio": {
+          "melody": "midi:can-can"
+        }
+      }
+    }
+  ]
+}

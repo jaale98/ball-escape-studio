@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 196,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "Windmill on max",
+      "emoji": "🌬️",
+      "kind": "twist",
+      "note": "The windmill spins twice as fast.",
+      "seed": 582,
+      "patch": {
+        "overlay": {
+          "title": "Windmill on max"
+        }
+      },
+      "set": {
+        "entities.7.spin": 2.8
+      }
+    },
+    {
+      "name": "Pastel",
+      "emoji": "🎀",
+      "kind": "look",
+      "note": "Soft pastels.",
+      "seed": 409,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "pastel"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 69,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 105,
+      "modifiers": [
+        "lofi"
+      ]
+    }
+  ]
+}

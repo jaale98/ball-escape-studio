@@ -1,0 +1,66 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "First to 3",
+      "emoji": "⚡",
+      "kind": "pace",
+      "note": "A shorter match.",
+      "seed": 350,
+      "patch": {
+        "duration": {
+          "target": 3
+        }
+      },
+      "target": 20
+    },
+    {
+      "name": "Sloppy paddles",
+      "emoji": "🥴",
+      "kind": "twist",
+      "note": "Both paddles miss by more.",
+      "seed": 496,
+      "patch": {
+        "overlay": {
+          "title": "Both of them are tired"
+        }
+      },
+      "set": {
+        "timeline.0.script": "const W = ctx.world; const ball = W.balls().find(b => !b.team && b.r > 5); if (!ball) return; const S = ctx.state; S.err = S.err || [0, 0]; S.t = (S.t || 0) + 1; if (S.t % 60 === 0) S.err = [ctx.rng.range(-150, 150), ctx.rng.range(-150, 150)]; const P = W.solids(); for (const k of [0, 1]) { const p = P[2 + k]; const coming = k === 0 ? ball.vx < 0 : ball.vx > 0; const want = (coming ? ball.y : 960) + S.err[k] - 60; const cy = p.y1; const dy = Math.max(-560 / 240, Math.min(560 / 240, want - cy)); const ny = Math.max(570, Math.min(1230, cy + dy)); p.mvy = (ny - cy) * 240; p.y1 = ny; p.y2 = ny + 120; }"
+      }
+    },
+    {
+      "name": "Code rain",
+      "emoji": "💚",
+      "kind": "look",
+      "note": "Green code on black.",
+      "seed": 167,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "matrix"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 264,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Glitch",
+      "emoji": "📺",
+      "kind": "vibe",
+      "note": "The frame tears into color-split slices on every big moment.",
+      "seed": 293,
+      "modifiers": [
+        "glitch"
+      ]
+    }
+  ]
+}

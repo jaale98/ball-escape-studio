@@ -1,0 +1,172 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Sort yourselves",
+  "category": "teams",
+  "description": "Seventy-two balls in four colors, each one pulled toward its own corner. A traffic jam in the middle, then order.",
+  "tags": [
+    "satisfying",
+    "sorting",
+    "teams",
+    "clock"
+  ],
+  "seed": 19,
+  "teams": [
+    {
+      "name": "red",
+      "color": "#ef476f"
+    },
+    {
+      "name": "gold",
+      "color": "#ffd166"
+    },
+    {
+      "name": "green",
+      "color": "#06d6a0"
+    },
+    {
+      "name": "blue",
+      "color": "#118ab2"
+    }
+  ],
+  "clock": {
+    "seconds": 18,
+    "final": 5
+  },
+  "duration": {
+    "endOn": "never",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0,
+    "keepEnergy": false,
+    "restitution": 0.8,
+    "damping": 0.5
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 560,
+      "x2": 90,
+      "y2": 1360,
+      "thickness": 14,
+      "color": "#e5e5e5"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 560,
+      "x2": 990,
+      "y2": 1360,
+      "thickness": 14,
+      "color": "#e5e5e5"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 560,
+      "x2": 990,
+      "y2": 560,
+      "thickness": 14,
+      "color": "#e5e5e5"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1360,
+      "x2": 990,
+      "y2": 1360,
+      "thickness": 14,
+      "color": "#e5e5e5"
+    },
+    {
+      "type": "zone",
+      "x": 96,
+      "y": 566,
+      "width": 194,
+      "height": 194,
+      "look": "fill",
+      "color": "#ef476f"
+    },
+    {
+      "type": "zone",
+      "x": 796,
+      "y": 566,
+      "width": 194,
+      "height": 194,
+      "look": "fill",
+      "color": "#ffd166"
+    },
+    {
+      "type": "zone",
+      "x": 96,
+      "y": 1166,
+      "width": 194,
+      "height": 194,
+      "look": "fill",
+      "color": "#06d6a0"
+    },
+    {
+      "type": "zone",
+      "x": 796,
+      "y": 1166,
+      "width": 194,
+      "height": 194,
+      "look": "fill",
+      "color": "#118ab2"
+    },
+    {
+      "type": "ball",
+      "count": 72,
+      "radius": 15,
+      "speed": 300,
+      "x": 540,
+      "y": 960,
+      "spread": 200,
+      "arrange": "grid",
+      "teams": [
+        "red",
+        "gold",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 420,
+      "width": 16,
+      "spin": 0.9,
+      "color": "#e5e5e5"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.02,
+      "script": "const C = { red: [190, 660], gold: [890, 660], green: [190, 1260], blue: [890, 1260] }; for (const b of ctx.world.balls()) { const c = C[b.team]; const dx = c[0] - b.x, dy = c[1] - b.y, d = Math.hypot(dx, dy) || 1; ctx.world.setVelocity(b, b.vx + dx / d * 220 * 0.02, b.vy + dy / d * 220 * 0.02); }"
+    },
+    {
+      "every": 0.25,
+      "script": "const C = { red: [190, 660], gold: [890, 660], green: [190, 1260], blue: [890, 1260] }; if (ctx.world.balls().every(b => Math.abs(b.x - C[b.team][0]) < 104 && Math.abs(b.y - C[b.team][1]) < 104)) ctx.world.end();"
+    }
+  ],
+  "style": {
+    "background": "#22223b",
+    "ringColor": "#e5e5e5",
+    "trail": 0.35,
+    "ballStyle": "glossy",
+    "glow": false
+  },
+  "audio": {
+    "instrument": "marimba",
+    "volume": 0.4,
+    "bounceSpacing": 0.06,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Go to your corner",
+    "font": "rounded",
+    "counter": "none"
+  }
+}

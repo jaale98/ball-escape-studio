@@ -1,0 +1,122 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "The Trojan horse",
+  "category": "teams",
+  "description": "A wooden horse sits inside the walls. The city celebrates around it, until it cracks open and the soldiers pour out.",
+  "tags": [
+    "myth",
+    "history",
+    "teams",
+    "takeover"
+  ],
+  "seed": 182,
+  "teams": [
+    {
+      "name": "trojans",
+      "color": "#4361ee",
+      "emoji": "🛡️",
+      "beats": [
+        "greeks"
+      ]
+    },
+    {
+      "name": "greeks",
+      "color": "#e85d04",
+      "emoji": "⚔️",
+      "beats": [
+        "trojans"
+      ]
+    }
+  ],
+  "duration": {
+    "max": 50,
+    "endOn": "oneTeam",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 440,
+      "spin": 0,
+      "gaps": [],
+      "color": "#d4a373",
+      "thickness": 22
+    },
+    {
+      "type": "polygon",
+      "x": 540,
+      "y": 960,
+      "radius": 135,
+      "sides": 6,
+      "spin": 0.35,
+      "open": [],
+      "thickness": 16,
+      "hp": 420,
+      "color": "#8b5e34"
+    },
+    {
+      "type": "ball",
+      "count": 7,
+      "radius": 16,
+      "speed": 620,
+      "team": "greeks",
+      "x": 540,
+      "y": 960,
+      "spread": 55
+    },
+    {
+      "type": "ball",
+      "count": 16,
+      "radius": 17,
+      "speed": 420,
+      "team": "trojans",
+      "x": 540,
+      "y": 960,
+      "spread": 285
+    }
+  ],
+  "rules": [
+    {
+      "on": "hit",
+      "script": "const a = ctx.ball, o = ctx.other; if (!o || a.team === o.team) return; const p = a.team === 'greeks' ? 0.3 : 0.2; if (ctx.rng.next() < p) ctx.world.do({ do: 'convert', mode: 'always' });"
+    }
+  ],
+  "style": {
+    "background": "#3d2c1e",
+    "ringColor": "#d4a373",
+    "trail": 0.4,
+    "ballStyle": "flat",
+    "glow": false,
+    "backdrop": "embers"
+  },
+  "audio": {
+    "melody": "midi:hall-of-the-mountain-king",
+    "instrument": "pluck",
+    "volume": 0.5,
+    "climax": "gong"
+  },
+  "camera": {
+    "shake": 0.7
+  },
+  "overlay": {
+    "title": "A gift for the city",
+    "font": "serif",
+    "counter": "teams",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Troy, 1184 BC. A gift is left at the gates.",
+        "for": 3.5
+      },
+      {
+        "on": "break",
+        "nth": 1,
+        "text": "The horse opens.",
+        "for": 3
+      }
+    ]
+  }
+}

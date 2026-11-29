@@ -1,0 +1,180 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Shootout",
+  "category": "teams",
+  "description": "Red and blue take turns shooting at a goalie who never stops sliding. Five shots each; most goals at the buzzer wins.",
+  "tags": [
+    "sports",
+    "hockey",
+    "score",
+    "winter"
+  ],
+  "seed": 90,
+  "teams": [
+    {
+      "name": "red",
+      "color": "#d62828"
+    },
+    {
+      "name": "blue",
+      "color": "#003049"
+    }
+  ],
+  "clock": {
+    "seconds": 27,
+    "final": 5
+  },
+  "duration": {
+    "endOn": "score",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0,
+    "keepEnergy": false,
+    "restitution": 0.9,
+    "damping": 0.35
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 110,
+      "y1": 520,
+      "x2": 110,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#d0e1f9"
+    },
+    {
+      "type": "wall",
+      "x1": 970,
+      "y1": 520,
+      "x2": 970,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#d0e1f9"
+    },
+    {
+      "type": "wall",
+      "x1": 110,
+      "y1": 520,
+      "x2": 970,
+      "y2": 520,
+      "thickness": 14,
+      "color": "#d0e1f9"
+    },
+    {
+      "type": "wall",
+      "x1": 110,
+      "y1": 1420,
+      "x2": 970,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#d0e1f9"
+    },
+    {
+      "type": "wall",
+      "x1": 430,
+      "y1": 527,
+      "x2": 430,
+      "y2": 600,
+      "thickness": 12,
+      "color": "#e63946"
+    },
+    {
+      "type": "wall",
+      "x1": 650,
+      "y1": 527,
+      "x2": 650,
+      "y2": 600,
+      "thickness": 12,
+      "color": "#e63946"
+    },
+    {
+      "type": "zone",
+      "x": 438,
+      "y": 530,
+      "width": 204,
+      "height": 56,
+      "once": false,
+      "look": "fill",
+      "color": "#ffffff",
+      "label": "GOAL"
+    },
+    {
+      "type": "peg",
+      "x": 400,
+      "y": 640,
+      "radius": 40,
+      "color": "#fcbf49",
+      "move": {
+        "dx": 280,
+        "period": 1.7,
+        "shape": "pingpong"
+      }
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 16,
+      "speed": 0,
+      "frozen": true,
+      "team": "red",
+      "x": 180,
+      "y": 1360,
+      "labels": [
+        "Red"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 16,
+      "speed": 0,
+      "frozen": true,
+      "team": "blue",
+      "x": 900,
+      "y": 1360,
+      "labels": [
+        "Blue"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "on": "zone",
+      "script": "if (ctx.zone === 0) { ctx.world.score(ctx.ball, 1); ctx.state.parkAt = ctx.time + 0.5; }"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.05,
+      "script": "const S = ctx.state; const W = ctx.world; const t = ctx.time; if (S.k === undefined) { S.k = 0; S.next = 0.8; S.parkAt = 1e9; } const pucks = W.balls(); if (t >= S.parkAt || (S.live && t >= S.next - 0.15)) { for (const p of pucks) { if (!p.frozen) { p.x = p.team === 'red' ? 180 : 900; p.y = 1360; W.freeze(p); } } S.parkAt = 1e9; S.live = false; } if (S.k < 10 && t >= S.next) { const p = pucks.find(b => b.team === (S.k % 2 ? 'blue' : 'red')); p.frozen = false; p.x = 540 + ctx.rng.range(-260, 260); p.y = 1180; const a = Math.atan2(560 - p.y, 540 + ctx.rng.range(-130, 130) - p.x); W.setVelocity(p, Math.cos(a) * 1650, Math.sin(a) * 1650); S.k++; S.next = t + 2.5; S.live = true; }"
+    }
+  ],
+  "style": {
+    "background": "#eef4fb",
+    "ringColor": "#d0e1f9",
+    "trail": 0.5,
+    "trailStyle": "comet",
+    "glow": false,
+    "ballStyle": "3d"
+  },
+  "audio": {
+    "instrument": "glass",
+    "volume": 0.5,
+    "climax": "gong"
+  },
+  "overlay": {
+    "title": "Sudden death shootout",
+    "font": "condensed",
+    "textColor": "#003049",
+    "counter": "score",
+    "captions": [
+      {
+        "on": "score",
+        "text": "{team} scores!",
+        "for": 1.4
+      }
+    ]
+  }
+}

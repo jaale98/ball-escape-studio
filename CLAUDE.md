@@ -62,7 +62,7 @@ Reaching for code is the last resort. If a format truly needs a new engine capab
 
 ## V2 building blocks
 
-- Formats by family (`category` on the scene: escape, destruction, battle, teams, forces, surreal, horror, chaos, satisfying, music). The README's preset tables list all 126.
+- Formats by family (`category` on the scene: escape, destruction, battle, teams, forces, surreal, horror, chaos, satisfying, music). The README's preset tables list all 165.
 - Destruction: ring `hp` or `segments`/`segmentHp`, breakable `wall`/`peg` `hp`, `brick` (or the `brickwall` prefab), `endOn: cleared`.
 - Teams: declare `teams` (name, color, emoji, `beats`), give balls `team`/`teams`. Conversion is the `convert` action (`chance` slows it); `endOn: oneTeam`; counter `teams`. A `territory` board repaints cells (Pong wars); team balls need a contrasting `color` because they take their team color otherwise.
 - Forces and fields: `force` (attract, repel, vortex, wind; `swallow` makes a black hole, `growForce` makes it hungrier), `portal`, `spinner` (paddles; `deadly` blades), bumpers (`boost`), `zone` `kill` (drains) and `finish` (`endOn: finish`), `emitter` (pours balls; `loop` keeps a count alive).
@@ -130,6 +130,15 @@ Reaching for code is the last resort. If a format truly needs a new engine capab
 - Event captions: `overlay.captions[]` with `on` (an event type) instead of `at`, plus `nth`, `every`, `after`, `zone`; `{n}`, `{label}`, `{team}`, `{left}`, `{score}` in the text; 2 s on screen by default. They are fired by the renderer from the event log (`src/render/captions.ts`), so they move with the seed: prefer them over hand-timed captions for anything tied to an event.
 - Script helpers: `ctx.zone`, `world.zone(i)` (balls inside now), `world.zones()` (set `.off = true` to remove a chair), `world.solids()`, `world.freeze(ball)` (woken by a hard hit: re-freeze in a `wake` rule to filter who may wake it), `world.respawn(ball)`, `world.score(ball, n)`, `world.teamScore(name)`. Rule events `zone` and `respawn`.
 - Hash: mover offsets, scores and lives enter `hash()` only when a scene has them.
+- Lessons from the game formats:
+  - A zone counts each ball once. Goals, coins and hills that a ball visits again need `once: false`.
+  - `spread` is a half-extent in both x and y (for `arrange: grid` too), and an emitter's `jitter` moves y as well as x: keep `y ± spread` inside the walls. `pegboard` columns can overlap the side walls and squeeze balls through them.
+  - `friction` drags a resting ball along with a moving platform: trapdoors and pushers that should slide out from under balls want `friction: 0`.
+  - In zero gravity every ball touches the floor within seconds, so a flood that starts within reach of the floor kills everything at once: start it below the floor, or pull the balls away from it (a little upward gravity).
+  - Scripts that end the run should call `ctx.world.end()` (or an alias's `.end()`): `racesClock()` looks for `.end()` to know the clock is something to beat.
+  - A score tie crowns nobody, and `endOn: score` with a `target` only ends on a single leader: end ties explicitly.
+  - A ball's `emoji` of one to three plain ASCII characters (lottery numbers, letters) is drawn as bold text in a color that reads on the ball.
+  - Moving a solid from a script: set its coordinates and `mvx` / `mvy` each step (see `paddle-duel`). Hiding a solid: `solids()[i].alive = false`.
 
 ## Engine rules (don't break these)
 

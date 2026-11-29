@@ -1,0 +1,97 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Half-life",
+  "category": "surreal",
+  "description": "Two hundred and fifty-six atoms, and every 3.5 seconds half of them decay. Each one has the same odds. Which one is last?",
+  "tags": [
+    "science",
+    "probability",
+    "elimination",
+    "glow"
+  ],
+  "seed": 15,
+  "duration": {
+    "max": 50,
+    "endOn": "lastStanding",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 430,
+      "spin": 0,
+      "gaps": [],
+      "color": "#2b9348",
+      "thickness": 10
+    },
+    {
+      "type": "ball",
+      "count": 256,
+      "radius": 10,
+      "speed": 260,
+      "spread": 300,
+      "color": "#7cff6b"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.1,
+      "script": "const p = 1 - Math.pow(2, -0.1 / 3.5); for (const b of ctx.world.balls()) if (ctx.rng.next() < p) ctx.world.kill(b);"
+    }
+  ],
+  "style": {
+    "background": "#04130a",
+    "ringColor": "#2b9348",
+    "trail": 0.3,
+    "glow": true,
+    "bloom": true
+  },
+  "audio": {
+    "instrument": "chip",
+    "volume": 0.35,
+    "bounceSpacing": 0.08,
+    "drone": "hum",
+    "droneVolume": 0.3
+  },
+  "overlay": {
+    "title": "Half-life: 3.5 seconds",
+    "font": "mono",
+    "counter": "balls",
+    "endCard": "The last atom.",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Every atom has a 50% chance to decay in 3.5 s.",
+        "for": 3.2
+      },
+      {
+        "at": 3.5,
+        "text": "3.5 s: about half are gone.",
+        "for": 3
+      },
+      {
+        "at": 7,
+        "text": "Half of the rest.",
+        "for": 3
+      },
+      {
+        "at": 10.5,
+        "text": "And half again.",
+        "for": 3
+      },
+      {
+        "at": 17.5,
+        "text": "None of them is special.",
+        "for": 3.5
+      },
+      {
+        "at": 24.5,
+        "text": "So which one is last?",
+        "for": 4
+      }
+    ]
+  }
+}

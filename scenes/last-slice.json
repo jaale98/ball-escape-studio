@@ -1,0 +1,213 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "The last slice",
+  "category": "battle",
+  "description": "Six hungry friends, one last slice under a spinning cover with a single opening. Whoever gets in first eats.",
+  "tags": [
+    "food",
+    "race",
+    "friends",
+    "moving zone"
+  ],
+  "seed": 3,
+  "duration": {
+    "max": 45,
+    "endOn": "finish",
+    "tail": 2.5
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 520,
+      "x2": 90,
+      "y2": 1400,
+      "thickness": 14,
+      "color": "#ffe8d6"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 520,
+      "x2": 990,
+      "y2": 1400,
+      "thickness": 14,
+      "color": "#ffe8d6"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 520,
+      "x2": 990,
+      "y2": 520,
+      "thickness": 14,
+      "color": "#ffe8d6"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1400,
+      "x2": 990,
+      "y2": 1400,
+      "thickness": 14,
+      "color": "#ffe8d6"
+    },
+    {
+      "type": "ring",
+      "radius": 150,
+      "spin": 1.4,
+      "gaps": [
+        {
+          "at": 0,
+          "width": 30
+        }
+      ],
+      "color": "#ffe8d6",
+      "thickness": 16
+    },
+    {
+      "type": "zone",
+      "x": 500,
+      "y": 920,
+      "width": 80,
+      "height": 80,
+      "shape": "circle",
+      "finish": true,
+      "look": "fill",
+      "color": "#ff9f1c",
+      "label": "🍕"
+    },
+    {
+      "type": "peg",
+      "x": 250,
+      "y": 700,
+      "radius": 30,
+      "color": "#cb997e"
+    },
+    {
+      "type": "peg",
+      "x": 830,
+      "y": 700,
+      "radius": 30,
+      "color": "#cb997e"
+    },
+    {
+      "type": "peg",
+      "x": 250,
+      "y": 1220,
+      "radius": 30,
+      "color": "#cb997e"
+    },
+    {
+      "type": "peg",
+      "x": 830,
+      "y": 1220,
+      "radius": 30,
+      "color": "#cb997e"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 22,
+      "speed": 620,
+      "x": 170,
+      "y": 600,
+      "labels": [
+        "Ana"
+      ],
+      "emoji": "😋",
+      "color": "#e63946"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 22,
+      "speed": 620,
+      "x": 910,
+      "y": 600,
+      "labels": [
+        "Ben"
+      ],
+      "emoji": "🤤",
+      "color": "#f4a261"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 22,
+      "speed": 620,
+      "x": 170,
+      "y": 960,
+      "labels": [
+        "Cleo"
+      ],
+      "emoji": "😤",
+      "color": "#2a9d8f"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 22,
+      "speed": 620,
+      "x": 910,
+      "y": 960,
+      "labels": [
+        "Dan"
+      ],
+      "emoji": "🥺",
+      "color": "#457b9d"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 22,
+      "speed": 620,
+      "x": 170,
+      "y": 1320,
+      "labels": [
+        "Eva"
+      ],
+      "emoji": "😈",
+      "color": "#9b5de5"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 22,
+      "speed": 620,
+      "x": 910,
+      "y": 1320,
+      "labels": [
+        "Finn"
+      ],
+      "emoji": "🤠",
+      "color": "#f15bb5"
+    }
+  ],
+  "style": {
+    "background": "#6b4226",
+    "ringColor": "#ffe8d6",
+    "trail": 0.45,
+    "ballStyle": "glossy",
+    "glow": false
+  },
+  "audio": {
+    "melody": "midi:turkish-march",
+    "instrument": "marimba",
+    "volume": 0.5,
+    "climax": "swell"
+  },
+  "camera": {
+    "slowmo": 1.2
+  },
+  "overlay": {
+    "title": "Who gets the last slice?",
+    "font": "rounded",
+    "counter": "none",
+    "resultPosition": "title",
+    "labelSize": 22
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Snakes and ladders",
+  "category": "surreal",
+  "description": "Eight marbles race down the ramps, but the board has snakes and ladders. Every ladder up is also a snake down.",
+  "tags": [
+    "board game",
+    "race",
+    "portals",
+    "chaos"
+  ],
+  "seed": 278,
+  "duration": {
+    "max": 60,
+    "endOn": "finish",
+    "tail": 2
+  },
+  "world": {
+    "gravity": 700,
+    "keepEnergy": false,
+    "restitution": 0.45
+  },
+  "entities": [
+    {
+      "type": "course",
+      "top": 560,
+      "bottom": 1450,
+      "levels": 7,
+      "opening": 110,
+      "color": "#e9d8a6"
+    },
+    {
+      "type": "zone",
+      "x": 80,
+      "y": 1440,
+      "width": 920,
+      "height": 60,
+      "finish": true,
+      "label": "FINISH"
+    },
+    {
+      "type": "wall",
+      "x1": 70,
+      "y1": 1500,
+      "x2": 1010,
+      "y2": 1500,
+      "thickness": 12
+    },
+    {
+      "type": "portal",
+      "a": [
+        330,
+        1247
+      ],
+      "b": [
+        330,
+        579
+      ],
+      "radius": 40,
+      "color": "#7cff6b"
+    },
+    {
+      "type": "portal",
+      "a": [
+        300,
+        995
+      ],
+      "b": [
+        300,
+        741
+      ],
+      "radius": 40,
+      "color": "#7cff6b"
+    },
+    {
+      "type": "portal",
+      "a": [
+        760,
+        867
+      ],
+      "b": [
+        760,
+        1375
+      ],
+      "radius": 40,
+      "color": "#ffb703"
+    },
+    {
+      "type": "ball",
+      "count": 8,
+      "x": 540,
+      "y": 430,
+      "spread": 140,
+      "radius": 17,
+      "speed": 50,
+      "arrange": "grid",
+      "labels": [
+        "Ruby",
+        "Sky",
+        "Sun",
+        "Lime",
+        "Plum",
+        "Tang",
+        "Rose",
+        "Mint"
+      ],
+      "colors": [
+        "#e63946",
+        "#4dd4ff",
+        "#ffd23f",
+        "#7cff6b",
+        "#9b5de5",
+        "#ff9f1c",
+        "#f15bb5",
+        "#00f5d4"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#3a2e1f",
+    "ringColor": "#e9d8a6",
+    "trail": 0.5,
+    "ballStyle": "glossy",
+    "glow": false
+  },
+  "audio": {
+    "melody": "midi:old-macdonald",
+    "instrument": "marimba",
+    "volume": 0.5
+  },
+  "overlay": {
+    "title": "Snakes and ladders",
+    "font": "rounded",
+    "counter": "none",
+    "resultPosition": "title",
+    "labelSize": 20,
+    "captions": [
+      {
+        "on": "teleport",
+        "text": "🐍🪜 {label}!",
+        "for": 1.2
+      }
+    ]
+  }
+}

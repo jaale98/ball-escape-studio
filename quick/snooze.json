@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Out the door on the very last alarm.",
+      "seed": 120,
+      "story": "last-second",
+      "target": 42
+    },
+    {
+      "name": "Heavy sleeper",
+      "emoji": "🛌",
+      "kind": "twist",
+      "note": "Stronger gravity: harder to get up.",
+      "seed": 100,
+      "patch": {
+        "overlay": {
+          "title": "Heavy sleeper"
+        },
+        "world": {
+          "gravity": 1100
+        }
+      }
+    },
+    {
+      "name": "Sunset",
+      "emoji": "🌅",
+      "kind": "look",
+      "note": "Warm sunset colors.",
+      "seed": 467,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "sunset"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 52,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 445,
+      "modifiers": [
+        "dreamcore"
+      ]
+    }
+  ]
+}

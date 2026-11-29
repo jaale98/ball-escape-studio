@@ -1,0 +1,67 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Tilt",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "A faster ball everywhere.",
+      "seed": 33,
+      "patch": {
+        "world": {
+          "speedScale": 1.2
+        }
+      },
+      "target": 30
+    },
+    {
+      "name": "One life",
+      "emoji": "💀",
+      "kind": "twist",
+      "note": "Just one ball. Make it count.",
+      "seed": 2,
+      "patch": {
+        "overlay": {
+          "title": "One ball. Make it count."
+        }
+      },
+      "set": {
+        "entities.15.lives": 1
+      },
+      "target": 20
+    },
+    {
+      "name": "Neon",
+      "emoji": "🌃",
+      "kind": "look",
+      "note": "Neon colors on black.",
+      "seed": 349,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "neon"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 259,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 462,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

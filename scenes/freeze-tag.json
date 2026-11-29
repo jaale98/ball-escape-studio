@@ -1,0 +1,175 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Freeze tag",
+  "category": "teams",
+  "description": "Two taggers freeze every runner they touch, and runners thaw their frozen friends with a bump. Can the runners hold out for 30 seconds?",
+  "tags": [
+    "playground",
+    "tag",
+    "teams",
+    "clock"
+  ],
+  "seed": 19,
+  "teams": [
+    {
+      "name": "it",
+      "color": "#ff4d6d",
+      "emoji": "😈"
+    },
+    {
+      "name": "runners",
+      "color": "#4dd4ff"
+    },
+    {
+      "name": "frozen",
+      "color": "#e6f7ff",
+      "emoji": "🧊"
+    }
+  ],
+  "clock": {
+    "seconds": 30,
+    "final": 6
+  },
+  "duration": {
+    "endOn": "never",
+    "tail": 2.5
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 520,
+      "x2": 90,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#bde0fe"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 520,
+      "x2": 990,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#bde0fe"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 520,
+      "x2": 990,
+      "y2": 520,
+      "thickness": 14,
+      "color": "#bde0fe"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1420,
+      "x2": 990,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#bde0fe"
+    },
+    {
+      "type": "peg",
+      "x": 300,
+      "y": 800,
+      "radius": 26,
+      "color": "#bde0fe"
+    },
+    {
+      "type": "peg",
+      "x": 780,
+      "y": 800,
+      "radius": 26,
+      "color": "#bde0fe"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 970,
+      "radius": 26,
+      "color": "#bde0fe"
+    },
+    {
+      "type": "peg",
+      "x": 300,
+      "y": 1140,
+      "radius": 26,
+      "color": "#bde0fe"
+    },
+    {
+      "type": "peg",
+      "x": 780,
+      "y": 1140,
+      "radius": 26,
+      "color": "#bde0fe"
+    },
+    {
+      "type": "ball",
+      "count": 3,
+      "radius": 26,
+      "speed": 760,
+      "team": "it",
+      "x": 540,
+      "y": 720,
+      "spread": 120
+    },
+    {
+      "type": "ball",
+      "count": 10,
+      "radius": 20,
+      "speed": 520,
+      "team": "runners",
+      "x": 540,
+      "y": 1160,
+      "spread": 200
+    }
+  ],
+  "rules": [
+    {
+      "on": "hit",
+      "script": "const a = ctx.ball, o = ctx.other; if (!o) return; if (a.team === 'it' && o.team === 'runners') { o.team = 'frozen'; o.color = '#e6f7ff'; o.emoji = '🧊'; ctx.world.freeze(o); }"
+    },
+    {
+      "on": "wake",
+      "script": "const b = ctx.ball, o = ctx.other; if (b.team !== 'frozen') return; if (o && o.team === 'runners') { b.team = 'runners'; b.color = '#4dd4ff'; b.emoji = undefined; const a = Math.atan2(b.vy, b.vx); ctx.world.setVelocity(b, Math.cos(a) * 520, Math.sin(a) * 520); } else ctx.world.freeze(b);"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.1,
+      "script": "if (!ctx.world.balls().some(b => b.team === 'runners')) ctx.world.end();"
+    }
+  ],
+  "style": {
+    "background": "#0b1d33",
+    "ringColor": "#bde0fe",
+    "trail": 0.55,
+    "ballStyle": "glossy",
+    "backdrop": "snow",
+    "backdropColor": "#cfe8ff"
+  },
+  "audio": {
+    "melody": "midi:yankee-doodle",
+    "instrument": "marimba",
+    "volume": 0.5
+  },
+  "overlay": {
+    "title": "Freeze tag",
+    "font": "rounded",
+    "counter": "teams",
+    "endCard": "Last one standing gets to be it.",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Tagged = frozen. Friends can thaw you.",
+        "for": 3.2
+      }
+    ]
+  }
+}

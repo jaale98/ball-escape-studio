@@ -1,0 +1,369 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Roulette",
+  "category": "satisfying",
+  "description": "Six balls race around the rim of a turning wheel, slow down and drop into numbered pockets. Highest number wins. Place your bets.",
+  "tags": [
+    "casino",
+    "gamble",
+    "satisfying",
+    "score"
+  ],
+  "seed": 44,
+  "duration": {
+    "max": 40,
+    "endOn": "score",
+    "target": 1,
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0,
+    "keepEnergy": false,
+    "restitution": 0.55,
+    "damping": 0.13
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 420,
+      "spin": 0,
+      "gaps": [],
+      "color": "#7f4f24",
+      "thickness": 20
+    },
+    {
+      "type": "ring",
+      "radius": 190,
+      "spin": 1.1,
+      "gaps": [],
+      "color": "#e9c46a",
+      "thickness": 14,
+      "x": 540,
+      "y": 960
+    },
+    {
+      "type": "force",
+      "kind": "radial",
+      "strength": -520,
+      "visible": false
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 0,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 20,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 40,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 60,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 80,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 100,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 120,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 140,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 160,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 180,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 200,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 220,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 240,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 260,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 280,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 300,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 320,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "spinner",
+      "x": 540,
+      "y": 960,
+      "length": 320,
+      "width": 8,
+      "spin": 1.1,
+      "pivot": "end",
+      "angle": 340,
+      "color": "#e9c46a"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 12,
+      "speed": 1500,
+      "x": 935,
+      "y": 960,
+      "direction": -90,
+      "color": "#ffffff",
+      "labels": [
+        "A"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 12,
+      "speed": 1500,
+      "x": 738,
+      "y": 1302,
+      "direction": -30,
+      "color": "#ffd23f",
+      "labels": [
+        "B"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 12,
+      "speed": 1500,
+      "x": 343,
+      "y": 1302,
+      "direction": 30,
+      "color": "#4dd4ff",
+      "labels": [
+        "C"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 12,
+      "speed": 1500,
+      "x": 145,
+      "y": 960,
+      "direction": 90,
+      "color": "#ff4d6d",
+      "labels": [
+        "D"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 12,
+      "speed": 1500,
+      "x": 342,
+      "y": 618,
+      "direction": 150,
+      "color": "#7cff6b",
+      "labels": [
+        "E"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 12,
+      "speed": 1500,
+      "x": 738,
+      "y": 618,
+      "direction": 210,
+      "color": "#c77dff",
+      "labels": [
+        "F"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "at": 0,
+      "script": "for (const b of ctx.world.balls()) { const v = ctx.rng.range(1350, 1850); const a = Math.atan2(b.vy, b.vx); ctx.world.setVelocity(b, Math.cos(a) * v, Math.sin(a) * v); }"
+    },
+    {
+      "every": 0.1,
+      "script": "const S = ctx.state; const W = ctx.world; if (S.done || ctx.time < 4) return; const wheel = W.solids()[0]; const balls = W.balls(); const NUM = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23]; let settled = true; for (const b of balls) { const r = Math.hypot(b.x - 540, b.y - 960) || 1; const w = ((b.x - 540) * b.vy - (b.y - 960) * b.vx) / (r * r); if (r > 300 || Math.abs(w - 1.1) > 0.1) settled = false; } if (!settled) S.calm = 0; else S.calm = (S.calm || 0) + 1; if (S.calm < 10 && ctx.time < 32) return; S.done = true; const nums = []; for (const b of balls) { let a = Math.atan2(b.y - 960, b.x - 540) - wheel.angle; a = ((a % 6.2832) + 6.2832) % 6.2832; const n = NUM[Math.floor(a / (6.2832 / 18)) % 18]; b.label = String(n); W.score(b, n + 1); nums.push(n); } if (nums.filter(n => n === Math.max(...nums)).length > 1) W.end();"
+    }
+  ],
+  "style": {
+    "background": "#0b4d2c",
+    "ringColor": "#7f4f24",
+    "trail": 0.6,
+    "trailStyle": "comet",
+    "ballStyle": "glossy",
+    "vignette": true
+  },
+  "audio": {
+    "instrument": "glass",
+    "volume": 0.5,
+    "climax": "swell",
+    "bounceSpacing": 0.05
+  },
+  "overlay": {
+    "title": "Highest number wins",
+    "font": "serif",
+    "counter": "none",
+    "labelSize": 34,
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Place your bets.",
+        "for": 2.5
+      },
+      {
+        "at": 4,
+        "text": "No more bets.",
+        "for": 2.5
+      }
+    ]
+  }
+}

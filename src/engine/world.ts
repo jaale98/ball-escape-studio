@@ -532,6 +532,8 @@ export class World {
   private readonly hasLives: boolean;
   /** The zone a 'zone' rule is running for (ctx.zone). */
   private ruleZone = -1;
+  /** The solid a 'bounce' rule is running for (ctx.solid). */
+  private ruleSolid = -1;
 
   private endStep = Infinity;
   private filled = false;
@@ -1865,7 +1867,7 @@ export class World {
 
   /** The leader by score: a team (when teams have points) or a ball. value = its points; tie = no single leader. */
   scoreLeader(): { ball: number; team: string; value: number; tie: boolean } {
-    if (this.teams.length > 1 && this.teamScores.some((v) => v !== 0)) {
+    if (this.teams.length > 0 && this.teamScores.some((v) => v !== 0)) {
       const best = Math.max(...this.teamScores);
       const i = this.teamScores.indexOf(best);
       return { ball: -1, team: this.teams[i]?.name ?? '', value: best, tie: this.teamScores.lastIndexOf(best) !== i };
@@ -1957,7 +1959,9 @@ export class World {
     this.emit('bounce', b, c ? c.id : -1, solid, -1, strength);
     this.events[this.events.length - 1].n = b.r; // the sound can follow the ball's size
     if (c && c.kind === 'poly') this.checkCorner(b, c);
+    this.ruleSolid = solid;
     this.runRules('bounce', b, c, strength, null);
+    this.ruleSolid = -1;
     if (this.rhythmK > 0) this.lockToRhythm(b, this.bounces - 1);
     if (c) this.hitContainer(b, c);
     if (s && s.hp !== undefined) this.hitSolid(b, s);
@@ -2159,6 +2163,7 @@ export class World {
     const ctx: ScriptContext = {
       event,
       zone: this.ruleZone,
+      solid: this.ruleSolid,
       time: this.time,
       ball: b,
       other,

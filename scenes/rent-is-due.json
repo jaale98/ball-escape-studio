@@ -1,0 +1,183 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Rent is due",
+  "category": "escape",
+  "description": "One ball, three coins that keep jumping around the room and $1,200 to find before the first of the month.",
+  "tags": [
+    "everyday",
+    "relatable",
+    "score",
+    "clock"
+  ],
+  "seed": 77,
+  "teams": [
+    {
+      "name": "savings",
+      "color": "#ffd166"
+    }
+  ],
+  "clock": {
+    "seconds": 30,
+    "final": 6
+  },
+  "duration": {
+    "endOn": "score",
+    "target": 1200,
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 520,
+      "x2": 90,
+      "y2": 1400,
+      "thickness": 14,
+      "color": "#f1faee"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 520,
+      "x2": 990,
+      "y2": 1400,
+      "thickness": 14,
+      "color": "#f1faee"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 520,
+      "x2": 990,
+      "y2": 520,
+      "thickness": 14,
+      "color": "#f1faee"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1400,
+      "x2": 990,
+      "y2": 1400,
+      "thickness": 14,
+      "color": "#f1faee"
+    },
+    {
+      "type": "zone",
+      "x": 262,
+      "y": 682,
+      "width": 76,
+      "height": 76,
+      "shape": "circle",
+      "points": 100,
+      "once": false,
+      "look": "target",
+      "color": "#2a9d8f",
+      "label": "$"
+    },
+    {
+      "type": "zone",
+      "x": 742,
+      "y": 1142,
+      "width": 76,
+      "height": 76,
+      "shape": "circle",
+      "points": 100,
+      "once": false,
+      "look": "target",
+      "color": "#2a9d8f",
+      "label": "$"
+    },
+    {
+      "type": "zone",
+      "x": 662,
+      "y": 602,
+      "width": 76,
+      "height": 76,
+      "shape": "circle",
+      "points": 100,
+      "once": false,
+      "look": "target",
+      "color": "#2a9d8f",
+      "label": "$"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 960,
+      "radius": 40,
+      "color": "#e63946",
+      "boost": 1.15
+    },
+    {
+      "type": "peg",
+      "x": 320,
+      "y": 1150,
+      "radius": 26,
+      "color": "#e63946",
+      "boost": 1.15
+    },
+    {
+      "type": "peg",
+      "x": 760,
+      "y": 780,
+      "radius": 26,
+      "color": "#e63946",
+      "boost": 1.15
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 22,
+      "speed": 820,
+      "team": "savings",
+      "color": "#ffd166",
+      "emoji": "🙂"
+    }
+  ],
+  "rules": [
+    {
+      "on": "zone",
+      "script": "if (ctx.zone > 2) return; const z = ctx.world.zones()[ctx.zone]; z.x = ctx.rng.range(130, 870); z.y = ctx.rng.range(560, 1280);"
+    }
+  ],
+  "style": {
+    "background": "#264653",
+    "ringColor": "#f1faee",
+    "trail": 0.55,
+    "trailStyle": "comet",
+    "ballStyle": "glossy"
+  },
+  "audio": {
+    "instrument": "marimba",
+    "volume": 0.5,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "$1,200 by the 1st",
+    "font": "rounded",
+    "counter": "score",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Day 1. Rent: $1,200.",
+        "for": 2.8
+      },
+      {
+        "on": "score",
+        "nth": 6,
+        "text": "Halfway there.",
+        "for": 2
+      },
+      {
+        "on": "score",
+        "nth": 11,
+        "text": "One more. One more.",
+        "for": 2
+      }
+    ]
+  }
+}

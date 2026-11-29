@@ -1,0 +1,63 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 24,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "Four taggers",
+      "emoji": "😈",
+      "kind": "twist",
+      "note": "Four of them are it instead of three.",
+      "seed": 125,
+      "patch": {
+        "overlay": {
+          "title": "Four of them are it"
+        }
+      },
+      "set": {
+        "entities.9.count": 4
+      }
+    },
+    {
+      "name": "Ice",
+      "emoji": "🧊",
+      "kind": "look",
+      "note": "Frosted blues.",
+      "seed": 23,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "ice"
+        }
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 68,
+      "modifiers": [
+        "dreamcore"
+      ]
+    },
+    {
+      "name": "Lights out",
+      "emoji": "🔦",
+      "kind": "vibe",
+      "note": "The room goes dark except a pool of light around each ball, over a heartbeat.",
+      "seed": 76,
+      "modifiers": [
+        "lights-out",
+        "heartbeat"
+      ]
+    }
+  ]
+}

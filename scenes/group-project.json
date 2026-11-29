@@ -1,0 +1,211 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Group project",
+  "category": "destruction",
+  "description": "Five names on the project. One ball does all the work while four sleep in the corner. Due in thirty seconds.",
+  "tags": [
+    "everyday",
+    "relatable",
+    "school",
+    "clock"
+  ],
+  "seed": 21,
+  "clock": {
+    "seconds": 30,
+    "final": 6,
+    "rush": [
+      {
+        "do": "speedUp",
+        "factor": 1.06,
+        "max": 1500
+      }
+    ]
+  },
+  "duration": {
+    "endOn": "cleared",
+    "tail": 3.5
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 520,
+      "x2": 90,
+      "y2": 1260,
+      "thickness": 14,
+      "color": "#e9ecef"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 520,
+      "x2": 990,
+      "y2": 1260,
+      "thickness": 14,
+      "color": "#e9ecef"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 520,
+      "x2": 990,
+      "y2": 520,
+      "thickness": 14,
+      "color": "#e9ecef"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1260,
+      "x2": 990,
+      "y2": 1260,
+      "thickness": 14,
+      "color": "#e9ecef"
+    },
+    {
+      "type": "wall",
+      "x1": 780,
+      "y1": 1260,
+      "x2": 780,
+      "y2": 1400,
+      "thickness": 12,
+      "color": "#e9ecef"
+    },
+    {
+      "type": "wall",
+      "x1": 780,
+      "y1": 1400,
+      "x2": 990,
+      "y2": 1400,
+      "thickness": 12,
+      "color": "#e9ecef"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 1260,
+      "x2": 990,
+      "y2": 1400,
+      "thickness": 12,
+      "color": "#e9ecef"
+    },
+    {
+      "type": "brickwall",
+      "x1": 130,
+      "x2": 950,
+      "top": 560,
+      "rows": 5,
+      "cols": 6,
+      "height": 46,
+      "gap": 10,
+      "hp": 1,
+      "hpGrow": 0,
+      "colors": [
+        "#ff595e",
+        "#ffca3a",
+        "#8ac926",
+        "#1982c4",
+        "#6a4c93",
+        "#ff924c"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 22,
+      "speed": 1350,
+      "x": 450,
+      "y": 1150,
+      "color": "#ffd23f",
+      "emoji": "😤"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 20,
+      "speed": 0,
+      "frozen": true,
+      "x": 860,
+      "y": 1300,
+      "color": "#adb5bd",
+      "emoji": "😴"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 20,
+      "speed": 0,
+      "frozen": true,
+      "x": 900,
+      "y": 1300,
+      "color": "#adb5bd",
+      "emoji": "😴"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 20,
+      "speed": 0,
+      "frozen": true,
+      "x": 860,
+      "y": 1340,
+      "color": "#adb5bd",
+      "emoji": "😴"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 20,
+      "speed": 0,
+      "frozen": true,
+      "x": 900,
+      "y": 1340,
+      "color": "#adb5bd",
+      "emoji": "😴"
+    }
+  ],
+  "rules": [
+    {
+      "on": "break",
+      "script": "if (ctx.world.solids().filter(s => s.alive && s.hp !== undefined).length === 0) for (const b of ctx.world.balls()) if (b.frozen) { b.emoji = '😎'; b.frozen = false; ctx.world.setVelocity(b, 0, -500); }"
+    }
+  ],
+  "style": {
+    "background": "#212529",
+    "ringColor": "#e9ecef",
+    "trail": 0.6,
+    "ballStyle": "glossy"
+  },
+  "audio": {
+    "melody": "midi:turkish-march",
+    "instrument": "piano",
+    "volume": 0.5,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Group project, due at midnight",
+    "font": "rounded",
+    "counter": "bricks",
+    "endCard": "Everyone gets an A.",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "5 names on the project.",
+        "for": 2.6
+      },
+      {
+        "at": 3.5,
+        "text": "1 ball doing the work.",
+        "for": 2.6
+      },
+      {
+        "at": 14,
+        "text": "“can u send me the doc”",
+        "for": 3
+      }
+    ]
+  }
+}

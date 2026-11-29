@@ -1,0 +1,149 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Dodgeball",
+  "category": "teams",
+  "description": "Red and blue each stay on their half of the gym and throw at the other side. Four hits and you sit down; last team with a player wins.",
+  "tags": [
+    "playground",
+    "sports",
+    "teams",
+    "weapons"
+  ],
+  "seed": 19,
+  "teams": [
+    {
+      "name": "red",
+      "color": "#ef476f"
+    },
+    {
+      "name": "blue",
+      "color": "#118ab2"
+    }
+  ],
+  "duration": {
+    "max": 55,
+    "endOn": "oneTeam",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 520,
+      "x2": 90,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#f8edeb"
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 520,
+      "x2": 990,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#f8edeb"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 520,
+      "x2": 990,
+      "y2": 520,
+      "thickness": 14,
+      "color": "#f8edeb"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1420,
+      "x2": 990,
+      "y2": 1420,
+      "thickness": 14,
+      "color": "#f8edeb"
+    },
+    {
+      "type": "zone",
+      "x": 96,
+      "y": 966,
+      "width": 888,
+      "height": 8,
+      "look": "fill",
+      "color": "#ffffff"
+    },
+    {
+      "type": "ball",
+      "count": 5,
+      "radius": 22,
+      "speed": 360,
+      "team": "red",
+      "x": 540,
+      "y": 1200,
+      "spread": 170,
+      "hp": 4,
+      "weapon": {
+        "kind": "bow",
+        "fireEvery": 2.2,
+        "damage": 1,
+        "color": "#fff1e6",
+        "grow": {
+          "arrows": 0
+        }
+      }
+    },
+    {
+      "type": "ball",
+      "count": 5,
+      "radius": 22,
+      "speed": 360,
+      "team": "blue",
+      "x": 540,
+      "y": 740,
+      "spread": 170,
+      "hp": 4,
+      "weapon": {
+        "kind": "bow",
+        "fireEvery": 2.2,
+        "damage": 1,
+        "color": "#fff1e6",
+        "grow": {
+          "arrows": 0
+        }
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.02,
+      "script": "for (const b of ctx.world.balls()) { if (b.projectile) continue; if (b.team === 'red' && b.y - b.r < 976 && b.vy < 0) { b.y = 976 + b.r; ctx.world.setVelocity(b, b.vx, -b.vy); } if (b.team === 'blue' && b.y + b.r > 964 && b.vy > 0) { b.y = 964 - b.r; ctx.world.setVelocity(b, b.vx, -b.vy); } }"
+    }
+  ],
+  "style": {
+    "background": "#7f4f24",
+    "ringColor": "#f8edeb",
+    "trail": 0.3,
+    "glow": false,
+    "ballStyle": "3d"
+  },
+  "audio": {
+    "melody": "midi:when-the-saints",
+    "instrument": "pop",
+    "volume": 0.55
+  },
+  "overlay": {
+    "title": "Dodgeball",
+    "font": "condensed",
+    "counter": "teams",
+    "timer": false,
+    "captions": [
+      {
+        "on": "eliminate",
+        "text": "{team} loses one. {left} left.",
+        "for": 1.6
+      }
+    ]
+  }
+}

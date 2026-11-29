@@ -19,7 +19,7 @@ Every run is **deterministic**: the same scene and seed always produce exactly t
 
 ## Features
 
-- **126 formats out of the box**, grouped by family in the scene browser. They range from the classics (ring escape, nested rings, multiply, battles, Plinko) to destruction (ring breaker, brick breaker, 45-hit rings), teams (Pong wars territory, rock-paper-scissors, infection, absorb), forces (black holes, vortex drains, portals, orbits) and surreal twists (meowing escapes, gaps that jump, a triangle that becomes a circle, clone trails, merge jars). There are chaos videos too (double pendulums, pendulum waves, butterfly-effect twins, string art) and satisfying ones (picture reveals, rainbow sand, marble races, 100 rings). Then there are the unnerving ones: a ball falling through 1,000 or 2,000 rings with the camera locked on it, and horror formats where something follows the ball in the dark. The newest 57 borrow the vibe of movies, games, music and the internet: a space station spinning out of control under a pipe organ, a boss fight, a buzzer beater, red light green light, a nature documentary, a lo-fi rainy night, a heist, a maze with a minotaur, and a cat's 3 a.m. zoomies. Each one is just a scene file.
+- **165 formats out of the box**, grouped by family in the scene browser. They range from the classics (ring escape, nested rings, multiply, battles, Plinko) to destruction (ring breaker, brick breaker, 45-hit rings), teams (Pong wars territory, rock-paper-scissors, infection, absorb), forces (black holes, vortex drains, portals, orbits) and surreal twists (meowing escapes, gaps that jump, a triangle that becomes a circle, clone trails, merge jars). There are chaos videos too (double pendulums, pendulum waves, butterfly-effect twins, string art) and satisfying ones (picture reveals, rainbow sand, marble races, 100 rings). Then there are the unnerving ones: a ball falling through 1,000 or 2,000 rings with the camera locked on it, and horror formats where something follows the ball in the dark. The newest 57 borrow the vibe of movies, games, music and the internet: a space station spinning out of control under a pipe organ, a boss fight, a buzzer beater, red light green light, a nature documentary, a lo-fi rainy night, a heist, a maze with a minotaur, and a cat's 3 a.m. zoomies. The 39 after them are new games: musical chairs, king of the hill, freeze tag, curling, a pool break, roulette, a lottery draw, Maxwell's demon, a frost fractal, the floor is lava and a checkout line that never moves. Each one is just a scene file.
 - **V2 building blocks:**
   - **Containers:** breakable rings (segments or hit points).
   - **Solids:** numbered bricks, spinning paddles and blades, bumpers, deadly walls.
@@ -39,7 +39,7 @@ Every run is **deterministic**: the same scene and seed always produce exactly t
   - **Event sounds:** breaks, portals, swallows, merges, captures and conversions each have their own.
   - **Climax impact:** a bass drop, cymbal swell or gong.
   - **Pitch modes:** notes can follow ball size, height or speed instead of the melody.
-- **A scene browser.** 126 scenes don't fit a dropdown. The sidebar shows the current scene as a card with ‹ › (or `[` `]`) to flip through the list; `B`, `/` or `⌘K` opens the browser. Type to search titles, hooks, descriptions, tags, songs and modifiers; arrow keys pick and the picked card plays live; `Enter` opens it. Filter by Favorites (★ on any card), Recent, New, a family or a tag, sort by family, newest, A–Z or length, and switch between cards and a compact list. 🎲 opens a random scene from the list.
+- **A scene browser.** 165 scenes don't fit a dropdown. The sidebar shows the current scene as a card with ‹ › (or `[` `]`) to flip through the list; `B`, `/` or `⌘K` opens the browser. Type to search titles, hooks, descriptions, tags, songs and modifiers; arrow keys pick and the picked card plays live; `Enter` opens it. Filter by Favorites (★ on any card), Recent, New, a family or a tag, sort by family, newest, A–Z or length, and switch between cards and a compact list. 🎲 opens a random scene from the list.
 - **Atmosphere and story.** Weather and skylines behind the playfield (`rain`, `snow` or petals, rising `embers`, a striped synthwave `sun`, falling `matrix` code, `bokeh` city lights), drones for a mood (`organ`, `rain`, `wind`, record-crackle `vinyl`), timed `captions` that type themselves out like subtitles or a narrator ("Day 212. I talk to the ball now."), and ten more palettes (matrix, bubblegum, cyberpunk, western, meadow, blood, abyss, autumn, festive, aurora).
 - **Game rules.** The pieces playground games and sports need:
   - **Moving walls and zones:** any wall, peg, brick, spinner, zone or force can `move` along a path (`sine`, `pingpong`, `saw`, `once`, `ease`, or an elevator that `stops` at each floor). Moving walls push the balls they meet, so they make sliding doors, pistons, crushers, a keeper, a rising flood of lava (a moving `kill` zone) or a wandering black hole.
@@ -378,6 +378,72 @@ The [scene-by-scene review](docs/preset-review.md) covers all 50 presets, their 
 | [`defuse`](scenes/defuse.json) | Twenty seconds on the timer and two wires. The ball has to hit the blue one. If it hits the red one first… | `finish` (blue) and `kill` (red) zones + 8 s ticking final stretch |
 | [`siege`](scenes/siege.json) | Twelve survivors behind a wall that takes 520 hits. Twenty zombies outside. The walls won’t hold forever. | zombies outside a ring with 520 `hp` |
 | [`it-hears-you`](scenes/it-hears-you.json) | Something blind waits in the dark. It only moves when it hears a bounce, so every wall the ball touches gives it away. | `stalker` with `listen`: it moves only after a bounce |
+
+**Games, sports and science** (39 more). Mechanically new formats built on moving walls and zones, score, lives and event captions: playground games, sports, board games and the casino, science demos, and everyday life.
+
+*Party and playground*
+
+| Scene | Format | Built from |
+| --- | --- | --- |
+| [`musical-chairs`](scenes/musical-chairs.json) | Seven players, six chairs. When the music stops everyone scrambles for a seat, and whoever is left standing is out. | chair `zone`s (`look: outline`) + a script that seats, eliminates and takes a chair away (`zones()[i].off`) |
+| [`king-of-the-hill`](scenes/king-of-the-hill.json) | Six balls fight over a golden hill in the middle. Every second on top is ten points; the leader at the buzzer wins. | `perSecond` hill zone + `endOn: score` at the buzzer + a weak `attract` |
+| [`freeze-tag`](scenes/freeze-tag.json) | Two taggers freeze every runner they touch, and runners thaw their frozen friends with a bump. Can the runners hold out for 30 seconds? | `world.freeze()` on a tag, a `wake` rule that only thaws for teammates |
+| [`dodgeball`](scenes/dodgeball.json) | Red and blue each stay on their half of the gym and throw at the other side. Four hits and you sit down; last team with a player wins. | two `bow` teams kept on their own half by a script |
+| [`capture-the-flag`](scenes/capture-the-flag.json) | Grab the other team’s flag and carry it home. Get tagged on the wrong side of the field and you drop it and go back to base. | flag zones (`zone` rule), carry it home, a tag `respawn`s you |
+| [`floor-is-lava`](scenes/floor-is-lava.json) | Eight kids, three lives each, hop from couch to table to bookshelf while the lava keeps rising. Last one off the floor wins. | rising `kill` zone (`look: liquid`, `move: once`) + `lives: 3` |
+| [`limbo`](scenes/limbo.json) | The bar comes down a little every second. Bounce under it or you are out. How low can they go? | a `deadly` bar with `move: once` coming down |
+| [`push-war`](scenes/push-war.json) | Six red and six blue shove one giant boulder toward the other goal. Every goal resets it; most goals at the buzzer wins. | two teams steered by script around a giant boulder, goals `respawn` it |
+
+*Sports*
+
+| Scene | Format | Built from |
+| --- | --- | --- |
+| [`curling`](scenes/curling.json) | Eight stones slide up the ice one at a time, knocking each other around the house. Closest to the button scores. | thrown one by one by a timeline script, `damping`, a `target` house, curling scoring |
+| [`bowling-120`](scenes/bowling-120.json) | A triangle of 120 pins and three rolls in fifteen seconds. Every pin it wakes knocks into the next. Can it clear them all? | 120 `frozen` pins, `wake` flips their team, three rolls (`respawn`) |
+| [`pool-break`](scenes/pool-break.json) | Fifteen balls racked on green felt and a cue that never misses a shot it likes. Pot all of them before the clock runs out. | a racked `frozen` triangle, six pocket `kill` zones, a cue script that aims along the ghost-ball line |
+| [`mini-golf`](scenes/mini-golf.json) | One ball, a windmill, a sliding gate and a cup. It takes as many strokes as it needs, but the course closes in 30 seconds. | strokes aimed at the cup (`finish`), a windmill `spinner`, sliding walls |
+| [`hockey-shootout`](scenes/hockey-shootout.json) | Red and blue take turns shooting at a goalie who never stops sliding. Five shots each; most goals at the buzzer wins. | a goalie peg with `move: pingpong`, alternating shots, team `score` |
+| [`darts`](scenes/darts.json) | Two players, five darts each, thrown in turns at a board. Bullseye is fifty; the higher total at the buzzer wins. | darts that stick (`anchored`) and score by distance, `look: target` board |
+
+*Board games and the casino*
+
+| Scene | Format | Built from |
+| --- | --- | --- |
+| [`snakes-and-ladders`](scenes/snakes-and-ladders.json) | Eight marbles race down the ramps, but the board has snakes and ladders. Every ladder up is also a snake down. | the `course` prefab + `portal` pairs |
+| [`roulette`](scenes/roulette.json) | Six balls race around the rim of a turning wheel, slow down and drop into numbered pockets. Highest number wins. Place your bets. | a track ring, inward `radial` pull, 18 `spinner` spokes as pockets, a hub ring |
+| [`pachinko-jackpot`](scenes/pachinko-jackpot.json) | Silver balls rain through the pins into scoring pockets, with a gate sliding over the 200-point jackpot. Three thousand points in 27 seconds? | `pegboard` + scoring `kill` bins (`points`) + a sliding gate + `endOn: score` |
+| [`lottery-drum`](scenes/lottery-drum.json) | Forty numbered balls tumble in a spinning drum. One by one they drop out of the slot until six numbers are drawn. | a spinning octagon with a slot; drawn balls line up (`anchored`); event captions |
+| [`coin-pusher`](scenes/coin-pusher.json) | Gold coins rain onto a ledge where a pusher shoves the pile toward the edge. The trophy is right on the brink. | a `move: sine` pusher, a coin `emitter`, a scoring drop zone |
+
+*Science demos*
+
+| Scene | Format | Built from |
+| --- | --- | --- |
+| [`maxwells-demon`](scenes/maxwells-demon.json) | A little demon minds the door between two rooms: fast balls may only go right, slow ones only left. Watch the heat sort itself. | a gate script that only lets fast balls right and slow ones left |
+| [`brownian-motion`](scenes/brownian-motion.json) | One golden grain of pollen, kicked around by three hundred invisible molecules. Can a random walk find the one way out? | one heavy grain among a looping `emitter` of 300 molecules |
+| [`crystal-growth`](scenes/crystal-growth.json) | Drifting specks stick to a single seed of ice wherever they touch it. A frost fractal branches out toward the edge. | walkers that freeze where they touch the cluster (diffusion-limited aggregation) |
+| [`predator-prey`](scenes/predator-prey.json) | Rabbits breed off the walls, foxes eat rabbits and starve without them. Boom, bust, boom: who goes extinct first? | `convert` with a `chance`, breeding on `bounce`, starving foxes |
+| [`osmosis`](scenes/osmosis.json) | A wall of pegs with gaps only the small ones fit through. The little red ones spread out evenly; the big blue ones never can. | a wall of pegs with gaps only the small balls fit |
+| [`newtons-cradle`](scenes/newtons-cradle.json) | Five steel balls in a row and one striker, with no strings. Click, clack, click… for a while. Then a hair of error takes over. | six touching balls, `restitution: 1`, a striker a hair off line |
+| [`half-life`](scenes/half-life.json) | Two hundred and fifty-six atoms, and every 3.5 seconds half of them decay. Each one has the same odds. Which one is last? | 256 balls, each with a 50% chance to decay every 3.5 s |
+| [`sort-yourselves`](scenes/sort-yourselves.json) | Seventy-two balls in four colors, each one pulled toward its own corner. A traffic jam in the middle, then order. | a per-team pull toward each corner, a stirring `spinner` |
+
+*Myth, story and everyday life*
+
+| Scene | Format | Built from |
+| --- | --- | --- |
+| [`trojan-horse`](scenes/trojan-horse.json) | A wooden horse sits inside the walls. The city celebrates around it, until it cracks open and the soldiers pour out. | a breakable `polygon` (`hp`) full of one team, inside a ring of the other |
+| [`noahs-ark`](scenes/noahs-ark.json) | Twelve pairs of animals have thirty seconds to find the ark before the water reaches them. How many get aboard? | an ark zone that boards animals, a rising flood, upward gravity |
+| [`rush-hour`](scenes/rush-hour.json) | Two streams of cars meet at a crossroads with traffic lights that swing open and shut. Every touch is a crash. | two `emitter` streams, traffic lights on `move: stops`, a crash is `damage` |
+| [`checkout`](scenes/checkout.json) | Three checkout lines and you picked the middle one. Every till opens at its own pace. Should you have switched? | three lanes of piled balls, tills (`solids()`) that open on their own rhythm |
+| [`rent-is-due`](scenes/rent-is-due.json) | One ball, three coins that keep jumping around the room and $1,200 to find before the first of the month. | coin zones that jump away when collected, `endOn: score` with a `target` |
+| [`group-project`](scenes/group-project.json) | Five names on the project. One ball does all the work while four sleep in the corner. Due in thirty seconds. | `brickwall` + one worker ball, four `frozen` sleepers who wake at the end |
+| [`snooze`](scenes/snooze.json) | The alarm opens the door for a second and a half every nine minutes. The sleepy ball keeps missing it. | a gap that opens for 1.5 s every 9 s (`shrinkGap` on the `timeline`) |
+| [`last-slice`](scenes/last-slice.json) | Six hungry friends, one last slice under a spinning cover with a single opening. Whoever gets in first eats. | a race to a `finish` zone under a spinning cover with one opening |
+| [`whack-a-mole`](scenes/whack-a-mole.json) | Moles pop up from nine holes and four hammers bounce around the board. Twenty whacks before the bell? | moles that pop in and out (script), hammers score with `ctx` bounce rules |
+| [`high-score`](scenes/high-score.json) | One pinball, three lives and every bumper worth points. Play until the last ball drains. | the `multiball` table with `lives: 3` and bumpers worth points (`ctx.solid`) |
+| [`sliding-doors`](scenes/sliding-doors.json) | Eight marbles drop through seven floors, each with one trapdoor that slides open on its own rhythm. Timing is everything. | seven sloped floors, each with a trapdoor on `move: stops` |
+| [`paddle-duel`](scenes/paddle-duel.json) | Two computer paddles that are almost good enough. The ball speeds up with every return. First to five. | two script-driven paddles (`mvy`), goal zones, first to 5 |
 
 ## The Director
 

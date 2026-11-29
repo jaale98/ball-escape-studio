@@ -1,0 +1,68 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Fast goalie",
+      "emoji": "🥅",
+      "kind": "twist",
+      "note": "The goalie slides much faster.",
+      "seed": 347,
+      "patch": {
+        "overlay": {
+          "title": "The goalie is awake"
+        }
+      },
+      "set": {
+        "entities.7.move.period": 1.1
+      }
+    },
+    {
+      "name": "Big goalie",
+      "emoji": "🧤",
+      "kind": "twist",
+      "note": "A much bigger goalie.",
+      "seed": 559,
+      "patch": {
+        "overlay": {
+          "title": "Good luck getting past him"
+        }
+      },
+      "set": {
+        "entities.7.radius": 54
+      }
+    },
+    {
+      "name": "Ice",
+      "emoji": "🧊",
+      "kind": "look",
+      "note": "Frosted blues.",
+      "seed": 445,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "ice"
+        }
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🔥",
+      "kind": "vibe",
+      "note": "A 3-2-1, slow motion at the climax, a bass drop and confetti.",
+      "seed": 510,
+      "modifiers": [
+        "hype"
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 398,
+      "modifiers": [
+        "arcade"
+      ]
+    }
+  ]
+}

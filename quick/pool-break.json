@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 114,
+      "story": "last-second",
+      "target": 39.75
+    },
+    {
+      "name": "Slick felt",
+      "emoji": "🎱",
+      "kind": "twist",
+      "note": "Less drag: balls roll further and rebound more.",
+      "seed": 41,
+      "patch": {
+        "overlay": {
+          "title": "Slick felt"
+        },
+        "world": {
+          "damping": 1.1
+        }
+      }
+    },
+    {
+      "name": "Midnight",
+      "emoji": "🌙",
+      "kind": "look",
+      "note": "Deep midnight blues.",
+      "seed": 38,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "midnight"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 178,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 185,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

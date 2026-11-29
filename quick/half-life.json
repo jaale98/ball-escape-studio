@@ -1,0 +1,85 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Faster decay",
+      "emoji": "☢️",
+      "kind": "pace",
+      "note": "A half-life of 2.5 seconds.",
+      "seed": 72,
+      "set": {
+        "timeline.0.script": "const p = 1 - Math.pow(2, -0.1 / 2.5); for (const b of ctx.world.balls()) if (ctx.rng.next() < p) ctx.world.kill(b);"
+      },
+      "patch": {
+        "overlay": {
+          "title": "Half-life: 2.5 seconds",
+          "captions": [
+            {
+              "at": 0.3,
+              "text": "Every atom has a 50% chance to decay in 2.5 s.",
+              "for": 3
+            },
+            {
+              "at": 18,
+              "text": "So which one is last?",
+              "for": 4
+            }
+          ]
+        }
+      },
+      "target": 20
+    },
+    {
+      "name": "512 atoms",
+      "emoji": "⚛️",
+      "kind": "twist",
+      "note": "Twice as many atoms, so it takes one more half-life.",
+      "seed": 2,
+      "patch": {
+        "overlay": {
+          "title": "512 atoms"
+        },
+        "world": {
+          "maxBalls": 600
+        }
+      },
+      "set": {
+        "entities.1.count": 512,
+        "entities.1.radius": 8
+      }
+    },
+    {
+      "name": "Toxic",
+      "emoji": "☣️",
+      "kind": "look",
+      "note": "Radioactive greens.",
+      "seed": 11,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "toxic"
+        }
+      ]
+    },
+    {
+      "name": "Glitch",
+      "emoji": "📺",
+      "kind": "vibe",
+      "note": "The frame tears into color-split slices on every big moment.",
+      "seed": 47,
+      "modifiers": [
+        "glitch"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 116,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

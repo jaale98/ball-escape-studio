@@ -1,0 +1,87 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Frost",
+  "category": "satisfying",
+  "description": "Drifting specks stick to a single seed of ice wherever they touch it. A frost fractal branches out toward the edge.",
+  "tags": [
+    "science",
+    "fractal",
+    "winter",
+    "satisfying"
+  ],
+  "seed": 2,
+  "clock": {
+    "seconds": 26,
+    "final": 6
+  },
+  "duration": {
+    "endOn": "never",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0,
+    "maxBalls": 1500
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 440,
+      "spin": 0,
+      "gaps": [],
+      "color": "#9ad1ff",
+      "thickness": 10
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 9,
+      "speed": 0,
+      "x": 540,
+      "y": 960,
+      "color": "#ffffff"
+    }
+  ],
+  "rules": [
+    {
+      "on": "bounce",
+      "script": "const b = ctx.ball; if (ctx.container || ctx.solid >= 0 || b.anchored) return; for (const o of ctx.world.balls()) { if (!o.anchored || Math.hypot(o.x - b.x, o.y - b.y) > o.r + b.r + 3) continue; b.anchored = true; b.frozen = true; b.locked = true; ctx.world.setVelocity(b, 0, 0); const n = ctx.state.n = (ctx.state.n || 0) + 1; b.color = `hsl(${190 + (n * 0.25) % 80}, 90%, ${85 - Math.min(35, n * 0.05)}%)`; if (Math.hypot(b.x - 540, b.y - 960) > 385) ctx.world.end(); break; }"
+    }
+  ],
+  "timeline": [
+    {
+      "at": 0,
+      "script": "const s = ctx.world.balls()[0]; s.anchored = true; s.frozen = true; s.locked = true;"
+    },
+    {
+      "every": 0.03,
+      "script": "const W = ctx.world; let walkers = 0; for (const b of W.balls()) if (!b.anchored) walkers++; if (walkers >= 85) return; const a = ctx.rng.range(0, 6.2832), d = ctx.rng.range(-1.2, 1.2); W.spawn({ x: 540 + Math.cos(a) * 410, y: 960 + Math.sin(a) * 410, speed: 520, direction: (a + Math.PI + d) * 180 / Math.PI, radius: 7, color: '#3a6ea5' });"
+    }
+  ],
+  "style": {
+    "background": "#05101f",
+    "ringColor": "#9ad1ff",
+    "trail": 0.4,
+    "glow": true,
+    "backdrop": "snow",
+    "backdropColor": "#cfe8ff"
+  },
+  "audio": {
+    "instrument": "glass",
+    "volume": 0.35,
+    "bounceSpacing": 0.08,
+    "drone": "wind",
+    "droneVolume": 0.35
+  },
+  "overlay": {
+    "title": "Frost",
+    "font": "serif",
+    "counter": "none",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "Touch the ice, become the ice.",
+        "for": 3
+      }
+    ]
+  }
+}

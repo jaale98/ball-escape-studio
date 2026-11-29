@@ -1,0 +1,64 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Photo finish",
+      "emoji": "📸",
+      "kind": "pace",
+      "note": "Two of them reach the slice almost together.",
+      "seed": 520,
+      "story": "photo-finish",
+      "target": 20
+    },
+    {
+      "name": "Faster plate",
+      "emoji": "🌀",
+      "kind": "twist",
+      "note": "The cover spins twice as fast.",
+      "seed": 167,
+      "patch": {
+        "overlay": {
+          "title": "The plate is spinning"
+        }
+      },
+      "set": {
+        "entities.4.spin": 2.8
+      }
+    },
+    {
+      "name": "Candy",
+      "emoji": "🍬",
+      "kind": "look",
+      "note": "Candy colors.",
+      "seed": 475,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "candy"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 577,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Can-can",
+      "emoji": "🎵",
+      "kind": "sound",
+      "note": "Bounces play Can-can.",
+      "seed": 223,
+      "patch": {
+        "audio": {
+          "melody": "midi:can-can"
+        }
+      }
+    }
+  ]
+}

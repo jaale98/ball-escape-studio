@@ -1,0 +1,65 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 9,
+      "story": "last-second",
+      "target": 25.75
+    },
+    {
+      "name": "Blizzard",
+      "emoji": "🌨️",
+      "kind": "twist",
+      "note": "Everything drifts faster, so the frost grows in half the time.",
+      "seed": 1,
+      "patch": {
+        "overlay": {
+          "title": "Blizzard"
+        },
+        "world": {
+          "speedScale": 1.7
+        },
+        "clock": {
+          "seconds": 18
+        }
+      }
+    },
+    {
+      "name": "Aurora",
+      "emoji": "🌌",
+      "kind": "look",
+      "note": "Northern-lights greens and violets.",
+      "seed": 5,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "aurora"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 8,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 14,
+      "modifiers": [
+        "dreamcore"
+      ]
+    }
+  ]
+}

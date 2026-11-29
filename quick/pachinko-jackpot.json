@@ -1,0 +1,63 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 94,
+      "story": "last-second",
+      "target": 26.75
+    },
+    {
+      "name": "Fever mode",
+      "emoji": "🎰",
+      "kind": "twist",
+      "note": "Half as many balls again, and a higher score to beat.",
+      "seed": 28,
+      "patch": {
+        "overlay": {
+          "title": "4,500 points. 27 seconds."
+        }
+      },
+      "set": {
+        "entities.23.rate": 9,
+        "duration.target": 4500
+      }
+    },
+    {
+      "name": "Vaporwave",
+      "emoji": "🌴",
+      "kind": "look",
+      "note": "Pink and cyan, retro grid.",
+      "seed": 5,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "vaporwave"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 8,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🔥",
+      "kind": "vibe",
+      "note": "A 3-2-1, slow motion at the climax, a bass drop and confetti.",
+      "seed": 11,
+      "modifiers": [
+        "hype"
+      ]
+    }
+  ]
+}

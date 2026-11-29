@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 105,
+      "story": "last-second",
+      "target": 14.75
+    },
+    {
+      "name": "Heavy ball",
+      "emoji": "🎳",
+      "kind": "twist",
+      "note": "A bigger, heavier ball.",
+      "seed": 33,
+      "patch": {
+        "overlay": {
+          "title": "A heavier ball"
+        }
+      },
+      "set": {
+        "entities.4.radius": 46
+      }
+    },
+    {
+      "name": "Neon",
+      "emoji": "🌃",
+      "kind": "look",
+      "note": "Neon colors on black.",
+      "seed": 34,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "neon"
+        }
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🔥",
+      "kind": "vibe",
+      "note": "A 3-2-1, slow motion at the climax, a bass drop and confetti.",
+      "seed": 130,
+      "modifiers": [
+        "hype"
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 64,
+      "modifiers": [
+        "arcade"
+      ]
+    }
+  ]
+}

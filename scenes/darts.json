@@ -1,0 +1,188 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Darts",
+  "category": "teams",
+  "description": "Two players, five darts each, thrown in turns at a board. Bullseye is fifty; the higher total at the buzzer wins.",
+  "tags": [
+    "pub",
+    "score",
+    "precision",
+    "teams"
+  ],
+  "seed": 80,
+  "teams": [
+    {
+      "name": "red",
+      "color": "#e63946",
+      "emoji": "🎯"
+    },
+    {
+      "name": "blue",
+      "color": "#00b4d8",
+      "emoji": "🎯"
+    }
+  ],
+  "clock": {
+    "seconds": 27,
+    "final": 5
+  },
+  "duration": {
+    "endOn": "score",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0,
+    "keepEnergy": false,
+    "restitution": 0.4,
+    "damping": 2.6
+  },
+  "entities": [
+    {
+      "type": "zone",
+      "x": 240,
+      "y": 560,
+      "width": 600,
+      "height": 600,
+      "shape": "circle",
+      "look": "target",
+      "color": "#1b4332"
+    },
+    {
+      "type": "zone",
+      "x": 500,
+      "y": 820,
+      "width": 80,
+      "height": 80,
+      "shape": "circle",
+      "look": "fill",
+      "color": "#e63946",
+      "label": "50"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 11,
+      "speed": 0,
+      "frozen": true,
+      "team": "red",
+      "x": 150,
+      "y": 1400
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 11,
+      "speed": 0,
+      "frozen": true,
+      "team": "blue",
+      "x": 930,
+      "y": 1400
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 11,
+      "speed": 0,
+      "frozen": true,
+      "team": "red",
+      "x": 190,
+      "y": 1400
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 11,
+      "speed": 0,
+      "frozen": true,
+      "team": "blue",
+      "x": 890,
+      "y": 1400
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 11,
+      "speed": 0,
+      "frozen": true,
+      "team": "red",
+      "x": 230,
+      "y": 1400
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 11,
+      "speed": 0,
+      "frozen": true,
+      "team": "blue",
+      "x": 850,
+      "y": 1400
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 11,
+      "speed": 0,
+      "frozen": true,
+      "team": "red",
+      "x": 270,
+      "y": 1400
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 11,
+      "speed": 0,
+      "frozen": true,
+      "team": "blue",
+      "x": 810,
+      "y": 1400
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 11,
+      "speed": 0,
+      "frozen": true,
+      "team": "red",
+      "x": 310,
+      "y": 1400
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 11,
+      "speed": 0,
+      "frozen": true,
+      "team": "blue",
+      "x": 770,
+      "y": 1400
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.05,
+      "script": "const S = ctx.state; const W = ctx.world; const t = ctx.time; if (S.k === undefined) { S.k = 0; S.next = 0.6; S.cur = -1; } const darts = W.balls(); const cur = darts.find(b => b.id === S.cur); if (cur && !cur.anchored && t > S.thrown + 0.25 && Math.hypot(cur.vx, cur.vy) < 45) { const d = Math.hypot(cur.x - 540, cur.y - 860); const pts = d < 40 ? 50 : d < 110 ? 25 : d < 185 ? 15 : d < 250 ? 10 : d < 300 ? 5 : 0; W.setVelocity(cur, 0, 0); cur.anchored = true; cur.frozen = true; cur.label = pts ? String(pts) : 'miss'; if (pts) W.score(cur, pts); } if (S.k < 10 && t >= S.next) { const team = S.k % 2 ? 'blue' : 'red'; const p = darts.find(b => b.team === team && b.y > 1300); p.frozen = false; p.x = 540 + ctx.rng.range(-300, 300); p.y = 1380; const tx = 540 + ctx.rng.range(-170, 170), ty = 860 + ctx.rng.range(-170, 170); const d = Math.hypot(tx - p.x, ty - p.y); const a = Math.atan2(ty - p.y, tx - p.x); const v = d * 2.6 * ctx.rng.range(0.92, 1.08); W.setVelocity(p, Math.cos(a) * v, Math.sin(a) * v); S.cur = p.id; S.thrown = t; S.k++; S.next = t + 2.5; }"
+    }
+  ],
+  "style": {
+    "background": "#2b2d42",
+    "ringColor": "#edf2f4",
+    "trail": 0.55,
+    "trailStyle": "comet",
+    "glow": false,
+    "ballStyle": "glossy"
+  },
+  "audio": {
+    "instrument": "pop",
+    "volume": 0.5,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "Darts",
+    "font": "condensed",
+    "counter": "score",
+    "labelSize": 22,
+    "timer": false
+  }
+}

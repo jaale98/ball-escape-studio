@@ -1,0 +1,67 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Fast forward",
+      "emoji": "⏩",
+      "kind": "pace",
+      "note": "Everything moves a third faster.",
+      "seed": 44,
+      "patch": {
+        "world": {
+          "speedScale": 1.3
+        }
+      },
+      "target": 22
+    },
+    {
+      "name": "One life",
+      "emoji": "💀",
+      "kind": "twist",
+      "note": "No hearts: touch the lava once and you are out.",
+      "seed": 458,
+      "patch": {
+        "overlay": {
+          "title": "No second chances"
+        }
+      },
+      "set": {
+        "entities.12.lives": 1
+      }
+    },
+    {
+      "name": "Lava",
+      "emoji": "🌋",
+      "kind": "look",
+      "note": "Molten reds and oranges.",
+      "seed": 11,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "lava"
+        }
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🔥",
+      "kind": "vibe",
+      "note": "A 3-2-1, slow motion at the climax, a bass drop and confetti.",
+      "seed": 14,
+      "modifiers": [
+        "hype"
+      ]
+    },
+    {
+      "name": "Lights out",
+      "emoji": "🔦",
+      "kind": "vibe",
+      "note": "The room goes dark except a pool of light around each ball, over a heartbeat.",
+      "seed": 24,
+      "modifiers": [
+        "lights-out",
+        "heartbeat"
+      ]
+    }
+  ]
+}

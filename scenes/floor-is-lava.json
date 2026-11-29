@@ -1,0 +1,202 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "The floor is lava",
+  "category": "battle",
+  "description": "Eight kids, three lives each, hop from couch to table to bookshelf while the lava keeps rising. Last one off the floor wins.",
+  "tags": [
+    "playground",
+    "elimination",
+    "lava",
+    "rising"
+  ],
+  "seed": 7,
+  "duration": {
+    "max": 45,
+    "endOn": "lastStanding",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 1000
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 80,
+      "y2": 1460,
+      "thickness": 14,
+      "color": "#ffe8d6"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 1460,
+      "thickness": 14,
+      "color": "#ffe8d6"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 470,
+      "thickness": 14,
+      "color": "#ffe8d6"
+    },
+    {
+      "type": "wall",
+      "x1": 130,
+      "y1": 1210,
+      "x2": 330,
+      "y2": 1210,
+      "thickness": 16,
+      "color": "#ddbea9"
+    },
+    {
+      "type": "wall",
+      "x1": 420,
+      "y1": 1120,
+      "x2": 640,
+      "y2": 1120,
+      "thickness": 16,
+      "color": "#ddbea9"
+    },
+    {
+      "type": "wall",
+      "x1": 730,
+      "y1": 1230,
+      "x2": 950,
+      "y2": 1230,
+      "thickness": 16,
+      "color": "#ddbea9"
+    },
+    {
+      "type": "wall",
+      "x1": 220,
+      "y1": 960,
+      "x2": 430,
+      "y2": 960,
+      "thickness": 16,
+      "color": "#ddbea9"
+    },
+    {
+      "type": "wall",
+      "x1": 640,
+      "y1": 930,
+      "x2": 860,
+      "y2": 930,
+      "thickness": 16,
+      "color": "#ddbea9"
+    },
+    {
+      "type": "wall",
+      "x1": 420,
+      "y1": 760,
+      "x2": 660,
+      "y2": 760,
+      "thickness": 16,
+      "color": "#ddbea9"
+    },
+    {
+      "type": "wall",
+      "x1": 120,
+      "y1": 700,
+      "x2": 280,
+      "y2": 700,
+      "thickness": 16,
+      "color": "#ddbea9"
+    },
+    {
+      "type": "wall",
+      "x1": 820,
+      "y1": 690,
+      "x2": 980,
+      "y2": 690,
+      "thickness": 16,
+      "color": "#ddbea9"
+    },
+    {
+      "type": "zone",
+      "x": 86,
+      "y": 1330,
+      "width": 908,
+      "height": 400,
+      "kill": true,
+      "look": "liquid",
+      "color": "#ff5a1f",
+      "move": {
+        "dy": -600,
+        "period": 36,
+        "shape": "once",
+        "start": 1
+      }
+    },
+    {
+      "type": "ball",
+      "count": 8,
+      "radius": 18,
+      "speed": 420,
+      "x": 540,
+      "y": 620,
+      "spread": 100,
+      "lives": 3,
+      "labels": [
+        "Ada",
+        "Bo",
+        "Cy",
+        "Di",
+        "Ez",
+        "Flo",
+        "Gus",
+        "Hux"
+      ],
+      "colors": [
+        "#ffd23f",
+        "#4dd4ff",
+        "#7cff6b",
+        "#c77dff",
+        "#ff9f1c",
+        "#f15bb5",
+        "#ffffff",
+        "#00f5d4"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#3d2c2e",
+    "ringColor": "#ffe8d6",
+    "trail": 0.5,
+    "ballStyle": "glossy",
+    "backdrop": "embers"
+  },
+  "audio": {
+    "melody": "midi:hall-of-the-mountain-king",
+    "instrument": "marimba",
+    "volume": 0.5,
+    "drone": "heartbeat",
+    "droneVolume": 0.3
+  },
+  "camera": {
+    "slowmo": 1.2
+  },
+  "overlay": {
+    "title": "The floor is lava",
+    "font": "rounded",
+    "counter": "balls",
+    "captions": [
+      {
+        "on": "respawn",
+        "text": "{label} touched the lava!",
+        "for": 1.4
+      },
+      {
+        "on": "swallow",
+        "text": "{label} is out. {left} left.",
+        "for": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Snooze",
+  "category": "escape",
+  "description": "The alarm opens the door for a second and a half every nine minutes. The sleepy ball keeps missing it.",
+  "tags": [
+    "everyday",
+    "relatable",
+    "morning",
+    "escape"
+  ],
+  "seed": 98,
+  "duration": {
+    "max": 50,
+    "endOn": "firstEscape",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 700
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 380,
+      "spin": 0.6,
+      "gaps": [
+        {
+          "at": 90,
+          "width": 1
+        }
+      ],
+      "color": "#ffb4a2",
+      "thickness": 16
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 26,
+      "speed": 640,
+      "color": "#ffd6a5",
+      "emoji": "😴"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 9,
+      "start": 5,
+      "do": [
+        {
+          "do": "shrinkGap",
+          "amount": -35
+        }
+      ]
+    },
+    {
+      "every": 9,
+      "start": 6.5,
+      "do": [
+        {
+          "do": "shrinkGap",
+          "amount": 35,
+          "min": 1
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background": "#22223b",
+    "ringColor": "#ffb4a2",
+    "trail": 0.55,
+    "ballStyle": "glossy",
+    "backdrop": "stars"
+  },
+  "audio": {
+    "instrument": "kalimba",
+    "volume": 0.5,
+    "melody": "midi:morning-mood",
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "5 more minutes",
+    "font": "rounded",
+    "counter": "none",
+    "timer": false,
+    "endCard": "Late again.",
+    "captions": [
+      {
+        "at": 4.9,
+        "text": "⏰ 6:00",
+        "for": 1.6
+      },
+      {
+        "at": 13.9,
+        "text": "⏰ 6:09 (snooze)",
+        "for": 1.6
+      },
+      {
+        "at": 22.9,
+        "text": "⏰ 6:18 (snooze)",
+        "for": 1.6
+      },
+      {
+        "at": 31.9,
+        "text": "⏰ 6:27 — you’re late",
+        "for": 1.6
+      },
+      {
+        "at": 40.9,
+        "text": "⏰ 6:36 — very late",
+        "for": 1.6
+      }
+    ]
+  }
+}

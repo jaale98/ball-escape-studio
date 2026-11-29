@@ -1,0 +1,66 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Drops in fast",
+      "emoji": "🎯",
+      "kind": "twist",
+      "note": "A steeper bowl: the balls fall into the pockets sooner.",
+      "seed": 514,
+      "patch": {
+        "overlay": {
+          "title": "Fast wheel"
+        }
+      },
+      "set": {
+        "entities.2.strength": -800
+      },
+      "target": 13
+    },
+    {
+      "name": "Bells",
+      "emoji": "🔔",
+      "kind": "sound",
+      "note": "Every click rings like a bell.",
+      "seed": 544,
+      "patch": {
+        "audio": {
+          "instrument": "bell"
+        }
+      }
+    },
+    {
+      "name": "Gold",
+      "emoji": "🥇",
+      "kind": "look",
+      "note": "Gold on black.",
+      "seed": 118,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "gold"
+        }
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 216,
+      "modifiers": [
+        "lofi"
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 190,
+      "modifiers": [
+        "vhs"
+      ]
+    }
+  ]
+}

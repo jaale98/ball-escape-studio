@@ -1,0 +1,63 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 18,
+      "story": "last-second",
+      "target": 44.75
+    },
+    {
+      "name": "Lazy demon",
+      "emoji": "🥱",
+      "kind": "twist",
+      "note": "The door is twice as wide.",
+      "seed": 2,
+      "patch": {
+        "overlay": {
+          "title": "The demon gets lazy"
+        }
+      },
+      "set": {
+        "entities.4.y2": 790,
+        "entities.5.y1": 1130
+      }
+    },
+    {
+      "name": "Midnight",
+      "emoji": "🌙",
+      "kind": "look",
+      "note": "Deep midnight blues.",
+      "seed": 101,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "midnight"
+        }
+      ]
+    },
+    {
+      "name": "Dreamcore",
+      "emoji": "☁️",
+      "kind": "vibe",
+      "note": "Slowed down, washed in reverb and pastel haze.",
+      "seed": 120,
+      "modifiers": [
+        "dreamcore"
+      ]
+    },
+    {
+      "name": "Glitch",
+      "emoji": "📺",
+      "kind": "vibe",
+      "note": "The frame tears into color-split slices on every big moment.",
+      "seed": 40,
+      "modifiers": [
+        "glitch"
+      ]
+    }
+  ]
+}

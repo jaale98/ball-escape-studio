@@ -1,0 +1,62 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Slow day",
+      "emoji": "🐌",
+      "kind": "pace",
+      "note": "Tuned so you get out right near the end.",
+      "seed": 337,
+      "story": "last-second",
+      "target": 24
+    },
+    {
+      "name": "Self-checkout",
+      "emoji": "🤖",
+      "kind": "twist",
+      "note": "Every till opens faster, except yours.",
+      "seed": 12,
+      "patch": {
+        "overlay": {
+          "title": "Unexpected item in bagging area"
+        }
+      },
+      "set": {
+        "timeline.0.script": "const S = ctx.state; const W = ctx.world; const t = ctx.time; const gates = W.solids().slice(6, 9); if (!S.next) S.next = [0.8 + ctx.rng.range(0, 1.5), 0.8 + ctx.rng.range(0, 1.5), 0.8 + ctx.rng.range(0, 1.5)]; S.shut = S.shut || [0, 0, 0]; for (let k = 0; k < 3; k++) { const g = gates[k]; if (!g.alive && t >= S.shut[k]) g.alive = true; if (g.alive && t >= S.next[k]) { g.alive = false; S.shut[k] = t + 0.32; S.next[k] = t + (k === 1 ? ctx.rng.range(1.6, 5.2) : ctx.rng.range(0.6, 1.8)); } }"
+      }
+    },
+    {
+      "name": "Retro",
+      "emoji": "📺",
+      "kind": "look",
+      "note": "Faded retro colors.",
+      "seed": 1,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "retro"
+        }
+      ]
+    },
+    {
+      "name": "Found footage",
+      "emoji": "📼",
+      "kind": "vibe",
+      "note": "A 3 a.m. camcorder tape: scanlines, hum and a PLAY stamp.",
+      "seed": 4,
+      "modifiers": [
+        "vhs"
+      ]
+    },
+    {
+      "name": "Lo-fi",
+      "emoji": "🎧",
+      "kind": "vibe",
+      "note": "Soft piano, dusk colors, grain and record crackle.",
+      "seed": 5,
+      "modifiers": [
+        "lofi"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Limbo",
+  "category": "battle",
+  "description": "The bar comes down a little every second. Bounce under it or you are out. How low can they go?",
+  "tags": [
+    "party game",
+    "elimination",
+    "moving wall",
+    "tense"
+  ],
+  "seed": 49,
+  "duration": {
+    "max": 45,
+    "endOn": "lastStanding",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 1100
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 480,
+      "x2": 80,
+      "y2": 1440,
+      "thickness": 14,
+      "color": "#ffd6a5"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 480,
+      "x2": 1000,
+      "y2": 1440,
+      "thickness": 14,
+      "color": "#ffd6a5"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 480,
+      "x2": 1000,
+      "y2": 480,
+      "thickness": 14,
+      "color": "#ffd6a5"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 1440,
+      "x2": 1000,
+      "y2": 1440,
+      "thickness": 14,
+      "color": "#ffd6a5"
+    },
+    {
+      "type": "wall",
+      "x1": 96,
+      "y1": 560,
+      "x2": 984,
+      "y2": 560,
+      "thickness": 14,
+      "deadly": true,
+      "move": {
+        "dy": 770,
+        "period": 32,
+        "shape": "once",
+        "start": 1
+      }
+    },
+    {
+      "type": "ball",
+      "count": 8,
+      "radius": 17,
+      "speed": 520,
+      "x": 540,
+      "y": 1160,
+      "spread": 150,
+      "labels": [
+        "Lou",
+        "Mo",
+        "Ned",
+        "Oz",
+        "Pia",
+        "Quin",
+        "Rae",
+        "Sol"
+      ],
+      "colors": [
+        "#ffadad",
+        "#ffd6a5",
+        "#fdffb6",
+        "#caffbf",
+        "#9bf6ff",
+        "#a0c4ff",
+        "#bdb2ff",
+        "#ffc6ff"
+      ]
+    }
+  ],
+  "style": {
+    "background": "#1b263b",
+    "ringColor": "#ffd6a5",
+    "trail": 0.45,
+    "ballStyle": "glossy",
+    "backdrop": "sun"
+  },
+  "audio": {
+    "melody": "midi:habanera",
+    "instrument": "marimba",
+    "volume": 0.55
+  },
+  "camera": {
+    "slowmo": 1.2
+  },
+  "overlay": {
+    "title": "How low can you go?",
+    "font": "rounded",
+    "counter": "balls",
+    "captions": [
+      {
+        "on": "eliminate",
+        "text": "Too tall, {label}. {left} left.",
+        "for": 1.8
+      }
+    ]
+  }
+}

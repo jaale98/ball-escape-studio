@@ -1,0 +1,398 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Checkout",
+  "category": "surreal",
+  "description": "Three checkout lines and you picked the middle one. Every till opens at its own pace. Should you have switched?",
+  "tags": [
+    "everyday",
+    "relatable",
+    "queue",
+    "script"
+  ],
+  "seed": 9,
+  "duration": {
+    "max": 45,
+    "endOn": "never",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 1100,
+    "keepEnergy": false,
+    "restitution": 0.15,
+    "damping": 0.6
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 170,
+      "y1": 520,
+      "x2": 170,
+      "y2": 1240,
+      "thickness": 12,
+      "color": "#e0e1dd"
+    },
+    {
+      "type": "wall",
+      "x1": 330,
+      "y1": 520,
+      "x2": 330,
+      "y2": 1240,
+      "thickness": 12,
+      "color": "#e0e1dd"
+    },
+    {
+      "type": "wall",
+      "x1": 460,
+      "y1": 520,
+      "x2": 460,
+      "y2": 1240,
+      "thickness": 12,
+      "color": "#e0e1dd"
+    },
+    {
+      "type": "wall",
+      "x1": 620,
+      "y1": 520,
+      "x2": 620,
+      "y2": 1240,
+      "thickness": 12,
+      "color": "#e0e1dd"
+    },
+    {
+      "type": "wall",
+      "x1": 750,
+      "y1": 520,
+      "x2": 750,
+      "y2": 1240,
+      "thickness": 12,
+      "color": "#e0e1dd"
+    },
+    {
+      "type": "wall",
+      "x1": 910,
+      "y1": 520,
+      "x2": 910,
+      "y2": 1240,
+      "thickness": 12,
+      "color": "#e0e1dd"
+    },
+    {
+      "type": "wall",
+      "x1": 176,
+      "y1": 1240,
+      "x2": 324,
+      "y2": 1240,
+      "thickness": 12,
+      "color": "#ff4d6d"
+    },
+    {
+      "type": "wall",
+      "x1": 466,
+      "y1": 1240,
+      "x2": 614,
+      "y2": 1240,
+      "thickness": 12,
+      "color": "#ff4d6d"
+    },
+    {
+      "type": "wall",
+      "x1": 756,
+      "y1": 1240,
+      "x2": 904,
+      "y2": 1240,
+      "thickness": 12,
+      "color": "#ff4d6d"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 1440,
+      "x2": 1000,
+      "y2": 1440,
+      "thickness": 12,
+      "color": "#e0e1dd"
+    },
+    {
+      "type": "zone",
+      "x": 90,
+      "y": 1290,
+      "width": 900,
+      "height": 140,
+      "look": "fill",
+      "color": "#7cff6b",
+      "label": "EXIT",
+      "once": true
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 250,
+      "y": 1200,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 250,
+      "y": 1132,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 250,
+      "y": 1064,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 250,
+      "y": 996,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 250,
+      "y": 928,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 250,
+      "y": 860,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 250,
+      "y": 792,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 250,
+      "y": 724,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 540,
+      "y": 1200,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 540,
+      "y": 1132,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 540,
+      "y": 1064,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 540,
+      "y": 996,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 540,
+      "y": 928,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 540,
+      "y": 860,
+      "color": "#ffd23f",
+      "labels": [
+        "You"
+      ],
+      "emoji": "🛒"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 540,
+      "y": 792,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 540,
+      "y": 724,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 830,
+      "y": 1200,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 830,
+      "y": 1132,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 830,
+      "y": 1064,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 830,
+      "y": 996,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 830,
+      "y": 928,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 830,
+      "y": 860,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 830,
+      "y": 792,
+      "color": "#778da9"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 27,
+      "speed": 0,
+      "x": 830,
+      "y": 724,
+      "color": "#778da9"
+    }
+  ],
+  "rules": [
+    {
+      "on": "zone",
+      "script": "if (ctx.ball.label === 'You') ctx.world.end(); else { ctx.ball.alive = false; }"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.05,
+      "script": "const S = ctx.state; const W = ctx.world; const t = ctx.time; const gates = W.solids().slice(6, 9); if (!S.next) S.next = [0.8 + ctx.rng.range(0, 1.5), 0.8 + ctx.rng.range(0, 1.5), 0.8 + ctx.rng.range(0, 1.5)]; S.shut = S.shut || [0, 0, 0]; for (let k = 0; k < 3; k++) { const g = gates[k]; if (!g.alive && t >= S.shut[k]) g.alive = true; if (g.alive && t >= S.next[k]) { g.alive = false; S.shut[k] = t + 0.32; S.next[k] = t + (k === 1 ? ctx.rng.range(1.6, 5.2) : ctx.rng.range(1.2, 3.6)); } }"
+    }
+  ],
+  "style": {
+    "background": "#1b263b",
+    "ringColor": "#e0e1dd",
+    "trail": 0.1,
+    "glow": false,
+    "ballStyle": "glossy"
+  },
+  "audio": {
+    "instrument": "chip",
+    "volume": 0.4,
+    "climax": "swell"
+  },
+  "overlay": {
+    "title": "You picked the middle lane",
+    "font": "rounded",
+    "counter": "none",
+    "captions": [
+      {
+        "at": 2,
+        "text": "It’s fine. It’ll move.",
+        "for": 3
+      },
+      {
+        "at": 9,
+        "text": "The left lane is flying.",
+        "for": 3
+      },
+      {
+        "at": 16,
+        "text": "Price check on aisle 4.",
+        "for": 3
+      },
+      {
+        "at": 24,
+        "text": "Should’ve switched.",
+        "for": 3
+      }
+    ]
+  }
+}

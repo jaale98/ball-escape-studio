@@ -1,0 +1,217 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "High score",
+  "category": "battle",
+  "description": "One pinball, three lives and every bumper worth points. Play until the last ball drains.",
+  "tags": [
+    "arcade",
+    "pinball",
+    "score",
+    "lives"
+  ],
+  "seed": 16,
+  "teams": [
+    {
+      "name": "score",
+      "color": "#ffd23f"
+    }
+  ],
+  "duration": {
+    "max": 60,
+    "endOn": "never",
+    "tail": 3
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 470,
+      "x2": 990,
+      "y2": 470,
+      "thickness": 16
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 470,
+      "x2": 90,
+      "y2": 1260,
+      "thickness": 16
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 470,
+      "x2": 990,
+      "y2": 1260,
+      "thickness": 16
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1260,
+      "x2": 470,
+      "y2": 1400,
+      "thickness": 16
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 1260,
+      "x2": 610,
+      "y2": 1400,
+      "thickness": 16
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 600,
+      "x2": 230,
+      "y2": 470,
+      "thickness": 16
+    },
+    {
+      "type": "wall",
+      "x1": 990,
+      "y1": 600,
+      "x2": 850,
+      "y2": 470,
+      "thickness": 16
+    },
+    {
+      "type": "peg",
+      "x": 360,
+      "y": 700,
+      "radius": 42,
+      "boost": 1.12,
+      "color": "#ff4d9d"
+    },
+    {
+      "type": "peg",
+      "x": 720,
+      "y": 700,
+      "radius": 42,
+      "boost": 1.12,
+      "color": "#4dd4ff"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 880,
+      "radius": 46,
+      "boost": 1.12,
+      "color": "#ffd23f"
+    },
+    {
+      "type": "peg",
+      "x": 250,
+      "y": 1000,
+      "radius": 26,
+      "boost": 1.12,
+      "color": "#7cff6b"
+    },
+    {
+      "type": "peg",
+      "x": 830,
+      "y": 1000,
+      "radius": 26,
+      "boost": 1.12,
+      "color": "#7cff6b"
+    },
+    {
+      "type": "spinner",
+      "x": 320,
+      "y": 1130,
+      "length": 150,
+      "width": 18,
+      "spin": 2.4,
+      "pivot": "center",
+      "color": "#ffffff"
+    },
+    {
+      "type": "spinner",
+      "x": 760,
+      "y": 1130,
+      "length": 150,
+      "width": 18,
+      "spin": -2.4,
+      "pivot": "center",
+      "color": "#ffffff"
+    },
+    {
+      "type": "zone",
+      "x": 370,
+      "y": 1440,
+      "width": 340,
+      "height": 120,
+      "kill": true,
+      "label": "DRAIN"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "x": 540,
+      "y": 620,
+      "radius": 22,
+      "speed": 900,
+      "lives": 3,
+      "team": "score",
+      "color": "#ffd23f",
+      "labels": [
+        "Ball"
+      ]
+    }
+  ],
+  "world": {
+    "gravity": 1000,
+    "keepEnergy": false,
+    "restitution": 0.95
+  },
+  "style": {
+    "background": "#0c0a1d",
+    "ringColor": "#e0e0ff",
+    "trail": 0.5,
+    "ballStyle": "3d",
+    "glow": true,
+    "scanlines": true
+  },
+  "audio": {
+    "instrument": "chip",
+    "volume": 0.45,
+    "climax": "swell",
+    "melody": "midi:the-entertainer"
+  },
+  "camera": {
+    "shake": 0.6,
+    "slowmo": 1.4
+  },
+  "rules": [
+    {
+      "on": "bounce",
+      "script": "const s = ctx.solid; if (s >= 7 && s <= 11) ctx.world.score(ctx.ball, s === 9 ? 50 : s <= 8 ? 25 : 10);"
+    },
+    {
+      "on": "swallow",
+      "script": "ctx.world.end();"
+    }
+  ],
+  "overlay": {
+    "title": "Three lives. Beat 1,000.",
+    "titleSize": 64,
+    "font": "mono",
+    "winner": true,
+    "timer": false,
+    "counter": "score",
+    "counterY": 1600,
+    "resultPosition": "title",
+    "labelSize": 22,
+    "zones": false,
+    "captions": [
+      {
+        "on": "respawn",
+        "text": "Ball lost. {score} so far.",
+        "for": 1.8
+      }
+    ]
+  }
+}

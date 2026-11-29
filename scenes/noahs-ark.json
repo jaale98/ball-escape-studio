@@ -1,0 +1,189 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Two of every kind",
+  "category": "surreal",
+  "description": "Twelve pairs of animals have thirty seconds to find the ark before the water reaches them. How many get aboard?",
+  "tags": [
+    "myth",
+    "animals",
+    "flood",
+    "rising"
+  ],
+  "seed": 1,
+  "teams": [
+    {
+      "name": "aboard",
+      "color": "#8d6e63"
+    }
+  ],
+  "clock": {
+    "seconds": 30,
+    "final": 6
+  },
+  "duration": {
+    "endOn": "score",
+    "tail": 3
+  },
+  "world": {
+    "gravity": -260
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 80,
+      "y2": 1440,
+      "thickness": 14,
+      "color": "#bcaaa4"
+    },
+    {
+      "type": "wall",
+      "x1": 1000,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 1440,
+      "thickness": 14,
+      "color": "#bcaaa4"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 470,
+      "thickness": 14,
+      "color": "#bcaaa4"
+    },
+    {
+      "type": "wall",
+      "x1": 80,
+      "y1": 1440,
+      "x2": 1000,
+      "y2": 1440,
+      "thickness": 14,
+      "color": "#bcaaa4"
+    },
+    {
+      "type": "zone",
+      "x": 420,
+      "y": 484,
+      "width": 240,
+      "height": 120,
+      "look": "fill",
+      "color": "#8d6e63"
+    },
+    {
+      "type": "zone",
+      "x": 86,
+      "y": 1450,
+      "width": 908,
+      "height": 400,
+      "kill": true,
+      "look": "liquid",
+      "color": "#1e88e5",
+      "move": {
+        "dy": -700,
+        "period": 30,
+        "shape": "once"
+      }
+    },
+    {
+      "type": "peg",
+      "x": 260,
+      "y": 800,
+      "radius": 30,
+      "color": "#bcaaa4"
+    },
+    {
+      "type": "peg",
+      "x": 820,
+      "y": 800,
+      "radius": 30,
+      "color": "#bcaaa4"
+    },
+    {
+      "type": "peg",
+      "x": 540,
+      "y": 1000,
+      "radius": 34,
+      "color": "#bcaaa4"
+    },
+    {
+      "type": "ball",
+      "count": 24,
+      "radius": 21,
+      "speed": 320,
+      "x": 540,
+      "y": 1100,
+      "spread": 260,
+      "team": "aboard",
+      "color": "#efebe9",
+      "emojis": [
+        "🦁",
+        "🦁",
+        "🐘",
+        "🐘",
+        "🦒",
+        "🦒",
+        "🦓",
+        "🦓",
+        "🐻",
+        "🐻",
+        "🐼",
+        "🐼",
+        "🦊",
+        "🦊",
+        "🐸",
+        "🐸",
+        "🐧",
+        "🐧",
+        "🐢",
+        "🐢",
+        "🦘",
+        "🦘",
+        "🐒",
+        "🐒"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "on": "zone",
+      "script": "if (ctx.zone !== 0) return; const S = ctx.state; S.n = (S.n || 0) + 1; const b = ctx.ball; const k = S.n - 1; b.x = 437 + (k % 6) * 41; b.y = 503 + Math.floor(k / 6) * 26; ctx.world.setVelocity(b, 0, 0); b.anchored = true; b.frozen = true; b.locked = true; ctx.world.score(b, 1);"
+    }
+  ],
+  "style": {
+    "background": "#37474f",
+    "ringColor": "#bcaaa4",
+    "trail": 0.3,
+    "glow": false,
+    "backdrop": "rain"
+  },
+  "audio": {
+    "melody": "midi:amazing-grace",
+    "instrument": "kalimba",
+    "volume": 0.45,
+    "drone": "rain",
+    "droneVolume": 0.45
+  },
+  "overlay": {
+    "title": "Two of every kind",
+    "font": "serif",
+    "counter": "score",
+    "zones": false,
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "It has been raining for forty days.",
+        "for": 3
+      },
+      {
+        "on": "zone",
+        "zone": 0,
+        "text": "{label} is aboard.",
+        "for": 1.4
+      }
+    ]
+  }
+}

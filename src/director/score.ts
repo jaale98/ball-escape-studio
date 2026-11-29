@@ -161,7 +161,7 @@ export function scoreRun(base: Scene, v: Variation, opts: DirectorOptions): RunS
   const startingBalls = w.balls.length;
   const T = opts.target;
   // A scene whose script can end it (world.end()) has a climax too.
-  const endsOnClimax = scene.duration.endOn !== 'never' || /world\.end\(|"do":"end"/.test(JSON.stringify(scene.rules) + JSON.stringify(scene.timeline));
+  const endsOnClimax = scene.duration.endOn !== 'never' || /\.end\(\)|"do":"end"/.test(JSON.stringify(scene.rules) + JSON.stringify(scene.timeline));
 
   // Signals gathered while stepping.
   const nearMisses: number[] = []; // times

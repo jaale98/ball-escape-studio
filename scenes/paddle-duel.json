@@ -1,0 +1,173 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Paddle duel",
+  "category": "battle",
+  "description": "Two computer paddles that are almost good enough. The ball speeds up with every return. First to five.",
+  "tags": [
+    "retro",
+    "arcade",
+    "score",
+    "script"
+  ],
+  "seed": 186,
+  "teams": [
+    {
+      "name": "left",
+      "color": "#4dd4ff"
+    },
+    {
+      "name": "right",
+      "color": "#ff4d6d"
+    }
+  ],
+  "duration": {
+    "max": 60,
+    "endOn": "score",
+    "target": 5,
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 560,
+      "x2": 990,
+      "y2": 560,
+      "thickness": 12,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 90,
+      "y1": 1360,
+      "x2": 990,
+      "y2": 1360,
+      "thickness": 12,
+      "color": "#ffffff"
+    },
+    {
+      "type": "wall",
+      "x1": 150,
+      "y1": 900,
+      "x2": 150,
+      "y2": 1020,
+      "thickness": 22,
+      "color": "#4dd4ff"
+    },
+    {
+      "type": "wall",
+      "x1": 930,
+      "y1": 900,
+      "x2": 930,
+      "y2": 1020,
+      "thickness": 22,
+      "color": "#ff4d6d"
+    },
+    {
+      "type": "zone",
+      "x": 40,
+      "y": 566,
+      "width": 60,
+      "height": 788,
+      "look": "hidden",
+      "once": false
+    },
+    {
+      "type": "zone",
+      "x": 980,
+      "y": 566,
+      "width": 60,
+      "height": 788,
+      "look": "hidden",
+      "once": false
+    },
+    {
+      "type": "zone",
+      "x": 537,
+      "y": 566,
+      "width": 6,
+      "height": 788,
+      "look": "fill",
+      "color": "#ffffff"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 16,
+      "speed": 700,
+      "x": 540,
+      "y": 960,
+      "color": "#ffffff"
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 1,
+      "speed": 0,
+      "frozen": true,
+      "x": -200,
+      "y": 200,
+      "team": "left",
+      "labels": [
+        "Left"
+      ]
+    },
+    {
+      "type": "ball",
+      "count": 1,
+      "radius": 1,
+      "speed": 0,
+      "frozen": true,
+      "x": -200,
+      "y": 260,
+      "team": "right",
+      "labels": [
+        "Right"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "on": "zone",
+      "script": "if (ctx.zone > 1 || ctx.ball.team) return; const who = ctx.world.balls().find(b => b.team === (ctx.zone === 0 ? 'right' : 'left')); ctx.world.score(who, 1); const b = ctx.ball; b.x = 540; b.y = 960; const a = (ctx.zone === 0 ? 0 : 180) + ctx.rng.range(-35, 35); ctx.world.setVelocity(b, Math.cos(a * Math.PI / 180) * 700, Math.sin(a * Math.PI / 180) * 700);"
+    },
+    {
+      "on": "bounce",
+      "script": "if (ctx.solid === 2 || ctx.solid === 3) { const s = Math.hypot(ctx.ball.vx, ctx.ball.vy); const k = Math.min(1700, s * 1.05) / s; const dy = (ctx.ball.y - (ctx.world.solids()[ctx.solid].y1 + 60)) * 6; ctx.world.setVelocity(ctx.ball, ctx.ball.vx * k, ctx.ball.vy * k + dy); }"
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.004166666666666667,
+      "script": "const W = ctx.world; const ball = W.balls().find(b => !b.team && b.r > 5); if (!ball) return; const S = ctx.state; S.err = S.err || [0, 0]; S.t = (S.t || 0) + 1; if (S.t % 60 === 0) S.err = [ctx.rng.range(-105, 105), ctx.rng.range(-105, 105)]; const P = W.solids(); for (const k of [0, 1]) { const p = P[2 + k]; const coming = k === 0 ? ball.vx < 0 : ball.vx > 0; const want = (coming ? ball.y : 960) + S.err[k] - 60; const cy = p.y1; const dy = Math.max(-560 / 240, Math.min(560 / 240, want - cy)); const ny = Math.max(570, Math.min(1230, cy + dy)); p.mvy = (ny - cy) * 240; p.y1 = ny; p.y2 = ny + 120; }"
+    }
+  ],
+  "style": {
+    "background": "#000000",
+    "ringColor": "#ffffff",
+    "trail": 0.5,
+    "glow": true,
+    "scanlines": true
+  },
+  "audio": {
+    "instrument": "chip",
+    "volume": 0.5,
+    "climax": "drop"
+  },
+  "overlay": {
+    "title": "First to 5",
+    "font": "mono",
+    "counter": "score",
+    "zones": false,
+    "captions": [
+      {
+        "on": "score",
+        "text": "Point, {team}.",
+        "for": 1.3
+      }
+    ]
+  }
+}

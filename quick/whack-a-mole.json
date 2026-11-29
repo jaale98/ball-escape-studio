@@ -1,0 +1,65 @@
+{
+  "$schema": "../quick.schema.json",
+  "quick": [
+    {
+      "name": "Buzzer beater",
+      "emoji": "⏱️",
+      "kind": "pace",
+      "note": "Tuned to finish a quarter of a second before zero.",
+      "seed": 14,
+      "story": "last-second",
+      "target": 29.75
+    },
+    {
+      "name": "Two hammers",
+      "emoji": "🔨",
+      "kind": "twist",
+      "note": "Only two hammers, but only twelve whacks to get.",
+      "seed": 20,
+      "patch": {
+        "overlay": {
+          "title": "12 whacks, 2 hammers"
+        },
+        "duration": {
+          "target": 12
+        }
+      },
+      "set": {
+        "entities.13.count": 2
+      }
+    },
+    {
+      "name": "Meadow",
+      "emoji": "🌼",
+      "kind": "look",
+      "note": "Spring greens and flowers.",
+      "seed": 17,
+      "modifiers": [
+        {
+          "use": "palette",
+          "name": "meadow"
+        }
+      ]
+    },
+    {
+      "name": "Arcade",
+      "emoji": "🕹️",
+      "kind": "vibe",
+      "note": "Chiptune bleeps, a green screen and scanlines.",
+      "seed": 21,
+      "modifiers": [
+        "arcade"
+      ]
+    },
+    {
+      "name": "Hype edit",
+      "emoji": "🔥",
+      "kind": "vibe",
+      "note": "A 3-2-1, slow motion at the climax, a bass drop and confetti.",
+      "seed": 25,
+      "modifiers": [
+        "hype"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "$schema": "../scene.schema.json",
+  "title": "Musical chairs",
+  "category": "battle",
+  "description": "Seven players, six chairs. When the music stops everyone scrambles for a seat, and whoever is left standing is out.",
+  "tags": [
+    "party game",
+    "playground",
+    "elimination",
+    "script"
+  ],
+  "seed": 6,
+  "duration": {
+    "max": 50,
+    "endOn": "lastStanding",
+    "tail": 3
+  },
+  "world": {
+    "gravity": 0
+  },
+  "entities": [
+    {
+      "type": "ring",
+      "radius": 440,
+      "spin": 0,
+      "gaps": [],
+      "color": "#f4a261",
+      "thickness": 16
+    },
+    {
+      "type": "zone",
+      "x": 494,
+      "y": 679,
+      "width": 92,
+      "height": 92,
+      "shape": "circle",
+      "look": "outline",
+      "color": "#ffd23f",
+      "label": "🪑"
+    },
+    {
+      "type": "zone",
+      "x": 698,
+      "y": 796,
+      "width": 92,
+      "height": 92,
+      "shape": "circle",
+      "look": "outline",
+      "color": "#ffd23f",
+      "label": "🪑"
+    },
+    {
+      "type": "zone",
+      "x": 698,
+      "y": 1032,
+      "width": 92,
+      "height": 92,
+      "shape": "circle",
+      "look": "outline",
+      "color": "#ffd23f",
+      "label": "🪑"
+    },
+    {
+      "type": "zone",
+      "x": 494,
+      "y": 1149,
+      "width": 92,
+      "height": 92,
+      "shape": "circle",
+      "look": "outline",
+      "color": "#ffd23f",
+      "label": "🪑"
+    },
+    {
+      "type": "zone",
+      "x": 290,
+      "y": 1032,
+      "width": 92,
+      "height": 92,
+      "shape": "circle",
+      "look": "outline",
+      "color": "#ffd23f",
+      "label": "🪑"
+    },
+    {
+      "type": "zone",
+      "x": 290,
+      "y": 796,
+      "width": 92,
+      "height": 92,
+      "shape": "circle",
+      "look": "outline",
+      "color": "#ffd23f",
+      "label": "🪑"
+    },
+    {
+      "type": "ball",
+      "count": 7,
+      "radius": 22,
+      "speed": 520,
+      "spread": 120,
+      "labels": [
+        "Mia",
+        "Leo",
+        "Ava",
+        "Max",
+        "Zoe",
+        "Sam",
+        "Ivy"
+      ],
+      "colors": [
+        "#ff4d6d",
+        "#4dd4ff",
+        "#ffd23f",
+        "#7cff6b",
+        "#c77dff",
+        "#ff9f1c",
+        "#f15bb5"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "every": 0.05,
+      "script": "const S = ctx.state; const t = ctx.time; const W = ctx.world; if (S.phase === undefined) { S.phase = 'music'; S.next = 3.2; } const zones = W.zones().filter(z => !z.off); if (S.phase === 'music') { if (t >= S.next) { S.phase = 'scramble'; S.until = t + 2.4; S.seat = {}; } return; } if (S.phase === 'scramble') { const taken = new Set(Object.values(S.seat)); for (const b of W.balls()) { if (taken.has(b.id)) { W.setVelocity(b, 0, 0); continue; } let best = null, bd = 1e9; for (const z of zones) { if (S.seat[z.id] !== undefined) continue; const d = Math.hypot(b.x - z.x - z.width / 2, b.y - z.y - z.height / 2); if (d < bd) { bd = d; best = z; } } if (!best) { W.setVelocity(b, b.vx * 0.85, b.vy * 0.85); continue; } const cx = best.x + best.width / 2, cy = best.y + best.height / 2; if (bd < 16) { S.seat[best.id] = b.id; b.x = cx; b.y = cy; W.setVelocity(b, 0, 0); continue; } W.setVelocity(b, (cx - b.x) / bd * 620, (cy - b.y) / bd * 620); } if (Object.keys(S.seat).length >= zones.length || t >= S.until) { const sat = new Set(Object.values(S.seat)); for (const b of W.balls()) if (!sat.has(b.id)) W.kill(b); if (zones.length > 1) zones[ctx.rng.int(zones.length)].off = true; S.phase = 'wait'; S.go = t + 0.7; } return; } if (S.phase === 'wait' && t >= S.go) { for (const b of W.balls()) { const a = ctx.rng.range(0, 6.2832); W.setVelocity(b, Math.cos(a) * 520, Math.sin(a) * 520); } S.phase = 'music'; S.next = t + 2.6 + ctx.rng.range(0, 1.6); }"
+    }
+  ],
+  "style": {
+    "background": "#2b193d",
+    "ringColor": "#f4a261",
+    "trail": 0.5,
+    "ballStyle": "glossy",
+    "backdrop": "bokeh",
+    "backdropColor": "#ffb4a2"
+  },
+  "audio": {
+    "melody": "midi:the-entertainer",
+    "instrument": "piano",
+    "volume": 0.6
+  },
+  "overlay": {
+    "title": "7 players. 6 chairs.",
+    "font": "rounded",
+    "counter": "balls",
+    "captions": [
+      {
+        "at": 0.3,
+        "text": "🎵 When the music stops, sit down.",
+        "for": 2.6
+      },
+      {
+        "on": "eliminate",
+        "text": "{label} is out. {left} left.",
+        "for": 2.2
+      }
+    ]
+  }
+}
